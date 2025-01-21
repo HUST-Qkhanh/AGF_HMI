@@ -13,6 +13,7 @@
 #include "autogen/environment.h"
 #include <QTranslator>
 #include "AccountManager.h"
+#include "MouseTouchHandler.h"
 
 class hmiApp : public QObject {
     Q_OBJECT
@@ -82,6 +83,9 @@ hmiApp::hmiApp(int argc, char** argv)
     engine.rootContext()->setContextProperty("configManager", &configManager);
     engine.rootContext()->setContextProperty("backend", &backend);
     
+        // Đăng ký lớp C++ vào QML
+    qmlRegisterType<MouseTouchHandler>("CustomControls", 1, 0, "MouseTouchHandler");
+
     // qmlRegisterType<AccountManager>("com.example.account", 1, 0, "AccountManager");
     // // Expose it to QML
     // engine.rootContext()->setContextProperty("AccountManager", &accountManager);

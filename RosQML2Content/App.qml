@@ -7,6 +7,7 @@ import QtQuick.Layouts 6.2
 import QtQuick.VirtualKeyboard 6.7
 import RosQML2
 import QtQuick.Studio.DesignEffects
+import CustomControls
 
 Window {
     id: window
@@ -28,7 +29,6 @@ Window {
         running: false
         repeat: false
         onTriggered: {
-
             isLoggedIn = false
             text_user.text = ""
             console.log("Đã tự động đăng xuất sau 2 phút không hoạt động")
@@ -440,7 +440,6 @@ Window {
 
         }
 
-
         DesignEffect {
             effects: [
                 DesignDropShadow {
@@ -642,6 +641,22 @@ Window {
         }
     }
 
+    MouseTouchHandler {
+        anchors.fill: parent
+        enabled: isLoggedIn // Vô hiệu hóa khi đã đăng nhập
+        onMouseEvent: {
+            console.log("Mouse event:", type, x, y)
+            // Reset bộ đếm thời gian khi có tương tác chuột
+            logoutTimer.stop()
+            logoutTimer.start()
+        }
+        onTouchEvent: {
+            console.log("Touch event:", type, x, y)
+            // Reset bộ đếm thời gian khi có tương tác cảm ứng
+            logoutTimer.stop()
+            logoutTimer.start()
+        }
+    }
     // // MouseArea xử lý sự kiện chạm
     // MouseArea {
     //     id: touch_time

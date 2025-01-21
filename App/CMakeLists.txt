@@ -80,6 +80,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
   "include/ultis.h"
   "include/AccountManager.h"
   "src/AccountManager.cpp"
+  "include/MouseTouchHandler.h"
+
 )
 
 target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
