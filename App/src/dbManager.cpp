@@ -1,8 +1,12 @@
 #include "dbManager.h"
 
+#include <bsoncxx/builder/stream/document.hpp>
+
 MongoDBClient *MongoDBClient::pinstance_{nullptr};
 std::mutex MongoDBClient::mutex_;
-
+using namespace mongocxx;
+using bsoncxx::builder::stream::document;
+using bsoncxx::builder::stream::finalize;
 MongoDBClient *MongoDBClient::getInstance()
 {
     std::lock_guard<std::mutex> lock(mutex_);
@@ -348,4 +352,34 @@ void MongoDBClient::getUniqueList(const std::string &dbName,
     // for (const auto &val : uniqueList) {
     //     std::cout << val << std::endl;
     // }
+}
+
+bool MongoDBClient::validateLogin(const QString &username, const QString &password)
+{
+    try
+    {
+        auto client = getClient();
+        auto db = client->database("admin");
+        auto collection = db["account"];
+
+        auto filter = document{} << "username" << username.toStdString()
+                                 << "password" << password.toStdString() << finalize;
+        auto result = collection.find_one(filter.view());
+
+        if (result)
+        {
+            std::cout << "Login successful for user:" << username.toStdString() << "\n";
+            return true;
+        }
+        else
+        {
+            std::cout << "Invalid username or password for user:" << username.toStdString() << "\n";
+            return false;
+        }
+    }
+    catch (const std::exception &e)
+    {
+        std::cerr << "Error during login validation: " << e.what() << '\n';
+        return false;
+    }
 }

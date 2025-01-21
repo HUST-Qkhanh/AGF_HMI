@@ -7,7 +7,7 @@ Project {
     mainFile: "RosQML2Content/App.qml"
     mainUiFile: "RosQML2Content/Screen01.qml"
     targetDirectory: "/opt/RosQML2"
-    enableCMakeGeneration: false
+    enableCMakeGeneration: true
     enablePythonGeneration: false
     widgetApp: true
     importPaths: [ "." ]

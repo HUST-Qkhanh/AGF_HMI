@@ -58,6 +58,7 @@ Rectangle {
     property real scaleFactorHeight: parent.height / 400
     property real scaleFactor: Math.min(scaleFactorWidth, scaleFactorHeight)
 
+    property bool isLoggedIn: false  // Trạng thái đăng nhập
     /*
 
        _                   _
@@ -72,7 +73,7 @@ Rectangle {
     signal bufferPalletRequest(int bufferId)
 
     signal loadPopupType(int type)
-
+    signal isLoggedIn(bool value)
     // property var model_pallet_: getListModel()
     // property var count_pallet: []
     // Khi cần khôi phục cấu hình
@@ -382,8 +383,52 @@ Rectangle {
             anchors.fill: parent
             state: page1.state_edit
         }
+
     }
 
+
+
+    // Popup {
+    //     id: pop_up_login
+    //     // x: 0
+    //     // y: -page1.height * 0.08
+    //     anchors.centerIn: parent
+    //     width: page1.width * 0.4
+    //     height: page1.height * 0.4
+    //     opacity: 1
+    //     visible: false
+    //     modal: true
+    //     dim: true
+    //     closePolicy: Popup.NoAutoClose
+    //     // closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+    //     contentItem: Rectangle {
+    //         anchors.fill: parent
+    //         color: "transparent"  // Ensure there's no background color interfering
+    //     }
+
+    //     Login_Popup {
+    //         id: login_popup
+    //         anchors.fill: parent
+    //         state: page1.state_edit
+    //     }
+
+    // }
+    // // Kết hợp MouseArea và TouchArea
+    // MouseArea {
+    //     anchors.fill: parent
+    //     onPressed: {
+    //         // Kiểm tra trạng thái đăng nhập và hiển thị popup nếu chưa đăng nhập
+    //         if (!page1.isLoggedIn) {
+    //             pop_up_login.visible = true
+    //         }
+    //     }
+    //     onClicked: {
+    //         // Đảm bảo popup chỉ hiển thị một lần nếu chưa đăng nhập
+    //         if (!page1.isLoggedIn) {
+    //             pop_up_login.visible = true
+    //         }
+    //     }
+    // }
     RoundButton {
         id: header
         height: parent.height * 0.07
@@ -797,6 +842,6 @@ Rectangle {
 /*##^##
 Designer {
     D{i:0;matPrevEnvDoc:"SkyBox";matPrevEnvValueDoc:"preview_landscape";matPrevModelDoc:"#Cube"}
-D{i:2}D{i:3}D{i:47}D{i:54}D{i:62;cameraSpeed3d:55;cameraSpeed3dMultiplier:1}
+D{i:62;cameraSpeed3d:55;cameraSpeed3dMultiplier:1}
 }
 ##^##*/

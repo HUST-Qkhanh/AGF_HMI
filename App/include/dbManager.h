@@ -16,7 +16,7 @@
 #include <nlohmann/json.hpp>
 #include <string>
 #include <vector>
-
+#include <QString>
 using json = nlohmann::json;
 
 class MongoDBClient {
@@ -71,6 +71,8 @@ class MongoDBClient {
 
     void getUniqueList(const std::string &dbName, const std::string &collectionName, const std::string &key, std::vector<std::string> &uniqueList);
 
+    bool validateLogin(const QString &username, const QString &password);
+    
    private:
     // Private constructor for Singleton pattern
     MongoDBClient();

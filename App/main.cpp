@@ -12,7 +12,7 @@
 #include <QApplication>
 #include "autogen/environment.h"
 #include <QTranslator>
-
+#include "AccountManager.h"
 
 class hmiApp : public QObject {
     Q_OBJECT
@@ -25,6 +25,10 @@ private:
     QQmlApplicationEngine engine;
     Backend backend;
     ConfigManager configManager;
+
+    // // Create an instance of AccountManager
+    // AccountManager accountManager;
+
     ros::Publisher hmi_status_pub;
     std_stamped_msgs::StringStamped hmi_msg;
 
@@ -73,10 +77,16 @@ hmiApp::hmiApp(int argc, char** argv)
                 QCoreApplication::exit(-1);
         },
         Qt::QueuedConnection);
-        
+
     qmlRegisterType<Backend>("backendqt", 1, 0, "Backend");
     engine.rootContext()->setContextProperty("configManager", &configManager);
     engine.rootContext()->setContextProperty("backend", &backend);
+    
+    // qmlRegisterType<AccountManager>("com.example.account", 1, 0, "AccountManager");
+    // // Expose it to QML
+    // engine.rootContext()->setContextProperty("AccountManager", &accountManager);
+    // engine.load(QUrl(QStringLiteral("qrc:/RosQML2Content/LoginPopup.qml")));
+
     // engine.addImportPath(QCoreApplication::applicationDirPath() + "/qml");
     engine.addImportPath(":/");
     engine.load(url);
