@@ -438,15 +438,6 @@ Window {
                     }
             }
 
-            MouseArea {
-                anchors.fill: parent
-                enabled: isLoggedIn  // Disable MouseArea once logged in
-                onClicked: {
-                    // Khi có sự kiện chuột, reset bộ đếm thời gian
-                    logoutTimer.stop()
-                    logoutTimer.start()
-                }
-            }
         }
 
 
