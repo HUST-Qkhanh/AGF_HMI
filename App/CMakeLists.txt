@@ -38,8 +38,8 @@ catkin_package(CATKIN_DEPENDS
 )
 
 # Include directories
-message(STATUS "MONGOCXX_INCLUDE_DIRS: ${Boost_INCLUDE_DIRS}")
-message(STATUS "BSONCXX_INCLUDE_DIRS: ${bsoncxx_INCLUDE_DIRS}")
+# message(STATUS "MONGOCXX_INCLUDE_DIRS: ${Boost_INCLUDE_DIRS}")
+# message(STATUS "BSONCXX_INCLUDE_DIRS: ${bsoncxx_INCLUDE_DIRS}")
 
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/include
@@ -80,6 +80,10 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
   "include/dbManager.h"
   "src/dbManager.cpp"
   "include/ultis.h"
+  "include/AccountManager.h"
+  "src/AccountManager.cpp"
+  "include/MouseTouchHandler.h"
+
 )
 
 target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
@@ -93,4 +97,5 @@ target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
   /usr/local/lib/libbsoncxx.so
   nlohmann_json::nlohmann_json
   yaml-cpp
+
 )

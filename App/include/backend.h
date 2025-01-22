@@ -424,6 +424,7 @@ public:
 
     QVariantList getQueueListModel() const;
     QVariantList getBufferListModel() const;
+    
 
     // bool isQueueListModelLoaded() const { return m_isQueueListModelLoaded; }
 
@@ -440,6 +441,8 @@ public:
     Q_INVOKABLE void shutdown(int state);
     Q_INVOKABLE void getVolume_on_off(int i);
 
+    Q_INVOKABLE bool check_account(const QString &username, const QString &password); 
+    
     Q_INVOKABLE void requestStop(const QString &str);
     Q_INVOKABLE void requestReset(const QString &str);
 

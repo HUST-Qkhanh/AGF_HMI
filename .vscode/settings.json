@@ -89,7 +89,10 @@
         "any": "cpp",
         "codecvt": "cpp",
         "filesystem": "cpp",
-        "source_location": "cpp"
+        "source_location": "cpp",
+        "qstring": "cpp",
+        "qdebug": "cpp"
     },
-    "C_Cpp.errorSquiggles": "disabled"
+    "C_Cpp.errorSquiggles": "disabled",
+    "ros.distro": "noetic"
 }

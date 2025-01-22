@@ -7,9 +7,10 @@
 #include "qqmlextensionplugin.h"
 
 Q_IMPORT_QML_PLUGIN(RosQML2ContentPlugin)
+Q_IMPORT_QML_PLUGIN(Generated_QtQuick3D_ForkliftPlugin)
 Q_IMPORT_QML_PLUGIN(RosQML2Plugin)
 
-const char mainQmlFile[] = "qrc:/RosQML2Content/App.qml";
+const char mainQmlFile[] = "qrc:/qt/qml/RosQML2Content/App.qml";
 
 #ifdef BUILD_QDS_COMPONENTS
 
@@ -27,7 +28,7 @@ Q_IMPORT_QML_PLUGIN(QtQuick_Studio_EventSystemPlugin)
 inline void set_qt_environment() {
     qputenv("QML_COMPAT_RESOLVE_URLS_ON_ASSIGNMENT", "1");
     qputenv("QT_AUTO_SCREEN_SCALE_FACTOR", "1");
-    qputenv("QT_ENABLE_HIGHDPI_SCALING", "1");
+    qputenv("QT_ENABLE_HIGHDPI_SCALING", "0");
     qputenv("QT_LOGGING_RULES", "qt.qml.connections=false");
     qputenv("QT_QUICK_CONTROLS_CONF", ":/qtquickcontrols2.conf");
 }

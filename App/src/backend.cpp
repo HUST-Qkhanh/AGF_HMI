@@ -448,6 +448,11 @@ QString Backend::getIPServer()
     return server_address;
 }
 
+bool Backend::check_account(const QString &username, const QString &password)
+{
+    return dbClient_->validateLogin(username, password);
+}
+
 /*
 
     ____    _    _     _     ____    _    ____ _  ______
@@ -1938,3 +1943,4 @@ int Backend::check_line(std::vector<std::string> &current_line, std::vector<std:
     else
         return 3;
 }
+

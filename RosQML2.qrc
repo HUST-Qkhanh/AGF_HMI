@@ -27,6 +27,8 @@
 <file>RosQML2Content/DraggableItemDropArea.qml</file>
 <file>RosQML2Content/KeyboardStyle.qml</file>
 <file>RosQML2Content/List1.qml</file>
+<file>RosQML2Content/LoginPopup.qml</file>
+<!-- <file>RosQML2Content/Login_Popup.qml</file> -->
 <file>RosQML2Content/Mission.qml</file>
 <file>RosQML2Content/MyActionButtonLayout.qml</file>
 <file>RosQML2Content/MyBuffer_item.qml</file>
@@ -63,6 +65,7 @@
 <file>RosQML2Content/asset/edit.svg</file>
 <file>RosQML2Content/asset/favpng_box-pallet-logistics.png</file>
 <file>RosQML2Content/asset/full.svg</file>
+<file>RosQML2Content/asset/hide.png</file>
 <file>RosQML2Content/asset/low-battery-svgrepo-com.svg</file>
 <file>RosQML2Content/asset/minimize-8.svg</file>
 <file>RosQML2Content/asset/minimize.svg</file>
@@ -77,6 +80,8 @@
 <file>RosQML2Content/asset/transfer_long_right_light.svg</file>
 <file>RosQML2Content/asset/trash.svg</file>
 <file>RosQML2Content/asset/tv.svg</file>
+<file>RosQML2Content/asset/view.png</file>
+<file>RosQML2Content/asset/logout.png</file>
 <file>RosQML2Content/asset/zoom.svg</file>
 <file>RosQML2Content/component_test.qml</file>
 <file>RosQML2Content/component_test_2.ui.qml</file>
@@ -94,5 +99,6 @@
 <file>RosQML2Content/images/tv.svg</file>
 <file>config.json</file>
 <file>qtquickcontrols2.conf</file>
+<file>user_agf1.json</file>
 </qresource>
 </RCC>
