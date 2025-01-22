@@ -14,9 +14,9 @@ ModelQueue::ModelQueue(const nlohmann::json& json) {
         ZoneId = json.at("ZoneId").get<std::string>();
         ColumnId = json.at("ColumnId").get<std::string>();
         LocationId = json.at("LocationId").get<std::string>();
-        queue = json.at("LocationId").get<int>();
+        queue = json.at("queue").get<int>();
     } catch (nlohmann::json::exception& e) {
-        throw std::runtime_error("Missing key in JSON: " + std::string(e.what()));
+        throw std::runtime_error("Missing key in queue JSON: " + std::string(e.what()));
     }
 }
 
@@ -34,5 +34,6 @@ std::string ModelQueue::getDoc() const {
     json["ZoneId"] = ZoneId;
     json["ColumnId"] = ColumnId;
     json["LocationId"] = LocationId;
+    json["queue"] = queue;
     return json.dump();
 }
