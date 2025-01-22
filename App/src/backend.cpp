@@ -499,6 +499,48 @@ json Backend::lookupPalletModel(std::string model, std::string count)
 }
 bool Backend::servicePopPalletCallback(std_stamped_msgs::StringService::Request &req, std_stamped_msgs::StringService::Response &res)
 {
+    json empty = {};
+    json filter;
+    filter[keys.queueIndex] = 1;
+    std::string result = "";
+    std::lock_guard<std::mutex> lock(mutex_);
+    dbClient_->fetchFromCollection(database, collection_queue, filter.dump(), result);
+
+    if (result.empty())
+    {
+        res.respond = empty.dump();
+        return 1;
+    }
+    // Chuyển đổi tài liệu thành JSON
+    json object_ = json::parse(result);
+    object_.erase("_id");
+    object_.erase(keys.queueIndex);
+
+    // Update collection_model
+    std::string model_pallet = object_[keys.merchandise];
+    std::string count_pallet = object_[keys.count];
+
+    json filter_pallet;
+    std::string result_pallet;
+
+    filter_pallet[keys.merchandise] = model_pallet;
+    filter_pallet[keys.count] = count_pallet;
+
+    dbClient_->fetchFromCollection(database, collection_model, filter_pallet.dump(), result_pallet);
+    if (result_pallet.empty())
+    {
+        res.respond = empty.dump();
+        return 1;
+    }
+    json object_pallet = json::parse(result_pallet);
+    // Kiểm tra và in ra kết quả
+    object_pallet.erase("_id");
+    object_.merge_patch(object_pallet);
+
+    ResponseFormat respData(object_);
+
+    res.respond = respData.getDoc();
+    //
     std::lock_guard<std::mutex> lock(mutex_);
     json filter;
     filter[keys.queueIndex] = 1;
@@ -510,7 +552,10 @@ bool Backend::servicePopPalletCallback(std_stamped_msgs::StringService::Request 
     catch (const std::exception &e)
     {
         std::cerr << e.what() << '\n';
+        res.respond = empty.dump();
+        return 1;
     }
+
     return 1;
 }
 bool Backend::serviceLookupPalletCallback(std_stamped_msgs::StringService::Request &req, std_stamped_msgs::StringService::Response &res)
