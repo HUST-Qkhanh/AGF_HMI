@@ -4,7 +4,7 @@
 ModelQueue::ModelQueue(const nlohmann::json& json) {
     try {
         Id = "3";
-        Barcode = json.at("Barcode").get<std::string>();
+        // Barcode = json.at("Barcode").get<std::string>();
         PalletInfo = json.at("PalletInfo").get<std::string>();
         Model = json.at("Model").get<std::string>();
         Merchandise = json.at("Merchandise").get<std::string>();
@@ -24,7 +24,7 @@ ModelQueue::ModelQueue(const nlohmann::json& json) {
 std::string ModelQueue::getDoc() const {
     nlohmann::json json;
     json["Id"] = Id;
-    json["Barcode"] = Barcode;
+    // json["Barcode"] = Barcode;
     json["PalletInfo"] = PalletInfo;
     json["Model"] = Model;
     json["Merchandise"] = Merchandise;

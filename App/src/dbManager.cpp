@@ -170,6 +170,12 @@ void MongoDBClient::fetchAllCollection(const std::string &dbName,
     auto collection = db[collectionName];
     auto sizeOfCollection = collection.count_documents({});
     // std::cout << "collection: " << collectionName << " - size: " << sizeOfCollection << "\n";
+    if (sizeOfCollection == 0)
+    {
+        fetchedDocs.clear();
+        // std::cout << "empty stored vector: " << collectionName << "\n";
+        return;
+    }
     for (size_t i = 0; i < sizeOfCollection; i++)
     {
         json filter;
@@ -184,6 +190,7 @@ void MongoDBClient::fetchAllCollection(const std::string &dbName,
         };
         fetchedDocs.push_back(cellProperties);
     }
+    // std::cout << "stored: " << collectionName << " vector size: " << fetchedDocs.size() << "\n";
 }
 
 int MongoDBClient::eraseFromCollection(const std::string &dbName,
@@ -254,6 +261,11 @@ void MongoDBClient::removeMidleCollection(const std::string &dbName, const std::
     auto db = client->database(dbName);
     auto collection = db[collectionName];
     eraseFromCollection(dbName, collectionName, filter);
+    if (getCollectionSize(dbName, collectionName) == 0)
+    {
+        return;
+    }
+
     // find the indexKey
     json filterJson = json::parse(filter);
     auto indexKey = filterJson.begin().key();

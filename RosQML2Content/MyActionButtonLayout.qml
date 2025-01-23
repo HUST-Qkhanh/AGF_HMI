@@ -140,7 +140,7 @@ RowLayout {
             }
             if (wasStopButtonPressed) {
                 if (backend.robotMode === "AUTO") {
-                    backend.requestStop("RUN");
+                    backend.requestStop("STOP");
                 }
                 wasStopButtonPressed = false;
             }
@@ -195,33 +195,30 @@ RowLayout {
         //     }
         // }
         onGetControlChanged: {
-            console.log("robotStatus: " + backend.robotStatus);
-            console.log("robotMode: " + backend.robotMode);
+            // console.log("robotStatus: " + backend.robotStatus);
+            // console.log("robotMode: " + backend.robotMode);
             if (backend.robotMode === "AUTO") {
-                if (backend.robotStatus === "WAITING") {
-                    status_button.text = qsTr("WAITING");
-                    status_button.background.color = "#2196F3";
-                    mode_button.background.color = "#2196F3";
-                }
-                if (backend.robotStatus === "RUNNING") {
-                    status_button.text = qsTr("RUNNING");
-                    status_button.background.color = "#4CAF50";
-                    mode_button.background.color = "#4CAF50";
-                }
-                if (backend.robotStatus === "PAUSE") {
-                    status_button.text = qsTr("PAUSE");
-                    status_button.background.color = "#FFEB3B";
-                    mode_button.background.color = "#2196F3";
-                }
                 if (backend.systemStatus === "ERROR" || backend.robotStatus === "ERROR") {
                     status_button.text = qsTr("ERROR");
-                    status_button.background.color = "#F44336";
-                    mode_button.background.color = "#2196F3";
+                    status_button.background.color = "#F44336"; // Red
+                    mode_button.background.color = "#2196F3";  // Blue
+                } else if (backend.robotStatus === "WAITING") {
+                    status_button.text = qsTr("WAITING");
+                    status_button.background.color = "#2196F3"; // Blue
+                    mode_button.background.color = "#2196F3";  // Blue
+                } else if (backend.robotStatus === "RUNNING") {
+                    status_button.text = qsTr("RUNNING");
+                    status_button.background.color = "#4CAF50"; // Green
+                    mode_button.background.color = "#4CAF50";  // Green
+                } else if (backend.robotStatus === "PAUSE") {
+                    status_button.text = qsTr("PAUSE");
+                    status_button.background.color = "#FFEB3B"; // Yellow
+                    mode_button.background.color = "#2196F3";  // Blue
                 }
             } else if (backend.robotMode === "MANUAL") {
                 status_button.text = qsTr("RUNNING");
-                status_button.background.color = "#2196F3";
-                mode_button.background.color = "#2196F3";
+                status_button.background.color = "#2196F3"; // Blue
+                mode_button.background.color = "#2196F3";  // Blue
             }
 
             status_button.text = backend.robotStatus;

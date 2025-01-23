@@ -342,6 +342,7 @@ void GetCellsProperties::run() {
         if (collection == "pallet_queue") {
             std::string indexKey = "queue";
             std::vector<std::string> cellsProperties;
+            // std::cout << "check pallet queue\n";
             try {
                 client_->fetchAllCollection("admin", collection, indexKey, cellsProperties);
 
@@ -352,11 +353,14 @@ void GetCellsProperties::run() {
             if (cellsProperties.empty()) {
                 // qDebug() << "task failed" << "\n";
                 emit taskFailed(PALLET_QUEUE_GET_ALL, "GetCellsProperties failed.");
-                return;
+                emit vectorTaskFinished(PALLET_QUEUE_GET_ALL, cellsProperties);
+                continue;
             }
             // qDebug() << "vectortask finished: " << collection << "\n";
             emit vectorTaskFinished(PALLET_QUEUE_GET_ALL, cellsProperties);
+
         } else if (collection == "pallet_buffer") {
+            // std::cout << "check pallet buffer\n";
             // qDebug() << "fetch buffer\n";
             std::string indexKey = "stt";
             std::vector<std::string> cellsProperties;
@@ -364,7 +368,7 @@ void GetCellsProperties::run() {
             if (cellsProperties.empty()) {
                 qDebug() << "task failed" << "\n";
                 emit taskFailed(PALLET_BUFFER_GET_ALL, "GetCellsProperties failed.");
-                return;
+                continue;
             }
             // qDebug() << "vectortask finished: " << collection << "\n";
             emit vectorTaskFinished(PALLET_BUFFER_GET_ALL, cellsProperties);

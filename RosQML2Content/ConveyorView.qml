@@ -60,7 +60,6 @@ Item {
                 radius: Constants.borderRadiusSmall
                 color: Constants.primaryLightColor
                 border.width: 0
-
             }
         }
 
@@ -80,7 +79,7 @@ Item {
                 orientation: ListView.Horizontal
                 contentWidth: contentItem.width
                 Layout.fillHeight: true
-
+                visible: backend.pQueueListModel.length > 0
                 property real savedPosition: 0
                 snapMode: ListView.SnapOneItem
                 pixelAligned: true
@@ -125,18 +124,28 @@ Item {
                         }
 
                         Component.onCompleted: {
-                            console.log("model data: " + modelData);
-                            
+                            // console.log("model data: " + modelData);
+
                             var type = modelData["pallet_type"] !== null ? +modelData["pallet_type"] : null;
-                            
+
                             console.log("type pallet view : " + type);
-                            
+
                             switch (type) {
-                                case 0: boxItem.color = "#ffeb3b"; break;
-                                case 1: boxItem.color = "#ff9800"; break;
-                                case 3: boxItem.color = "#2196f3"; break;
-                                case 2: boxItem.color = "#4caf50"; break;
-                                default: boxItem.color = "#EA4335"; break;
+                            case 0:
+                                boxItem.color = "#ffeb3b";
+                                break;
+                            case 1:
+                                boxItem.color = "#ff9800";
+                                break;
+                            case 3:
+                                boxItem.color = "#2196f3";
+                                break;
+                            case 2:
+                                boxItem.color = "#4caf50";
+                                break;
+                            default:
+                                boxItem.color = "#EA4335";
+                                break;
                             }
                         }
                     }
@@ -172,10 +181,16 @@ Item {
     // Automatically reload the view when data changes
     Connections {
         target: backend
-        onPQueueListModelChanged: {  // Replace 'onDataUpdated' with your actual signal
-            listView.saveScrollPosition();  // Save current position
-            listView.model = backend.pQueueListModel;  // Update model data
-            listView.restoreScrollPosition();  // Restore saved position
+        onPQueueListModelChanged: {
+            listView.saveScrollPosition();
+            // listView.model = backend.pQueueListModel;
+            listView.restoreScrollPosition();
+            console.log("empty view: " + backend.pQueueListModel.length);
+            if (modelData && modelData.length > 0) {
+                listView.visible = true;
+            } else {
+                ListView.visible = false;
+            }
         }
     }
 }

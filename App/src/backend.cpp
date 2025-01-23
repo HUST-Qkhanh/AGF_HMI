@@ -540,10 +540,6 @@ bool Backend::servicePopPalletCallback(std_stamped_msgs::StringService::Request 
     ResponseFormat respData(object_);
 
     res.respond = respData.getDoc();
-    //
-    std::lock_guard<std::mutex> lock(mutex_);
-    json filter;
-    filter[keys.queueIndex] = 1;
 
     try
     {
@@ -1046,6 +1042,7 @@ void Backend::deleteDataQueue(const int &id)
         emit queueJsonDeleteFailed("Delete data failed.");
     }
     emit queueJsonDeleted();
+    emit pQueueListModelChanged();
 }
 
 /**
@@ -1055,7 +1052,7 @@ void Backend::deleteDataQueue(const int &id)
  */
 QVariantList Backend::getQueueListModel() const
 {
-    // qDebug() << "pQueueListModel_: " << pQueueListModel_ << "\n";
+    qDebug() << "pQueueListModel_: " << pQueueListModel_.size() << "\n";
     return pQueueListModel_;
 }
 
@@ -1068,7 +1065,12 @@ void Backend::initQueueListModel(const std::vector<std::string> &result)
 {
     // std::cout << "updateQueueModel\n";
     pQueueListModel_.clear();
-
+    std::cout << "updateQueueModel: " << pQueueListModel_.size() << "\n";
+    if (result.empty())
+    {
+        emit pQueueListModelChanged();
+        return;
+    }
     for (const auto &jsonString : result)
     {
         json fetchedQueueJson;
@@ -1139,7 +1141,7 @@ void Backend::initQueueListModel(const std::vector<std::string> &result)
             pQueueListModel_.append(doc.object().toVariantMap());
         }
     }
-    // qDebug() << "pQueueListModel_: " << pQueueListModel_ << "\n";
+    qDebug() << "pQueueListModel_2: " << pQueueListModel_.size() << "\n";
     emit pQueueListModelChanged();
 }
 
@@ -1596,7 +1598,7 @@ void Backend::initBufferListModel(const std::vector<std::string> &result)
     for (const auto &jsonString : result)
     {
         QJsonDocument doc = QJsonDocument::fromJson(QByteArray::fromStdString(jsonString));
-        if (doc.isObject())
+        if (true)
         {
             pBufferListModel_.append(doc.object().toVariantMap());
         }
@@ -1725,10 +1727,10 @@ void Backend::requestReset(const QString &str)
     std_stamped_msgs::StringService::Request req;
     std_stamped_msgs::StringService::Response res;
 
-    req.request = "Hello, this is a request reset_trigger_manager";
+    req.request = "";
 
     // Đợi tối đa 2 giây để service sẵn sàng
-    if (ros::service::waitForService("/reset_error_agf", ros::Duration(2)))
+    if (ros::service::waitForService("/reset_trigger_manager", ros::Duration(2)))
     {
         if (reset_error_agf.call(req, res))
         {
