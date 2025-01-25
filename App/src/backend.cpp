@@ -1065,7 +1065,7 @@ void Backend::initQueueListModel(const std::vector<std::string> &result)
 {
     // std::cout << "updateQueueModel\n";
     pQueueListModel_.clear();
-    std::cout << "updateQueueModel: " << pQueueListModel_.size() << "\n";
+    // std::cout << "updateQueueModel: " << pQueueListModel_.size() << "\n";
     if (result.empty())
     {
         emit pQueueListModelChanged();
@@ -1129,10 +1129,10 @@ void Backend::initQueueListModel(const std::vector<std::string> &result)
         }
 
         // add missing data to queue view
-        fetchedQueueJson[keys.height] = fetchedModelJson.at(keys.height);
-        fetchedQueueJson[keys.width] = fetchedModelJson.at(keys.width);
-        fetchedQueueJson[keys.length] = fetchedModelJson.at(keys.length);
-        fetchedQueueJson[keys.palletType] = fetchedModelJson.at(keys.palletType);
+        fetchedQueueJson[keys.height] = fetchedModelJson.at(keys.height).is_number() ? fetchedModelJson.at(keys.height).get<double>() : std::stod(fetchedModelJson.at(keys.height).get<std::string>());
+        fetchedQueueJson[keys.width] = fetchedModelJson.at(keys.width).is_number() ? fetchedModelJson.at(keys.width).get<double>() : std::stod(fetchedModelJson.at(keys.width).get<std::string>());
+        fetchedQueueJson[keys.length] = fetchedModelJson.at(keys.length).is_number() ? fetchedModelJson.at(keys.length).get<double>() : std::stod(fetchedModelJson.at(keys.length).get<std::string>());
+        fetchedQueueJson[keys.palletType] = fetchedModelJson.at(keys.palletType).is_number() ? fetchedModelJson.at(keys.palletType).get<int>() : std::stoi(fetchedModelJson.at(keys.palletType).get<std::string>());
 
         // add the data to queue view model
         QJsonDocument doc = QJsonDocument::fromJson(QByteArray::fromStdString(fetchedQueueJson.dump()));
@@ -1141,7 +1141,7 @@ void Backend::initQueueListModel(const std::vector<std::string> &result)
             pQueueListModel_.append(doc.object().toVariantMap());
         }
     }
-    qDebug() << "pQueueListModel_2: " << pQueueListModel_.size() << "\n";
+    // qDebug() << "pQueueListModel_2: " << pQueueListModel_.size() << "\n";
     emit pQueueListModelChanged();
 }
 
@@ -1598,7 +1598,7 @@ void Backend::initBufferListModel(const std::vector<std::string> &result)
     for (const auto &jsonString : result)
     {
         QJsonDocument doc = QJsonDocument::fromJson(QByteArray::fromStdString(jsonString));
-        if (true)
+        if (doc.isObject())
         {
             pBufferListModel_.append(doc.object().toVariantMap());
         }

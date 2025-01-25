@@ -28,6 +28,7 @@ Item {
         _zone = qsTr("");
         _column = qsTr("");
         _location = qsTr("");
+        _count1 = qsTr("");
 
         _palletStatus = qsTr("");
         _merchandise = qsTr("");
@@ -56,6 +57,7 @@ Item {
         _palletHeight = jsonObj.height.toString() || "";
         _palletWidth = jsonObj.width.toString() || "";
         _palletLength = jsonObj.length.toString() || "";
+        _count1 = jsonObj.Count.toString() || "";
 
         console.log("buffer_id: " + _id);
     }

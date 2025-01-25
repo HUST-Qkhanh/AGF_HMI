@@ -105,7 +105,7 @@ Item {
                         drag.target: parent
                         drag.smoothed: false
 
-                        onPressAndHold: {
+                        onClicked: {
                             // boxItem.color = "light blue";
                             console.log("request for: ", modelData["stt"]);
                             bufferPalletRequest(modelData["stt"]);

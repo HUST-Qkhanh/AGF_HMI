@@ -15,8 +15,8 @@ Window {
     height: 600
     visible: true
     color: Constants.surfaceColor
-    // flags: Qt.FramelessWindowHint
-    // visibility: Window.FullScreen
+    flags: Qt.FramelessWindowHint
+    visibility: Window.FullScreen
     title: "HMI_appication"
     // Biến trạng thái đăng nhập
     property bool isLoggedIn: false

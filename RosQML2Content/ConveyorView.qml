@@ -185,7 +185,7 @@ Item {
             listView.saveScrollPosition();
             // listView.model = backend.pQueueListModel;
             listView.restoreScrollPosition();
-            console.log("empty view: " + backend.pQueueListModel.length);
+            // console.log("empty view: " + backend.pQueueListModel.length);
             if (modelData && modelData.length > 0) {
                 listView.visible = true;
             } else {

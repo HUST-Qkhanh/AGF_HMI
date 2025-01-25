@@ -97,10 +97,10 @@ Popup {
 
             Button {
                 id: register_button
-                x: 277
+                x: 273
                 y: 205
-                width: 120
-                height: 50
+                width: 128
+                height: 54
                 text: qsTr("Đăng ký")
                 highlighted: false
                 flat: false
@@ -116,10 +116,10 @@ Popup {
 
             Button {
                 id: login_button
-                x: 74
+                x: 70
                 y: 205
-                width: 120
-                height: 50
+                width: 128
+                height: 54
                 text: qsTr("Đăng nhập")
                 flat: false
                 highlighted: false
