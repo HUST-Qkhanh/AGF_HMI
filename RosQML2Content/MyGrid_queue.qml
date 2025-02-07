@@ -393,7 +393,7 @@ Item {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Merchandise")
+                    placeholderText: qsTr("Merchandise (*)")
                     placeholderTextColor: Constants.textColorSecondary
                     property bool isBold: false
                     property real radius: 5
@@ -417,7 +417,7 @@ Item {
                     verticalAlignment: Text.AlignVCenter
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Count")
+                    placeholderText: qsTr("Count (*)")
                     placeholderTextColor: Constants.textColorSecondary
 
                     text: qsTr("")
@@ -544,9 +544,8 @@ Item {
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Pallet type")
+                    placeholderText: qsTr("Pallet type (*)")
                     placeholderTextColor: Constants.textColorSecondary
-                    text: qsTr("")
                     Layout.preferredWidth: 300 * grid_queue.width / 1000
                     Layout.preferredHeight: 50 * grid_queue.height / 600
 
@@ -555,7 +554,7 @@ Item {
                     property real radius: 5
                     Layout.fillHeight: true
                     Layout.row: 5
-                    Layout.column: 1
+                    Layout.column: 0
 
                     /* background: Rectangle {
                     anchors.fill: parent
@@ -575,7 +574,7 @@ Item {
                     Layout.preferredHeight: 50 * grid_queue.height / 600
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Layout.column: 0
+                    Layout.column: 1
                     Layout.row: 5
                     onClicked: backend.searchModel(_Merchandise_.text, _Count_.text)
                 }
@@ -587,7 +586,7 @@ Item {
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     verticalAlignment: Text.AlignVCenter
                     placeholderTextColor: Constants.textColorSecondary
-                    placeholderText: qsTr("Pallet Info")
+                    placeholderText: qsTr("Pallet Info (*)")
                     objectName: "_pallet_info__"
                     property bool isBold: false
                     Layout.row: 4

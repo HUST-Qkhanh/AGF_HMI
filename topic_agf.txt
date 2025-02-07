@@ -1,0 +1,77 @@
+rostopic info /data_safety_1
+Type: agf_msg/SafetyStt
+
+// Đây là file SafetyStt.msg
+uint8 Id
+string Name
+uint8 Current_Job
+uint8 Range_1
+uint8 Range_2
+uint8 Range_3
+
+// Đây là nội dung khi rostopic echo /data_safety_1
+Id: 1
+Name: "FRONT"
+Current_Job: 1
+Range_1: 0
+Range_2: 0
+Range_3: 0
+
+
+rostopic pubdata_safety_1 agf_msgs/SafetyStted "{
+  Id: 1, 
+  Name: 'FRONT',
+  Current_Job: 1,
+  Range_1: 1,
+  Range_2: 1,
+  Range_3: 1
+}"
+
+
+
+
+///////////////
+rostopic info /standart_io
+Type: std_stamped_msgs/StringStamped
+
+// Đây là file StringStamped.msg
+time stamp
+string data
+
+// Đây là nội dung khi rostopic echo /standart_io
+stamp:
+    secs: 1738746276
+    nsecs: 666899264
+data: {
+    "auto_manual_sw": 1,
+    "plc_stt": 0,
+    "stop_1_button": 0,
+    "start_1_button": 0,
+    "reset_button": 0,
+    "emg_button": 1,
+    "fork_sensor": 1,
+    "detect_pallet_sw": 0,
+    "detect_pallet_sensor": 0,
+    "fork_control_angle_sensor": 3,
+    "parking_break_sensor": 0,
+    "control_olei_lidar_sensor": 1
+}
+
+
+rostopic pubstandart_io std_stamped_msgs/StringStampeded "{
+  stamp: now, 
+  data: '{
+    \"auto_manual_sw\": 0, 
+    \"plc_stt\": 0, 
+    \"stop_1_button\": 0, 
+    \"start_1_button\": 0, 
+    \"reset_button\": 0, 
+    \"emg_button\": 0, 
+    \"fork_sensor\": 0, 
+    \"detect_pallet_sw\": 0, 
+    \"detect_pallet_sensor\": 0, 
+    \"fork_control_angle_sensor\": 1, 
+    \"parking_break_sensor\": 0, 
+    \"control_olei_lidar_sensor\": 0
+  }'
+}"
