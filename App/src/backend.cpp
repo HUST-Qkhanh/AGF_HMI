@@ -34,6 +34,12 @@ Backend::Backend(QObject *parent)
     pallet_status_sub = nh.subscribe("/empty_topic", 1, &Backend::palletStatusCallback, this);
     system_status_sub = nh.subscribe("/current_triggered_mission", 1, &Backend::systemStatusCallback, this);
 
+    lidar_front_sub = nh.subscribe("/data_safety_1", 1, &Backend::LidarFrontCallback, this);
+    lidar_right_sub = nh.subscribe("/data_safety_2", 1, &Backend::LidarRightCallback, this);
+    lidar_rear_sub = nh.subscribe("/data_safety_3", 1, &Backend::LidarRearCallback, this);
+    lidar_left_sub = nh.subscribe("/data_safety_4", 1, &Backend::LidarLeftCallback, this);
+    standart_io_sub = nh.subscribe("/standart_io", 1, &Backend::standartIoCallback, this);
+
     request_run_stop_pub = nh.advertise<std_stamped_msgs::StringStamped>("/request_run_stop", 1);
     reset_error_pub = nh.advertise<std_stamped_msgs::EmptyStamped>("/reset_error", 1);
     robot_mode_pub = nh.advertise<std_stamped_msgs::StringStamped>("/request_mode", 1);
@@ -226,6 +232,91 @@ void Backend::cmdVelCallBack(const geometry_msgs::Twist &msg)
     emit velChanged();
 }
 
+void Backend::LidarFrontCallback(const agf_msgs::SafetyStt &msg)
+{
+    ROS_WARN("Callback /lidar_front");
+    front_range1_ = static_cast<bool>(msg.Range_1);
+    front_range2_ = static_cast<bool>(msg.Range_2);
+    front_range3_ = static_cast<bool>(msg.Range_3);
+    emit frontRange1Changed();
+    emit frontRange2Changed();
+    emit frontRange3Changed();
+}
+
+void Backend::LidarRightCallback(const agf_msgs::SafetyStt &msg)
+{
+    ROS_WARN("Callback /lidar_right");
+    right_range1_ = static_cast<bool>(msg.Range_1);
+    right_range2_ = static_cast<bool>(msg.Range_2);
+    right_range3_ = static_cast<bool>(msg.Range_3);
+    emit rightRange1Changed();
+    emit rightRange2Changed();
+    emit rightRange3Changed();
+}
+
+void Backend::LidarRearCallback(const agf_msgs::SafetyStt &msg)
+{
+    ROS_WARN("Callback /lidar_rear");
+    rear_range1_ = static_cast<bool>(msg.Range_1);
+    rear_range2_ = static_cast<bool>(msg.Range_2);
+    rear_range3_ = static_cast<bool>(msg.Range_3);
+    emit rearRange1Changed();
+    emit rearRange2Changed();
+    emit rearRange3Changed();
+}
+
+void Backend::LidarLeftCallback(const agf_msgs::SafetyStt &msg)
+{
+    ROS_WARN("Callback /lidar_left");
+    left_range1_ = static_cast<bool>(msg.Range_1);
+    left_range2_ = static_cast<bool>(msg.Range_2);
+    left_range3_ = static_cast<bool>(msg.Range_3);
+    emit leftRange1Changed();
+    emit leftRange2Changed();
+    emit leftRange3Changed();
+}
+
+void Backend::standartIoCallback(const std_stamped_msgs::StringStamped::ConstPtr &msg)
+{
+    ROS_WARN("Callback /standard_io");
+    std::string data = msg->data;
+    ROS_WARN("Received JSON: %s", data.c_str());
+    try
+    {
+        json jsondata = json::parse(data);
+
+        autoManualSw_ = jsondata["auto_manual_sw"].get<int>() == 1;
+        plcStt_ = jsondata["plc_stt"].get<int>() == 1;
+        stopButton_ = jsondata["stop_1_button"].get<int>() == 1;
+        startButton_ = jsondata["start_1_button"].get<int>() == 1;
+        resetButton_ = jsondata["reset_button"].get<int>() == 1;
+        emgButton_ = jsondata["emg_button"].get<int>() == 1;
+        forkSensor_ = jsondata["fork_sensor"].get<int>() == 1;
+        detectPalletSw_ = jsondata["detect_pallet_sw"].get<int>() == 1;
+        detectPalletSensor_ = jsondata["detect_pallet_sensor"].get<int>() == 1;
+        forkControlAngleSensor_ = jsondata["fork_control_angle_sensor"].get<int>();
+        parkingBreakSensor_ = jsondata["parking_break_sensor"].get<int>() == 1;
+        controlOleiLidarSensor_ = jsondata["control_olei_lidar_sensor"].get<int>() == 1;
+    }
+    catch (const std::exception &e)
+    {
+        ROS_WARN("Loi chuyen doi json callback /standard_io: %s", e.what());
+    }
+
+    emit autoManualSwChanged();
+    emit plcSttChanged();
+    emit stopButtonChanged();
+    emit startButtonChanged();
+    emit resetButtonChanged();
+    emit emgButtonChanged();
+    emit forkSensorChanged();
+    emit detectPalletSwChanged();
+    emit detectPalletSensorChanged();
+    emit forkControlAngleSensorChanged();
+    emit parkingBreakSensorChanged();
+    emit controlOleiLidarSensorChanged();
+}
+
 int Backend::getFastechRear(int index)
 {
     return fastechData[int(index) - 1];
@@ -234,6 +325,107 @@ int Backend::getFastechRear(int index)
 int Backend::getFastechFront(int index)
 {
     return fastechDataOutput[int(index) - 1];
+}
+
+bool Backend::front_range1() const
+{
+    return front_range1_;
+}
+bool Backend::front_range2() const
+{
+    return front_range2_;
+}
+bool Backend::front_range3() const
+{
+    return front_range3_;
+}
+
+bool Backend::right_range1() const
+{
+    return right_range1_;
+}
+bool Backend::right_range2() const
+{
+    return right_range2_;
+}
+bool Backend::right_range3() const
+{
+    return right_range3_;
+}
+
+bool Backend::rear_range1() const
+{
+    return rear_range1_;
+}
+bool Backend::rear_range2() const
+{
+    return rear_range2_;
+}
+bool Backend::rear_range3() const
+{
+    return rear_range3_;
+}
+
+bool Backend::left_range1() const
+{
+    return left_range1_;
+}
+bool Backend::left_range2() const
+{
+    return left_range2_;
+}
+bool Backend::left_range3() const
+{
+    return left_range3_;
+}
+
+bool Backend::autoManualSw() const
+{
+    return autoManualSw_;
+}
+bool Backend::plcStt() const
+{
+    return plcStt_;
+}
+bool Backend::stopButton() const
+{
+    return stopButton_;
+}
+bool Backend::startButton() const
+{
+    return startButton_;
+}
+bool Backend::resetButton() const
+{
+    return resetButton_;
+}
+bool Backend::emgButton() const
+{
+    return emgButton_;
+}
+bool Backend::forkSensor() const
+{
+    return forkSensor_;
+}
+bool Backend::detectPalletSw() const
+{
+    return detectPalletSw_;
+}
+bool Backend::detectPalletSensor() const
+{
+    return detectPalletSensor_;
+}
+int Backend::forkControlAngleSensor() const
+{
+    return forkControlAngleSensor_;
+}
+bool Backend::parkingBreakSensor() const
+{
+    return parkingBreakSensor_;
+}
+bool Backend::controlOleiLidarSensor() const
+{
+    return controlOleiLidarSensor_;
 }
 
 double Backend::batteryPercentage() const

@@ -91,7 +91,9 @@
         "filesystem": "cpp",
         "source_location": "cpp",
         "qstring": "cpp",
-        "qdebug": "cpp"
+        "qdebug": "cpp",
+        "*.ipp": "cpp",
+        "qjsonvalue": "cpp"
     },
     "C_Cpp.errorSquiggles": "disabled",
     "ros.distro": "noetic"

@@ -2,6 +2,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonValue>
+#include <regex>
 
 void GetQueueTask::run()
 {
@@ -374,7 +375,13 @@ void TrackDBChanges::run()
     //     }
     // }
 }
-
+std::string fixInvalidJson(const std::string &jsonStr)
+{
+    std::string fixedJson = jsonStr;
+    std::regex invalidCommaPattern(R"(\b(\d+),(\d+)\b)");  // Tìm số có dấu `,`
+    fixedJson = std::regex_replace(fixedJson, invalidCommaPattern, "$1.$2");  // Thay `,` thành `.`
+    return fixedJson;
+}
 void GetCellsProperties::run()
 {
     // std::lock_guard<std::mutex> lock(mtx_);  // lock MongoDBClient
@@ -420,12 +427,25 @@ void GetCellsProperties::run()
                 emit vectorTaskFinished(PALLET_BUFFER_GET_ALL, cellsProperties);
                 continue;
             }
-            std::vector<std ::string> cellsProperties2;
+            std::vector<std::string> cellsProperties2;
             for (std::string doc : cellsProperties)
             {
-                ModelBuffer mb(json::parse(doc));
-                cellsProperties2.push_back(mb.stringFormat());
-                // std::cout << "buffer string: " << mb.stringFormat() << "\n";
+                try
+                {
+                    // std::cout << "Raw JSON doc: " << doc << std::endl;
+                    std::string fixedDoc = fixInvalidJson(doc);
+                    nlohmann::json parsed_json = nlohmann::json::parse(fixedDoc);
+                    ModelBuffer mb(parsed_json);
+                    std::string bufferStr = mb.stringFormat();
+                    cellsProperties2.push_back(bufferStr);
+                    // std::cout << "buffer string: " << bufferStr << "\n";
+                }
+                catch (const nlohmann::json::parse_error &e)
+                {
+                    std::cerr << "JSON parse error: " << e.what() << "\n";
+                    std::cerr << "Error in document: " << doc << "\n";
+                    continue; // Bỏ qua JSON bị lỗi, không làm crash chương trình
+                }
             }
             // qDebug() << "vectortask finished: " << collection << "\n";
             emit vectorTaskFinished(PALLET_BUFFER_GET_ALL, cellsProperties2);

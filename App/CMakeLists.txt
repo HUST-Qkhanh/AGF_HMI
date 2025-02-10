@@ -21,6 +21,7 @@ find_package(catkin REQUIRED COMPONENTS
   roscpp
   std_msgs
   std_stamped_msgs
+  agf_msgs
 )
 
 # find_package(mongocxx REQUIRED)
@@ -35,6 +36,7 @@ catkin_package(CATKIN_DEPENDS
   roscpp
   std_msgs
   std_stamped_msgs
+  agf_msgs
 )
 
 # Include directories

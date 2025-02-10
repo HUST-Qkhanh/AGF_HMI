@@ -40,6 +40,7 @@
 <file>RosQML2Content/Screen01.qml</file>
 <file>RosQML2Content/Screen02.qml</file>
 <file>RosQML2Content/Screen03.qml</file>
+<file>RosQML2Content/Sensors_monitor.qml</file>
 <file>RosQML2Content/asset/MeikoLogo.svg</file>
 <file>RosQML2Content/asset/Setting.svg</file>
 <file>RosQML2Content/asset/Vector 48 (Stroke).svg</file>
@@ -97,6 +98,13 @@
 <file>RosQML2Content/images/setup.svg</file>
 <file>RosQML2Content/images/sound.svg</file>
 <file>RosQML2Content/images/tv.svg</file>
+<file>RosQML2Content/images/forklift14.png</file>
+<file>RosQML2Content/images/sensor_icon.png</file>
+<file>RosQML2Content/images/handbrake.png</file>
+<file>RosQML2Content/images/car_battery.png</file>
+<file>RosQML2Content/images/high_temperature.png</file>
+<file>RosQML2Content/images/steering.png</file>
+<file>RosQML2Content/images/plc.png</file>
 <file>config.json</file>
 <file>qtquickcontrols2.conf</file>
 <file>user_agf1.json</file>

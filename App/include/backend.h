@@ -10,6 +10,8 @@
 #include <std_msgs/Int8.h>
 #include <std_msgs/String.h>
 #include <std_msgs/UInt32.h>
+#include <std_msgs/Bool.h>
+#include <agf_msgs/SafetyStt.h>
 #include <std_srvs/Empty.h>
 #include <std_stamped_msgs/EmptyStamped.h>
 #include <std_stamped_msgs/Float32Stamped.h>
@@ -79,6 +81,34 @@ class Backend : public QObject
     Q_PROPERTY(double getAngular READ getAngular NOTIFY velChanged)
     Q_PROPERTY(QString systemStatus READ systemStatus NOTIFY systemStatusChanged)
     Q_PROPERTY(QString updateStatus READ updateStatus NOTIFY updateStatusChanged)
+    
+    // Safety Lidar
+    Q_PROPERTY(bool front_range1 READ front_range1 NOTIFY frontRange1Changed)
+    Q_PROPERTY(bool front_range2 READ front_range2 NOTIFY frontRange2Changed)
+    Q_PROPERTY(bool front_range3 READ front_range3 NOTIFY frontRange3Changed)
+    Q_PROPERTY(bool right_range1 READ right_range1 NOTIFY rightRange1Changed)
+    Q_PROPERTY(bool right_range2 READ right_range2 NOTIFY rightRange2Changed)
+    Q_PROPERTY(bool right_range3 READ right_range3 NOTIFY rightRange3Changed)
+    Q_PROPERTY(bool rear_range1 READ rear_range1 NOTIFY rearRange1Changed)
+    Q_PROPERTY(bool rear_range2 READ rear_range2 NOTIFY rearRange2Changed)
+    Q_PROPERTY(bool rear_range3 READ rear_range3 NOTIFY rearRange3Changed)
+    Q_PROPERTY(bool left_range1 READ left_range1 NOTIFY leftRange1Changed)
+    Q_PROPERTY(bool left_range2 READ left_range2 NOTIFY leftRange2Changed)
+    Q_PROPERTY(bool left_range3 READ left_range3 NOTIFY leftRange3Changed)
+    // IO SENSORS
+    Q_PROPERTY(bool autoManualSw READ autoManualSw NOTIFY autoManualSwChanged)
+    Q_PROPERTY(bool plcStt READ plcStt NOTIFY plcSttChanged)
+    Q_PROPERTY(bool stopButton READ stopButton NOTIFY stopButtonChanged)
+    Q_PROPERTY(bool startButton READ startButton NOTIFY startButtonChanged)
+    Q_PROPERTY(bool resetButton READ resetButton NOTIFY resetButtonChanged)
+    Q_PROPERTY(bool emgButton READ emgButton NOTIFY emgButtonChanged)
+    Q_PROPERTY(bool forkSensor READ forkSensor NOTIFY forkSensorChanged)
+    Q_PROPERTY(bool detectPalletSw READ detectPalletSw NOTIFY detectPalletSwChanged)
+    Q_PROPERTY(bool detectPalletSensor READ detectPalletSensor NOTIFY detectPalletSensorChanged)
+    Q_PROPERTY(int forkControlAngleSensor READ forkControlAngleSensor NOTIFY forkControlAngleSensorChanged)
+    Q_PROPERTY(bool parkingBreakSensor READ parkingBreakSensor NOTIFY parkingBreakSensorChanged)
+    Q_PROPERTY(bool controlOleiLidarSensor READ controlOleiLidarSensor NOTIFY controlOleiLidarSensorChanged)
+
 
     Q_PROPERTY(QString fetchedBufferJson READ getBufferJson NOTIFY bufferJsonChanged)
 
@@ -164,6 +194,37 @@ public slots:
     void colorPalletBuffer(const std::vector<std::string> &result);
 
 signals:
+
+    void frontRange1Changed();
+    void frontRange2Changed();
+    void frontRange3Changed();
+
+    void rightRange1Changed();
+    void rightRange2Changed();
+    void rightRange3Changed();
+
+    void rearRange1Changed();
+    void rearRange2Changed();
+    void rearRange3Changed();
+
+    void leftRange1Changed();
+    void leftRange2Changed();
+    void leftRange3Changed();
+
+    void autoManualSwChanged();
+    void plcSttChanged();
+    void stopButtonChanged();
+    void startButtonChanged();
+    void resetButtonChanged();
+    void emgButtonChanged();
+    void forkSensorChanged();
+    void detectPalletSwChanged();
+    void detectPalletSensorChanged();
+    void forkControlAngleSensorChanged();
+    void parkingBreakSensorChanged();
+    void controlOleiLidarSensorChanged();
+
+
     void batteryPercentageChanged();
     void batteryVoltageChanged();
     void batteryCurrentChanged();
@@ -236,6 +297,12 @@ private:
     // ros::Subscriber run_pause_sub;
     ros::Subscriber pallet_status_sub;
     ros::Subscriber system_status_sub;
+    ros::Subscriber lidar_front_sub;
+    ros::Subscriber lidar_right_sub;
+    ros::Subscriber lidar_rear_sub;
+    ros::Subscriber lidar_left_sub;
+    ros::Subscriber standart_io_sub;
+
 
     ros::Publisher robot_mode_pub;
     ros::Publisher request_run_stop_pub;
@@ -269,10 +336,45 @@ private:
     void fastechOutputCallBack(const std_msgs::Int16MultiArray::ConstPtr &msg);
     void cmdVelCallBack(const geometry_msgs::Twist &msg);
     void systemStatusCallback(const std_stamped_msgs::StringStamped::ConstPtr &msg);
-    // void standardIoCallback(const std_stamped_msgs::StringStamped &msg);
+    
+    void LidarFrontCallback(const agf_msgs::SafetyStt &msg);
+    void LidarRightCallback(const agf_msgs::SafetyStt &msg);
+    void LidarRearCallback(const agf_msgs::SafetyStt &msg);
+    void LidarLeftCallback(const agf_msgs::SafetyStt &msg);
+    void standartIoCallback(const std_stamped_msgs::StringStamped::ConstPtr &msg);
+
 
     MongoDBClient *dbClient_ = MongoDBClient::getInstance();
     std::mutex mutex_;
+
+    bool front_range1_;
+    bool front_range2_;
+    bool front_range3_;
+
+    bool right_range1_;
+    bool right_range2_;
+    bool right_range3_;
+
+    bool rear_range1_;
+    bool rear_range2_;
+    bool rear_range3_;
+
+    bool left_range1_;
+    bool left_range2_;
+    bool left_range3_;
+
+    bool autoManualSw_;
+    bool plcStt_;
+    bool stopButton_;
+    bool startButton_;
+    bool resetButton_;
+    bool emgButton_;
+    bool forkSensor_;
+    bool detectPalletSw_;
+    bool detectPalletSensor_;
+    int forkControlAngleSensor_;
+    bool parkingBreakSensor_;
+    bool controlOleiLidarSensor_;
 
     double batteryVoltageStr;
     double batteryPercentageStr;
@@ -421,6 +523,35 @@ public:
     QString getBufferJson() const;
     double getLinear() const;
     double getAngular() const;
+
+    bool front_range1() const;
+    bool front_range2() const;
+    bool front_range3() const;
+
+    bool right_range1() const;
+    bool right_range2() const;
+    bool right_range3() const;
+
+    bool rear_range1() const;
+    bool rear_range2() const;
+    bool rear_range3() const;
+
+    bool left_range1() const;
+    bool left_range2() const;
+    bool left_range3() const;
+
+    bool autoManualSw() const;
+    bool plcStt() const;
+    bool stopButton() const;
+    bool startButton() const;
+    bool resetButton() const;
+    bool emgButton() const;
+    bool forkSensor() const;
+    bool detectPalletSw() const;
+    bool detectPalletSensor() const;
+    int forkControlAngleSensor() const;
+    bool parkingBreakSensor() const;
+    bool controlOleiLidarSensor() const;
 
     QVariantList getQueueListModel() const;
     QVariantList getBufferListModel() const;
