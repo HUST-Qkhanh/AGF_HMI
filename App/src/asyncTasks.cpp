@@ -434,6 +434,7 @@ void GetCellsProperties::run()
                 {
                     // std::cout << "Raw JSON doc: " << doc << std::endl;
                     std::string fixedDoc = fixInvalidJson(doc);
+                    std::cout << "Raw JSON fixedDoc: " << fixedDoc << std::endl;
                     nlohmann::json parsed_json = nlohmann::json::parse(fixedDoc);
                     ModelBuffer mb(parsed_json);
                     std::string bufferStr = mb.stringFormat();

@@ -645,6 +645,13 @@ bool Backend::check_account(const QString &username, const QString &password)
     return dbClient_->validateLogin(username, password);
 }
 
+QString Backend::fixInvalidJson(const QString &jsonStr)
+{
+    std::string jsonStdStr = jsonStr.toStdString();  // Chuyển đổi QString sang std::string
+    std::regex invalidCommaPattern(R"(\b(\d+),(\d+)\b)");  // Tìm số có dấu `,`
+    std::string fixedJson = std::regex_replace(jsonStdStr, invalidCommaPattern, "$1.$2");  // Thay `,` thành `.`
+    return QString::fromStdString(fixedJson);  // Chuyển đổi std::string sang QString
+}
 /*
 
     ____    _    _     _     ____    _    ____ _  ______

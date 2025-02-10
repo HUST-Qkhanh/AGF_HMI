@@ -45,7 +45,7 @@ Item {
 
     function updateBufferPallet(jsonStr) {
         var jsonObj = JSON.parse(jsonStr); // Parse the JSON string into a JavaScript object
-
+        console.log("Json String: " + jsonObj);
         // Update the text fields with parsed data
         _id = jsonObj.id.toString() || "";
         _zone = jsonObj.zone_id.toString() || "";
@@ -106,7 +106,8 @@ Item {
     function getBufferPallet() {
         var jsonBuffer = backend.fetchedBufferJson;
         console.log("Fetched buffer json:" + jsonBuffer);
-        updateBufferPallet(jsonBuffer);
+        var fixed_json = backend.fixInvalidJson(jsonBuffer);
+        updateBufferPallet(fixed_json);
     }
 
     /*

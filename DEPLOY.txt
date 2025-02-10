@@ -3,7 +3,7 @@
     -appimage -qmldir=/home/hoangdc/Qt/6.8.1/gcc_64/qml \
     -exclude-libs=libqsqlmimer -qmake=/home/hoangdc/Qt/6.8.1/gcc_64/bin/qmake -verbose=2
 
-~/linuxdeployqt-continuous-x86_64.AppImage \          
+~./linuxdeployqt-continuous-x86_64.AppImage \          
   /home/hoangdc/AGF/HMI/qt_hmi/build/RosQML2App \
   -appimage \
   -qmldir=/home/hoangdc/Qt/6.8.1/gcc_64/qml \
@@ -39,3 +39,11 @@ hoangdc@hoangdc:~/AGF/HMI/qt_hmi/build$ export QT_QPA_PLATFORM_PLUGIN_PATH=/home
 hoangdc@hoangdc:~/AGF/HMI/qt_hmi/build$ export QML2_IMPORT_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/qml:/home/hoangdc/Qt/6.8.1/gcc_64/qml/QtQuick
 hoangdc@hoangdc:~/AGF/HMI/qt_hmi/build$ source ~/.bashrc
 hoangdc@hoangdc:~/AGF/HMI/qt_hmi/build$ ./RosQML2App
+
+
+export LD_LIBRARY_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:$LD_LIBRARY_PATH
+export QT_QPA_PLATFORM_PLUGIN_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/plugins/platforms
+export QML_IMPORT_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/qml
+export QML2_IMPORT_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/qml
+./RosQML2App
