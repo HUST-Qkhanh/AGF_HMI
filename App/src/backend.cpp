@@ -34,11 +34,12 @@ Backend::Backend(QObject *parent)
     pallet_status_sub = nh.subscribe("/empty_topic", 1, &Backend::palletStatusCallback, this);
     system_status_sub = nh.subscribe("/current_triggered_mission", 1, &Backend::systemStatusCallback, this);
 
-    lidar_front_sub = nh.subscribe("/data_safety_1", 1, &Backend::LidarFrontCallback, this);
+    lidar_front_sub = nh.subscribe("/data_safety_4", 1, &Backend::LidarFrontCallback, this);
     lidar_right_sub = nh.subscribe("/data_safety_2", 1, &Backend::LidarRightCallback, this);
-    lidar_rear_sub = nh.subscribe("/data_safety_3", 1, &Backend::LidarRearCallback, this);
-    lidar_left_sub = nh.subscribe("/data_safety_4", 1, &Backend::LidarLeftCallback, this);
-    standart_io_sub = nh.subscribe("/standart_io", 1, &Backend::standartIoCallback, this);
+    lidar_rear_sub = nh.subscribe("/data_safety_1", 1, &Backend::LidarRearCallback, this);
+    lidar_left_sub = nh.subscribe("/data_safety_3", 1, &Backend::LidarLeftCallback, this);
+    standart_io_sub = nh.subscribe("/standard_io", 5, &Backend::standartIoCallback, this);
+    door_io_sub = nh.subscribe("/safety_canon_door_sensors", 5, &Backend::doorCallBack, this);
 
     request_run_stop_pub = nh.advertise<std_stamped_msgs::StringStamped>("/request_run_stop", 1);
     reset_error_pub = nh.advertise<std_stamped_msgs::EmptyStamped>("/reset_error", 1);
@@ -317,6 +318,26 @@ void Backend::standartIoCallback(const std_stamped_msgs::StringStamped::ConstPtr
     emit controlOleiLidarSensorChanged();
 }
 
+void Backend::doorCallBack(const std_msgs::Int32MultiArray::ConstPtr &msg)
+{
+    ROS_WARN("Callback door: ");
+
+    if (msg->data.size() < 4) {
+        ROS_ERROR("Received door data array is too short!");
+        return;
+    }
+
+    door1_ = msg->data[0] == 1;
+    door2_ = msg->data[1] == 1;
+    door3_ = msg->data[2] == 1;
+    door4_ = msg->data[3] == 1;
+
+    emit door1Changed();
+    emit door2Changed();
+    emit door3Changed();
+    emit door4Changed();
+}
+
 int Backend::getFastechRear(int index)
 {
     return fastechData[int(index) - 1];
@@ -426,6 +447,23 @@ bool Backend::parkingBreakSensor() const
 bool Backend::controlOleiLidarSensor() const
 {
     return controlOleiLidarSensor_;
+}
+
+bool Backend::door1() const
+{
+    return door1_;
+}
+bool Backend::door2() const
+{
+    return door2_;
+}
+bool Backend::door3() const
+{
+    return door3_;
+}
+bool Backend::door4() const
+{
+    return door4_;
 }
 
 double Backend::batteryPercentage() const

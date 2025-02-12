@@ -10,42 +10,27 @@ Rectangle {
 
     Rectangle {
         id: rectangle
-        height: parent.height * 0.12
-        radius: Constants.borderRadiusMedium
+        color: "#cecece"
+        radius: 10
+        border.width: 1
         anchors.left: rectangle3.right
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.leftMargin: 6
-        anchors.rightMargin: 6
-        anchors.topMargin: 6
-        color: Constants.secondaryColor
-
-        Text {
-            id: text1
-            color: "#ffffff"
-            text: qsTr("SETUP")
-            anchors.fill: parent
-            anchors.rightMargin: 0
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-            font.italic: true
-            font.bold: true
-            font.pointSize: 0.4 * parent.heigth
-        }
-    }
-
-    Loader {
-        id: loader
-        anchors.left: rectangle3.right
-        anchors.right: parent.right
-        anchors.top: rectangle.bottom
         anchors.bottom: parent.bottom
+
         anchors.leftMargin: 6
         anchors.rightMargin: 6
         anchors.topMargin: 6
         anchors.bottomMargin: 6
-        source: "MyVolume_page.qml"
+        Loader {
+            id: loader
+            anchors.left: rectangle3.right
+            anchors.fill: parent
+            source: "Setting_wifi_page.qml"
+        }
     }
+
+
 
     Rectangle {
         id: rectangle3
@@ -68,6 +53,25 @@ Rectangle {
             id: toolBar
 
             RoundButton {
+                id: wifi_button
+                visible: true
+                radius: Constants.borderRadiusMedium
+                text: qsTr("Wifi")
+                icon.color: "#3044d4"
+                padding: 0
+                Layout.fillWidth: true
+                Layout.preferredHeight: 0.15 * parent.height
+                highlighted: true
+                font.italic: false
+                font.pointSize: 0.2 * height
+                onClicked: {
+                    loader.source = "Setting_wifi_page.qml"
+                    // stackView.push(volume_component)
+                    // volume_current = backend.getVolume()
+                }
+            }
+
+            RoundButton {
                 id: volume_button
                 visible: true
                 radius: Constants.borderRadiusMedium
@@ -75,7 +79,7 @@ Rectangle {
                 padding: 0
                 Layout.fillWidth: true
                 Layout.preferredHeight: 0.15 * parent.height
-                highlighted: true
+                highlighted: false
                 font.italic: false
                 font.pointSize: 0.2 * height
                 onClicked: {
@@ -108,6 +112,7 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
             }
+
 
 
 

@@ -13,12 +13,12 @@ qt6_add_qml_module(Generated_QtQuick3D_Forklift
     RESOURCES
         "_importdata.json"
         "meshes/plane_008_mesh.mesh"
-        "meshes/sphere_mesh.mesh"
+        "meshes/plane_003_mesh.mesh"
+        "meshes/plane_000_mesh.mesh"
         "meshes/plane_009_mesh.mesh"
         "meshes/plane_002_mesh.mesh"
-        "meshes/plane_000_mesh.mesh"
-        "meshes/plane_003_mesh.mesh"
         "meshes/plane_001_mesh.mesh"
+        "meshes/sphere_mesh.mesh"
 )
 
 

@@ -17,6 +17,7 @@
 #include <std_stamped_msgs/Float32Stamped.h>
 #include <std_stamped_msgs/StringService.h>
 #include <std_stamped_msgs/StringStamped.h>
+#include <std_msgs/Int32MultiArray.h>
 #include <threadPoolManager.h>
 #include <yaml-cpp/yaml.h>
 
@@ -108,7 +109,10 @@ class Backend : public QObject
     Q_PROPERTY(int forkControlAngleSensor READ forkControlAngleSensor NOTIFY forkControlAngleSensorChanged)
     Q_PROPERTY(bool parkingBreakSensor READ parkingBreakSensor NOTIFY parkingBreakSensorChanged)
     Q_PROPERTY(bool controlOleiLidarSensor READ controlOleiLidarSensor NOTIFY controlOleiLidarSensorChanged)
-
+    Q_PROPERTY(bool door1 READ door1 NOTIFY door1Changed)
+    Q_PROPERTY(bool door2 READ door2 NOTIFY door2Changed)
+    Q_PROPERTY(bool door3 READ door3 NOTIFY door3Changed)
+    Q_PROPERTY(bool door4 READ door4 NOTIFY door4Changed)
 
     Q_PROPERTY(QString fetchedBufferJson READ getBufferJson NOTIFY bufferJsonChanged)
 
@@ -224,6 +228,10 @@ signals:
     void parkingBreakSensorChanged();
     void controlOleiLidarSensorChanged();
 
+    void door1Changed();
+    void door2Changed();
+    void door3Changed();
+    void door4Changed();
 
     void batteryPercentageChanged();
     void batteryVoltageChanged();
@@ -302,6 +310,7 @@ private:
     ros::Subscriber lidar_rear_sub;
     ros::Subscriber lidar_left_sub;
     ros::Subscriber standart_io_sub;
+    ros::Subscriber door_io_sub;
 
 
     ros::Publisher robot_mode_pub;
@@ -342,7 +351,7 @@ private:
     void LidarRearCallback(const agf_msgs::SafetyStt &msg);
     void LidarLeftCallback(const agf_msgs::SafetyStt &msg);
     void standartIoCallback(const std_stamped_msgs::StringStamped::ConstPtr &msg);
-
+    void doorCallBack(const std_msgs::Int32MultiArray::ConstPtr &msg);
 
     MongoDBClient *dbClient_ = MongoDBClient::getInstance();
     std::mutex mutex_;
@@ -375,6 +384,11 @@ private:
     int forkControlAngleSensor_;
     bool parkingBreakSensor_;
     bool controlOleiLidarSensor_;
+
+    bool door1_;
+    bool door2_;
+    bool door3_;
+    bool door4_;
 
     double batteryVoltageStr;
     double batteryPercentageStr;
@@ -552,6 +566,11 @@ public:
     int forkControlAngleSensor() const;
     bool parkingBreakSensor() const;
     bool controlOleiLidarSensor() const;
+
+    bool door1() const;
+    bool door2() const;
+    bool door3() const;
+    bool door4() const;
 
     QVariantList getQueueListModel() const;
     QVariantList getBufferListModel() const;

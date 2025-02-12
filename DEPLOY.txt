@@ -3,15 +3,16 @@
     -appimage -qmldir=/home/hoangdc/Qt/6.8.1/gcc_64/qml \
     -exclude-libs=libqsqlmimer -qmake=/home/hoangdc/Qt/6.8.1/gcc_64/bin/qmake -verbose=2
 
-~./linuxdeployqt-continuous-x86_64.AppImage \          
-  /home/hoangdc/AGF/HMI/qt_hmi/build/RosQML2App \
-  -appimage \
-  -qmldir=/home/hoangdc/Qt/6.8.1/gcc_64/qml \
-  -exclude-libs=libqsqlmimer \
-  -verbose=2
+~/linuxdeployqt-continuous-x86_64.AppImage \
+    /home/hoangdc/AGF/HMI/qt_hmi/build/RosQML2App \
+    -appimage \
+    -qmldir=/home/hoangdc/Qt/6.8.1/gcc_64/qml \
+    -exclude-libs=libqsqlmimer \
+    -verbose=2
 
 
-scp -r /home/hoangdc/AGF/HMI/qt_hmi/build mkac@192.168.0.10:/home/mkac/test_build
+
+scp -r /home/hoangdc/AGF/HMI/qt_hmi/build mkac@192.168.0.10:/home/mkac/
 
 
 # intall mongocxx

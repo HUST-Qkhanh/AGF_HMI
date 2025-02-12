@@ -28,7 +28,7 @@
 <file>RosQML2Content/KeyboardStyle.qml</file>
 <file>RosQML2Content/List1.qml</file>
 <file>RosQML2Content/LoginPopup.qml</file>
-<!-- <file>RosQML2Content/Login_Popup.qml</file> -->
+<file>RosQML2Content/Setting_wifi_page.qml</file>
 <file>RosQML2Content/Mission.qml</file>
 <file>RosQML2Content/MyActionButtonLayout.qml</file>
 <file>RosQML2Content/MyBuffer_item.qml</file>
@@ -105,6 +105,8 @@
 <file>RosQML2Content/images/high_temperature.png</file>
 <file>RosQML2Content/images/steering.png</file>
 <file>RosQML2Content/images/plc.png</file>
+<file>RosQML2Content/images/door_closed.png</file>
+<file>RosQML2Content/images/open_door.png</file>
 <file>config.json</file>
 <file>qtquickcontrols2.conf</file>
 <file>user_agf1.json</file>

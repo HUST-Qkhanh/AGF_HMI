@@ -32,7 +32,7 @@ RowLayout {
         Layout.fillHeight: true
         highlighted: true
         font.bold: true
-        font.pointSize: 45 * parent.height / 420
+        font.pointSize: 65 * parent.height / 420
         radius: Constants.borderRadiusLarge
 
         onClicked: {
@@ -58,7 +58,7 @@ RowLayout {
         Layout.fillHeight: true
         highlighted: true
         font.bold: true
-        font.pointSize: 45 * parent.height / 420
+        font.pointSize: 65 * parent.height / 420
         radius: Constants.borderRadiusLarge
         onClicked: {
             wasResetButtonPressed = true;
@@ -88,7 +88,7 @@ RowLayout {
         id: status_button
         text: "RUNNING"
         highlighted: true
-        font.pointSize: 45 * parent.height / 420
+        font.pointSize: 65 * parent.height / 420
         font.bold: true
         radius: Constants.borderRadiusLarge
         Layout.preferredWidth: actionButtonLayout.buttonWidth
@@ -105,7 +105,7 @@ RowLayout {
         id: mode_button
         text: "MANUAL"
         highlighted: true
-        font.pointSize: 45 * parent.height / 420
+        font.pointSize: 65 * parent.height / 420
         font.bold: true
         radius: Constants.borderRadiusLarge
         Layout.preferredWidth: actionButtonLayout.buttonWidth

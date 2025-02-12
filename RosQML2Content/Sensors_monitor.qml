@@ -205,7 +205,7 @@ Page {
                         x: 115
                         y: 58
                         color: "#ffffff"
-                        text: qsTr("3")
+                        text: qsTr("None")
                         anchors.right: parent.right
                         anchors.top: _text_sesnor3.top
                         anchors.rightMargin: 0.08*parent.width
@@ -828,9 +828,63 @@ Page {
                             width: 50
                             color: "#000000"
                             radius: 5
-                            border.color: "#16bd86"
+                            border.color: "#000000"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
+                            Text {
+                                id: _text7
+                                x: -35
+                                y: 35
+                                color: "#ffffff"
+                                text: qsTr("DOOR 1")
+                                anchors.bottom: parent.bottom
+                                anchors.bottomMargin: 2
+                                font.pixelSize: parent.height * 0.14
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                                anchors.horizontalCenterOffset: 0
+                                anchors.horizontalCenter: parent.horizontalCenter
+                            }
+
+                            RoundButton {
+                                id: door_1
+                                x: -29
+                                y: 10
+                                width: parent.height*0.5
+                                height: parent.height*0.5
+                                radius: Constants.borderRadiusSmall
+                                text: qsTr("DOOR 1")
+                                anchors.verticalCenter: parent.verticalCenter
+                                anchors.verticalCenterOffset: 0
+                                anchors.horizontalCenterOffset: 0
+                                topInset: 0
+                                spacing: 0
+                                smooth: true
+                                rightInset: 0
+                                padding: 50 * parent.height / 1080
+                                leftInset: 0
+                                icon.width: 500
+                                icon.source: "images/open_door.png"
+                                icon.height: 500
+                                icon.color: "#ff0000"
+                                icon.cache: false
+                                hoverEnabled: false
+                                highlighted: false
+                                font.weight: Font.Normal
+                                font.pointSize: 5
+                                font.family: "ubuntu"
+                                font.bold: false
+                                flat: true
+                                enabled: true
+                                display: AbstractButton.IconOnly
+                                bottomInset: 0
+                                baselineOffset: 0
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                activeFocusOnTab: false
+                                Layout.preferredHeight: width*0.8
+                                Layout.fillWidth: true
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                            }
                         }
 
                         Rectangle {
@@ -838,9 +892,63 @@ Page {
                             width: 50
                             color: "#000000"
                             radius: 5
-                            border.color: "#16bd86"
+                            border.color: "#000000"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
+                            Text {
+                               id: _text8
+                               x: -35
+                               y: 35
+                               color: "#ffffff"
+                               text: qsTr("DOOR 2")
+                               anchors.bottom: parent.bottom
+                               anchors.bottomMargin: 2
+                               font.pixelSize: parent.height * 0.14
+                               horizontalAlignment: Text.AlignHCenter
+                               verticalAlignment: Text.AlignVCenter
+                               anchors.horizontalCenterOffset: 0
+                               anchors.horizontalCenter: parent.horizontalCenter
+                            }
+
+                            RoundButton {
+                               id: door_2
+                               x: -29
+                               y: 10
+                               width: parent.height*0.5
+                               height: parent.height*0.5
+                               radius: Constants.borderRadiusSmall
+                               text: qsTr("DOOR 2")
+                               anchors.verticalCenter: parent.verticalCenter
+                               anchors.verticalCenterOffset: 0
+                               anchors.horizontalCenterOffset: 0
+                               topInset: 0
+                               spacing: 0
+                               smooth: true
+                               rightInset: 0
+                               padding: 50 * parent.height / 1080
+                               leftInset: 0
+                               icon.width: 500
+                               icon.source: "images/open_door.png"
+                               icon.height: 500
+                               icon.color: "#ff0000"
+                               icon.cache: false
+                               hoverEnabled: false
+                               highlighted: false
+                               font.weight: Font.Normal
+                               font.pointSize: 5
+                               font.family: "ubuntu"
+                               font.bold: false
+                               flat: true
+                               enabled: true
+                               display: AbstractButton.IconOnly
+                               bottomInset: 0
+                               baselineOffset: 0
+                               anchors.horizontalCenter: parent.horizontalCenter
+                               activeFocusOnTab: false
+                               Layout.preferredHeight: width*0.8
+                               Layout.fillWidth: true
+                               Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                            }
                         }
 
                         Rectangle {
@@ -848,18 +956,126 @@ Page {
                             width: 50
                             color: "#000000"
                             radius: 5
-                            border.color: "#16bd86"
+                            border.color: "#000000"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
+                            Text {
+                                id: _text9
+                                x: -35
+                                y: 35
+                                color: "#ffffff"
+                                text: qsTr("DOOR 3")
+                                anchors.bottom: parent.bottom
+                                anchors.bottomMargin: 2
+                                font.pixelSize: parent.height * 0.14
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                                anchors.horizontalCenterOffset: 0
+                                anchors.horizontalCenter: parent.horizontalCenter
+                            }
+
+                            RoundButton {
+                                id: door_3
+                                x: -29
+                                y: 10
+                                width: parent.height*0.5
+                                height: parent.height*0.5
+                                radius: Constants.borderRadiusSmall
+                                text: qsTr("DOOR 3")
+                                anchors.verticalCenter: parent.verticalCenter
+                                anchors.verticalCenterOffset: 0
+                                anchors.horizontalCenterOffset: 0
+                                topInset: 0
+                                spacing: 0
+                                smooth: true
+                                rightInset: 0
+                                padding: 50 * parent.height / 1080
+                                leftInset: 0
+                                icon.width: 500
+                                icon.source: "images/open_door.png"
+                                icon.height: 500
+                                icon.color: "#ff0000"
+                                icon.cache: false
+                                hoverEnabled: false
+                                highlighted: false
+                                font.weight: Font.Normal
+                                font.pointSize: 5
+                                font.family: "ubuntu"
+                                font.bold: false
+                                flat: true
+                                enabled: true
+                                display: AbstractButton.IconOnly
+                                bottomInset: 0
+                                baselineOffset: 0
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                activeFocusOnTab: false
+                                Layout.preferredHeight: width*0.8
+                                Layout.fillWidth: true
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                            }
                         }
                         Rectangle {
                             id: rectangle_state10
                             width: 50
                             color: "#000000"
                             radius: 5
-                            border.color: "#16bd86"
+                            border.color: "#000000"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
+                            Text {
+                                id: _text10
+                                x: -35
+                                y: 35
+                                color: "#ffffff"
+                                text: qsTr("DOOR 4")
+                                anchors.bottom: parent.bottom
+                                anchors.bottomMargin: 2
+                                font.pixelSize: parent.height * 0.14
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                                anchors.horizontalCenterOffset: 0
+                                anchors.horizontalCenter: parent.horizontalCenter
+                            }
+
+                            RoundButton {
+                                id: door_4
+                                x: -29
+                                y: 10
+                                width: parent.height*0.5
+                                height: parent.height*0.5
+                                radius: Constants.borderRadiusSmall
+                                text: qsTr("DOOR 4")
+                                anchors.verticalCenter: parent.verticalCenter
+                                anchors.verticalCenterOffset: 0
+                                anchors.horizontalCenterOffset: 0
+                                topInset: 0
+                                spacing: 0
+                                smooth: true
+                                rightInset: 0
+                                padding: 50 * parent.height / 1080
+                                leftInset: 0
+                                icon.width: 500
+                                icon.source: "images/open_door.png"
+                                icon.height: 500
+                                icon.color: "#ff0000"
+                                icon.cache: false
+                                hoverEnabled: false
+                                highlighted: false
+                                font.weight: Font.Normal
+                                font.pointSize: 5
+                                font.family: "ubuntu"
+                                font.bold: false
+                                flat: true
+                                enabled: true
+                                display: AbstractButton.IconOnly
+                                bottomInset: 0
+                                baselineOffset: 0
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                activeFocusOnTab: false
+                                Layout.preferredHeight: width*0.8
+                                Layout.fillWidth: true
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                            }
                         }
 
                         Item {
@@ -1237,70 +1453,70 @@ Page {
     }
     Connections {
         target: backend
-        // onSafetyLidarFrontChanged: {
-        //     // lidar_front.text = "Front Lidar: " + (backend.safetyLidarFront ? "Active" : "Inactive");
-        //     rectangle_safety_front3.color = backend.safetyLidarFront ? "green" : "#babdb6";
-        // }
-        // onSafetyLidarRearChanged: {
-        //     // lidar_rear.text = "Rear Lidar: " + (backend.safetyLidarRear ? "Active" : "Inactive");
-        //     rectangle_safety_rear3.color = backend.safetyLidarRear ? "green" : "#babdb6";
-        // }
-        // onSafetyLidarLeftChanged: {
-        //     // lidar_left.text = "Left Lidar: " + (backend.safetyLidarLeft ? "Active" : "Inactive");
-        //     rectangle_safety_left3.color = backend.safetyLidarLeft ? "green" : "#babdb6";
-        // }
-        // onSafetyLidarRightChanged: {
-        //     // lidar_right.text = "Right Lidar: " + (backend.safetyLidarRight ? "Active" : "Inactive");
-        //     rectangle_safety_right3.color = backend.safetyLidarRight ? "green" : "#babdb6";
-        // }
         onFrontRange1Changed: {
             console.log("Front range 1:", backend.front_range1);
-            rectangle_safety_front1.color = backend.front_range1 ? "red" : "#ffffff";
-        }
-        onFrontRange2Changed: {
             console.log("Front range 2:", backend.front_range2);
-            rectangle_safety_front2.color = backend.front_range2 ? "orange" : "#e5e5e5";
-        }
-        onFrontRange3Changed: {
             console.log("Front range 3:", backend.front_range3);
-            rectangle_safety_front3.color = backend.front_range3 ? "yellow" : "#c0c0c0";
+            rectangle_safety_front1.color = backend.front_range1 ? "#ffffff" : "red";
+            rectangle_safety_front2.color = backend.front_range1 ? "#e5e5e5" : "red";
+            rectangle_safety_front3.color = backend.front_range1 ? "#c0c0c0" : "red";
         }
+        // onFrontRange2Changed: {
+        //     console.log("Front range 2:", backend.front_range2);
+        //     rectangle_safety_front2.color = backend.front_range1 ? "#e5e5e5" : "red";
+        // }
+        // onFrontRange3Changed: {
+        //     console.log("Front range 3:", backend.front_range3);
+        //     rectangle_safety_front3.color = backend.front_range1 ? "#c0c0c0" : "red";
+        // }
         onRightRange1Changed: {
             console.log("Right range 1:", backend.right_range1);
-            rectangle_safety_right1.color = backend.right_range1 ? "red" : "#ffffff";
-        }
-        onRightRange2Changed: {
             console.log("Right range 2:", backend.right_range2);
-            rectangle_safety_right2.color = backend.right_range2 ? "orange" : "#e5e5e5";
-        }
-        onRightRange3Changed: {
             console.log("Right range 3:", backend.right_range3);
-            rectangle_safety_right3.color = backend.right_range3 ? "yellow" : "#c0c0c0";
+            rectangle_safety_right1.color = backend.right_range1 ? "#ffffff" : "red";
+            rectangle_safety_right2.color = backend.right_range1 ? "#e5e5e5" : "red";
+            rectangle_safety_right3.color = backend.right_range1 ? "#c0c0c0" : "red";
         }
+        // onRightRange2Changed: {
+        //     console.log("Right range 2:", backend.right_range2);
+        //     rectangle_safety_right2.color = backend.right_range1 ? "#e5e5e5" : "red";
+        // }
+        // onRightRange3Changed: {
+        //     console.log("Right range 3:", backend.right_range3);
+        //     rectangle_safety_right3.color = backend.right_range1 ? "#c0c0c0" : "red";
+        // }
         onRearRange1Changed: {
             console.log("Rear range 1:", backend.rear_range1);
-            rectangle_safety_rear1.color = backend.rear_range1 ? "red" : "#ffffff";
-        }
-        onRearRange2Changed: {
             console.log("Rear range 2:", backend.rear_range2);
-            rectangle_safety_rear2.color = backend.rear_range2 ? "orange" : "#e5e5e5";
-        }
-        onRearRange3Changed: {
             console.log("Rear range 3:", backend.rear_range3);
-            rectangle_safety_rear3.color = backend.rear_range3 ? "yellow" : "#c0c0c0";
+            rectangle_safety_rear1.color = backend.rear_range1 ? "#ffffff" : "red";
+            rectangle_safety_rear2.color = backend.rear_range1 ? "#e5e5e5" : "red";
+            rectangle_safety_rear3.color = backend.rear_range1 ? "#c0c0c0" : "red";
         }
+        // onRearRange2Changed: {
+        //     console.log("Rear range 2:", backend.rear_range2);
+        //     rectangle_safety_rear2.color = backend.rear_range1 ? "#e5e5e5" : "red";
+        // }
+        // onRearRange3Changed: {
+        //     console.log("Rear range 3:", backend.rear_range3);
+        //     rectangle_safety_rear3.color = backend.rear_range1 ? "#c0c0c0" : "red";
+        // }
         onLeftRange1Changed: {
             console.log("Left range 1:", backend.left_range1);
-            rectangle_safety_left1.color = backend.left_range1 ? "red" : "#ffffff";
-        }
-        onLeftRange2Changed: {
             console.log("Left range 2:", backend.left_range2);
-            rectangle_safety_left2.color = backend.left_range2 ? "orange" : "#e5e5e5";
-        }
-        onLeftRange3Changed: {
             console.log("Left range 3:", backend.left_range3);
-            rectangle_safety_left3.color = backend.left_range3 ? "yellow" : "#c0c0c0";
+            rectangle_safety_left1.color = backend.left_range1 ? "#ffffff" : "red";
+            rectangle_safety_left2.color = backend.left_range1 ? "#e5e5e5" : "red";
+            rectangle_safety_left3.color = backend.left_range1 ? "#c0c0c0" : "red";
         }
+        // onLeftRange2Changed: {
+        //     console.log("Left range 2:", backend.left_range2);
+        //     rectangle_safety_left2.color = backend.left_range1 ? "#e5e5e5" : "red";
+        // }
+        // onLeftRange3Changed: {
+        //     console.log("Left range 3:", backend.left_range3);
+        //     rectangle_safety_left3.color = backend.left_range1 ? "#c0c0c0" : "red";
+        // }
         onAutoManualSwChanged: {
             console.log("Auto manual switch:", backend.autoManualSw);
             auto_mode.icon.color = backend.autoManualSw ? "#00f2ff" : "#a1a1a1";
@@ -1348,6 +1564,26 @@ Page {
         onForkControlAngleSensorChanged: {
             console.log("Fork control angle:", backend.forkControlAngleSensor);
             _sensor3.text = backend.forkControlAngleSensor;
+        }
+        onDoor1Changed: {
+            console.log("Door 1:", backend.door1);
+            door_1.icon.source = backend.door1 ? "images/door_closed.png" : "images/open_door.png";
+            door_1.icon.color = backend.door1 ? "#00f2ff" : "#ff0000";
+        }
+        onDoor2Changed: {
+            console.log("Door 2:", backend.door2);
+            door_2.icon.source = backend.door2 ? "images/door_closed.png" : "images/open_door.png";
+            door_2.icon.color = backend.door2 ? "#00f2ff" : "#ff0000";
+        }
+        onDoor3Changed: {
+            console.log("Door 3:", backend.door3);
+            door_3.icon.source = backend.door3 ? "images/door_closed.png" : "images/open_door.png";
+            door_3.icon.color = backend.door3 ? "#00f2ff" : "#ff0000";
+        }
+        onDoor4Changed: {
+            console.log("Door 1:", backend.door4);
+            door_4.icon.source = backend.door4 ? "images/door_closed.png" : "images/open_door.png";
+            door_4.icon.color = backend.door4 ? "#00f2ff" : "#ff0000";
         }
     }
 }
