@@ -48,3 +48,8 @@ export QT_QPA_PLATFORM_PLUGIN_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/plugins/platfor
 export QML_IMPORT_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/qml
 export QML2_IMPORT_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/qml
 ./RosQML2App
+
+
+
+lupdate . -ts translations/app_vi.ts translations/app_en.ts
+lrelease translations/app_vi.ts translations/app_en.ts

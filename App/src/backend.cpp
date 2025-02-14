@@ -60,13 +60,14 @@ Backend::Backend(QObject *parent)
     max_index = 0;
     _queue = "_queue";
     zone_ = "zone_";
-    QTranslator *translator = new QTranslator();
+    // QTranslator *translator = new QTranslator();
     // m_translator.load(QStringLiteral(":/simplequick.qm"));
     // qApp->installTranslator(&m_translator);
     // qApp->removeTranslator(&m_translator);
 
     // std::cout << 9.87654321f << '\n';
     std::string name = "";
+    m_currentLanguage = "vi";
     // try {
     //     YAML::Node config = YAML::LoadFile("/home/mkac/robot_config/robot_define.yaml");
 
@@ -641,7 +642,7 @@ void Backend::change_to_japan()
 
 void Backend::change_to_eng()
 {
-    qApp->removeTranslator(&m_translator);
+    // qApp->removeTranslator(&m_translator);
 }
 
 QString Backend::getIP()
@@ -690,6 +691,43 @@ QString Backend::fixInvalidJson(const QString &jsonStr)
     std::string fixedJson = std::regex_replace(jsonStdStr, invalidCommaPattern, "$1.$2");  // Thay `,` thành `.`
     return QString::fromStdString(fixedJson);  // Chuyển đổi std::string sang QString
 }
+
+// void Backend::setLanguage(const QString &languageCode) {
+//     // in debug
+//     ROS_INFO_STREAM(languageCode.toStdString());    
+//     // Xóa translator cũ (nếu có)
+//     qApp->removeTranslator(&m_translator);
+
+//     // Load file ngôn ngữ
+//     QString languageFile = ":/translations/app_" + languageCode + ".qm";
+//     if (m_translator.load(languageFile)) {
+//         ROS_INFO_STREAM("Load language file: " << languageFile.toStdString());
+//         qApp->installTranslator(&m_translator);
+//     }
+//     ROS_INFO_STREAM("Load language file failed");
+// }
+
+void Backend::setLanguage(const QString &languageCode) {
+    ROS_INFO_STREAM("Set language :"<< languageCode.toStdString());   
+    qApp->removeTranslator(&m_translator);
+    if (m_translator.load(":/translations/app_" + languageCode + ".qm")) {
+        ROS_INFO_STREAM("Set :"<< languageCode.toStdString());
+        qApp->installTranslator(&m_translator);
+        if(m_currentLanguage != languageCode)
+        {
+            emit languageChanged();
+            m_currentLanguage = languageCode;
+        }
+        // emit languageChanged();
+        // m_currentLanguage = languageCode;
+    }
+}
+
+QString Backend::currentLanguage() const {
+    return m_currentLanguage;
+}
+
+
 /*
 
     ____    _    _     _     ____    _    ____ _  ______

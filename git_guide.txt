@@ -1,4 +1,4 @@
 // push code
 git add .
-git commit -m "Monitor state sensors, IO"
+git commit -m "Update monitor state sensors, IO and fixed not show buffer pallet"
 git push origin HEAD:login

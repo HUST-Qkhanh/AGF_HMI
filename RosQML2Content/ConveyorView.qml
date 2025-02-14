@@ -17,7 +17,7 @@ Item {
         height: parent.height * 0.3
 
         Text {
-            text: "Pallets on Conveyor"
+            text: qsTr("Pallet trên băng tải")
             anchors.fill: parent
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -36,7 +36,7 @@ Item {
         Button {
             id: button
             // radius: 5
-            text: qsTr("Add")
+            text: qsTr("Thêm")
             flat: false
             font.pointSize: height * 0.1
             display: AbstractButton.TextUnderIcon

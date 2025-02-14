@@ -14,10 +14,10 @@ qt6_add_qml_module(RosQML2
     VERSION 1.0
     RESOURCE_PREFIX "/qt/qml"
     QML_FILES
-        "Constants.qml"
-        "DirectoryFontLoader.qml"
         "EventListSimulator.qml"
+        "DirectoryFontLoader.qml"
         "EventListModel.qml"
+        "Constants.qml"
 )
 
 

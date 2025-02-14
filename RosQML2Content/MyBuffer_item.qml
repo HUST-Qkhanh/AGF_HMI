@@ -63,7 +63,7 @@ Item {
     }
 
     function addBufferPallet() {
-        confirmShow.info_text = qsTr("Can not add new buffer zone");
+        confirmShow.info_text = qsTr("Không thể thêm vùng đệm mới");
         confirmShow.header_type = 3;
         statusIndicate.open();
     }
@@ -72,7 +72,7 @@ Item {
         if (_id !== "") {
             backend.deleteDataBuffer(_id);
         } else {
-            confirmShow.info_text = qsTr("Position field is empty");
+            confirmShow.info_text = qsTr("Trường vị trí trống");
             confirmShow.header_type = 3;
             statusIndicate.open();
         }
@@ -97,7 +97,7 @@ Item {
         } else {
             console.log("Error save to queue");
             console.log("Please input required fields");
-            confirmShow.info_text = qsTr("Please input required fields");
+            confirmShow.info_text = qsTr("Vui lòng nhập các trường bắt buộc");
             confirmShow.header_type = 3;
             statusIndicate.open();
         }
@@ -132,12 +132,12 @@ Item {
             getBufferPallet();
         }
         onBufferJsonDeleted: {
-            confirmShow.info_text = qsTr("Removed from buffer");
+            confirmShow.info_text = qsTr("Đã xóa khỏi bộ đệm");
             confirmShow.header_type = 4;
             statusIndicate.open();
         }
         onBufferJsonEdited: {
-            confirmShow.info_text = qsTr("Saved buffer successfully");
+            confirmShow.info_text = qsTr("Đã lưu bộ đệm thành công");
             confirmShow.header_type = 4;
             statusIndicate.open();
         }
@@ -197,7 +197,7 @@ Item {
             anchors.leftMargin: 0
             anchors.rightMargin: 0
             Text {
-                text: qsTr("Pallet Buffer")
+                text: qsTr("Bộ đệm pallet")
                 anchors.fill: parent
                 font.pixelSize: parent.height * 0.3
                 horizontalAlignment: Text.AlignHCenter
@@ -243,7 +243,7 @@ Item {
                 property bool isBold: false
                 property real radius: 5
                 visible: true
-                placeholderText: qsTr("Position")
+                placeholderText: qsTr("Vị trí")
                 placeholderTextColor: Constants.textColorSecondary
                 // onFocusChanged: if (focus) {
                 //                     flickable.interactive = true;
@@ -297,7 +297,7 @@ Item {
                     property real radius: 5
                     Layout.column: 0
                     Layout.row: 0
-                    placeholderText: qsTr("Status")
+                    placeholderText: qsTr("Trạng thái")
                     placeholderTextColor: Constants.textColorSecondary
                     inputMethodHints: Qt.ImhPreferLowercase
 
@@ -326,7 +326,7 @@ Item {
                     visible: true
                     Layout.column: 0
                     Layout.row: 3
-                    placeholderText: qsTr("Pallet Type")
+                    placeholderText: qsTr("Loại pallet")
                     placeholderTextColor: Constants.textColorSecondary
                     inputMethodHints: Qt.ImhDigitsOnly
                     onFocusChanged: if (focus) {
@@ -363,7 +363,7 @@ Item {
                 // }
                 TextField {
                     id: _count
-                    objectName: "___Count"
+                    // objectName: "___Count"
                     font.pixelSize: 25 * buffer_item.height / 600
                     verticalAlignment: Text.AlignVCenter
                     activeFocusOnPress: true
@@ -377,7 +377,7 @@ Item {
                     property real radius: 5
                     Layout.column: 0
                     Layout.row: 2
-                    placeholderText: qsTr("Count")
+                    placeholderText: qsTr("Số lượng")
                     placeholderTextColor: Constants.textColorSecondary
                     inputMethodHints: Qt.ImhDigitsOnly
                     onFocusChanged: if (focus) {
@@ -398,7 +398,7 @@ Item {
                     Layout.preferredHeight: 50 * grid_queue.height / 600
                     property bool isBold: false
                     property real radius: 5
-                    placeholderText: qsTr("Height")
+                    placeholderText: qsTr("Chiều cao")
                     placeholderTextColor: Constants.textColorSecondary
                     visible: true
                     Layout.column: 1
@@ -425,7 +425,7 @@ Item {
                     visible: true
                     Layout.column: 1
                     Layout.row: 2
-                    placeholderText: qsTr("Width")
+                    placeholderText: qsTr("Chiều rộng")
                     placeholderTextColor: Constants.textColorSecondary
                     inputMethodHints: Qt.ImhDigitsOnly
                     onFocusChanged: if (focus) {
@@ -449,7 +449,7 @@ Item {
                     visible: true
                     Layout.column: 1
                     Layout.row: 3
-                    placeholderText: qsTr("Length")
+                    placeholderText: qsTr("Chiều dài")
                     placeholderTextColor: Constants.textColorSecondary
                     inputMethodHints: Qt.ImhDigitsOnly
                     onFocusChanged: if (focus) {
@@ -473,7 +473,7 @@ Item {
                     visible: true
                     Layout.column: 2
                     Layout.row: 1
-                    placeholderText: qsTr("Zone ID")
+                    placeholderText: qsTr("Mã khu vực")
                     placeholderTextColor: Constants.textColorSecondary
                     inputMethodHints: Qt.ImhDigitsOnly
                     onFocusChanged: if (focus) {
@@ -497,7 +497,7 @@ Item {
                     visible: true
                     Layout.column: 2
                     Layout.row: 2
-                    placeholderText: qsTr("Column ID")
+                    placeholderText: qsTr("Mã cột")
                     placeholderTextColor: Constants.textColorSecondary
                     inputMethodHints: Qt.ImhDigitsOnly
                     onFocusChanged: if (focus) {
@@ -527,7 +527,7 @@ Item {
                     visible: true
                     Layout.column: 2
                     Layout.row: 3
-                    placeholderText: qsTr("Location ID")
+                    placeholderText: qsTr("Mã vị trí")
                     placeholderTextColor: Constants.textColorSecondary
                     /* background: Rectangle {
                     anchors.fill: parent
@@ -567,7 +567,7 @@ Item {
                     visible: true
                     Layout.column: 0
                     Layout.row: 1
-                    placeholderText: qsTr("Merchandise")
+                    placeholderText: qsTr("Hàng hóa")
                     placeholderTextColor: Constants.textColorSecondary
                     onFocusChanged: if (focus) {
                                         flickable.interactive = true;

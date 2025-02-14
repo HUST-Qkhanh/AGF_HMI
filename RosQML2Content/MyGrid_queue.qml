@@ -131,7 +131,7 @@ Item {
             };
             backend.addDataQueue(JSON.stringify(jsonObject, null, 2));
         } else {
-            confirmShow.info_text = qsTr("Please input required fields");
+            confirmShow.info_text = qsTr("Vui lòng nhập các trường bắt buộc");
             confirmShow.header_type = 3;
             statusIndicate.open();
         }
@@ -141,7 +141,7 @@ Item {
         if (_id !== "") {
             backend.deleteDataQueue(_id);
         } else {
-            confirmShow.info_text = qsTr("Position field is empty");
+            confirmShow.info_text = qsTr("Trường vị trí trống");
             confirmShow.header_type = 3;
             statusIndicate.open();
         }
@@ -166,7 +166,7 @@ Item {
         } else {
             console.log("Error save to queue");
             console.log("Please input required fields");
-            confirmShow.info_text = qsTr("Please input required fields");
+            confirmShow.info_text = qsTr("Vui lòng nhập các trường bắt buộc");
             confirmShow.header_type = 3;
             // statusIndicate.open();
         }
@@ -210,17 +210,17 @@ Item {
         }
 
         onQueueJsonAdded: {
-            confirmShow.info_text = qsTr("Added to queue");
+            confirmShow.info_text = qsTr("Đã thêm vào hàng đợi");
             confirmShow.header_type = 4;
             statusIndicate.open();
         }
         onQueueJsonDeleted: {
-            confirmShow.info_text = qsTr("Removed from queue");
+            confirmShow.info_text = qsTr("Đã xóa khỏi hàng đợi");
             confirmShow.header_type = 4;
             statusIndicate.open();
         }
         onQueueJsonEdited: {
-            confirmShow.info_text = qsTr("Saved buffer successfully");
+            confirmShow.info_text = qsTr("Đã lưu bộ đệm thành công");
             confirmShow.header_type = 4;
             statusIndicate.open();
         }
@@ -307,7 +307,7 @@ Item {
             TextField {
                 id: _Id_
                 property real radius: 5
-                text: qsTr("")
+                // text: qsTr("")
                 // font.pixelSize: 10 * _Merchandise_.height / 35
                 // horizontalAlignment: Text.AlignHCenter
                 // Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
@@ -328,7 +328,7 @@ Item {
                 Layout.preferredHeight: _pallet_type_.height
                 Layout.preferredWidth: 0.6 * _pallet_type_.width
                 visible: true
-                placeholderText: qsTr("Position")
+                placeholderText: qsTr("Vị trí")
                 placeholderTextColor: Constants.textColorSecondary
                 inputMethodHints: Qt.ImhDigitsOnly
             }
@@ -344,7 +344,7 @@ Item {
             anchors.leftMargin: 0
             anchors.rightMargin: 0
             Text {
-                text: qsTr("Pallet Queue")
+                text: qsTr("Hàng đợi pallet")
                 anchors.fill: parent
                 font.pixelSize: parent.height * 0.3
                 horizontalAlignment: Text.AlignHCenter
@@ -393,7 +393,7 @@ Item {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Merchandise (*)")
+                    placeholderText: qsTr("Hàng hóa (*)")
                     placeholderTextColor: Constants.textColorSecondary
                     property bool isBold: false
                     property real radius: 5
@@ -417,7 +417,7 @@ Item {
                     verticalAlignment: Text.AlignVCenter
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Count (*)")
+                    placeholderText: qsTr("Số lượng (*)")
                     placeholderTextColor: Constants.textColorSecondary
 
                     text: qsTr("")
@@ -469,7 +469,7 @@ Item {
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Height")
+                    placeholderText: qsTr("Chiều cao")
                     placeholderTextColor: Constants.textColorSecondary
                     text: qsTr("")
                     Layout.preferredWidth: 300 * grid_queue.width / 1000
@@ -494,7 +494,7 @@ Item {
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Width")
+                    placeholderText: qsTr("Chiều rộng")
                     placeholderTextColor: Constants.textColorSecondary
                     text: qsTr("")
                     Layout.preferredWidth: 300 * grid_queue.width / 1000
@@ -519,7 +519,7 @@ Item {
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Length")
+                    placeholderText: qsTr("Chiều dài")
                     placeholderTextColor: Constants.textColorSecondary
                     text: qsTr("")
                     Layout.preferredWidth: 300 * grid_queue.width / 1000
@@ -544,7 +544,7 @@ Item {
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Pallet type (*)")
+                    placeholderText: qsTr("Loại pallet (*)")
                     placeholderTextColor: Constants.textColorSecondary
                     Layout.preferredWidth: 300 * grid_queue.width / 1000
                     Layout.preferredHeight: 50 * grid_queue.height / 600
@@ -566,7 +566,7 @@ Item {
                 RoundButton {
                     id: roundButton
                     radius: Constants.borderRadiusSmall
-                    text: qsTr("Search")
+                    text: qsTr("Tìm kiếm")
                     font.pointSize: parent.height * 0.05
                     icon.source: "asset/search_light.svg"
 
@@ -586,7 +586,7 @@ Item {
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     verticalAlignment: Text.AlignVCenter
                     placeholderTextColor: Constants.textColorSecondary
-                    placeholderText: qsTr("Pallet Info (*)")
+                    placeholderText: qsTr("Thông tin pallet (*)")
                     objectName: "_pallet_info__"
                     property bool isBold: false
                     Layout.row: 4

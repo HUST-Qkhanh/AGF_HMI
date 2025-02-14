@@ -15,12 +15,13 @@ Window {
 	height: 600
 	visible: true
 	color: Constants.surfaceColor
-	flags: Qt.FramelessWindowHint
-	visibility: Window.FullScreen
+	// flags: Qt.FramelessWindowHint
+	// visibility: Window.FullScreen
 	title: "HMI_appication"
 	// Biến trạng thái đăng nhập
 	property bool isLoggedIn: false
 	property string user_logined: ""
+	property bool confirmLogout: false
 
 	// Thêm Timer để tự động đăng xuất sau 2 phút không có sự kiện
 	Timer {
@@ -34,7 +35,13 @@ Window {
 			console.log("Đã tự động đăng xuất sau 2 phút không hoạt động")
 		}
 	}
-
+    Connections {
+        target: backend
+        onLanguageChanged: {
+            console.log("reload screen_02")
+            loader.setSource("qrc:/RosQML2Content/Screen02.qml"); // Tải lại trang
+        }
+    }
 	Popup {
 		id: keyboardOverlay
 		height: parent.height * 0.5
@@ -64,7 +71,16 @@ Window {
 		anchors.centerIn: parent
 		modal: true
 		closePolicy: Popup.CloseOnEscape
-
+		function updateLanguage() {
+			// if (confirmLogout) {
+			// 	text_logout.text = qsTr("Đăng xuất thành công!")
+			// } else {
+			// 	text_logout.text = qsTr("Xác nhận đăng xuất?")
+			// }
+			text_logout.text = qsTr("Xác nhận đăng xuất?")
+			agreeButton.text = qsTr("Đồng ý")
+			exitButton.text = qsTr("Thoát")
+		}
 		Rectangle {
 			id: logoutPopup_reg
 			anchors.fill: parent
@@ -80,8 +96,9 @@ Window {
 				repeat: false
 				onTriggered: {
 					logoutPopup.close()
+					confirmLogout = false
 					isLoggedIn = false
-					text_logout.text = qsTr("Xác nhận đăng xuất?")
+                    text_logout.text = qsTr("Xác nhận đăng xuất?")
 					buttonRow.visible = true
 				}
 			}
@@ -92,7 +109,7 @@ Window {
 
 				Text {
 					id: text_logout
-					text: qsTr("Xác nhận đăng xuất?")
+                    text: qsTr("Xác nhận đăng xuất?")
 					font.pixelSize: 16
 					color: "#ffffff"
 					horizontalAlignment: Text.AlignHCenter
@@ -113,8 +130,10 @@ Window {
 							radius: 10
 						}
 						onClicked: {
+							console.log(backend.currentLanguage)
+							confirmLogout = true
 							console.log("Người dùng đồng ý đăng xuất")
-							text_logout.text = "Đăng xuất thành công!" // Thay đổi nội dung text
+                            text_logout.text = qsTr("Đăng xuất thành công!") // Thay đổi nội dung text
 							text_user.text = ""
 							buttonRow.visible = false // Ẩn các nút
 							closeTimer.start() // Bắt đầu bộ đếm thời gian để đóng popup
@@ -147,69 +166,69 @@ Window {
 		duration: 500
 	}
 
-	Component {
-		id: pageComponent
-		Page {
-			id: change_language
+	// Component {
+	// 	id: pageComponent
+	// 	Page {
+	// 		id: change_language
 
-			Button {
-				id: eng
-				width: change_language.width * 0.45
-				height: change_language.width * 0.25
-				text: qsTr("ENGLISH")
-				anchors.verticalCenter: parent.verticalCenter
-				anchors.left: parent.left
-				font.pointSize: 50
+	// 		Button {
+	// 			id: eng
+	// 			width: change_language.width * 0.45
+	// 			height: change_language.width * 0.25
+	// 			text: qsTr("ENGLISH")
+	// 			anchors.verticalCenter: parent.verticalCenter
+	// 			anchors.left: parent.left
+	// 			font.pointSize: 50
 
-				display: AbstractButton.TextOnly
-				background: Rectangle {
-					color: Constants.buttonColorPrimary
-					radius: 20
-					border.color: "#FFFFFF"
-					border.width: 5
-				}
-				onClicked: {
-					backend.change_to_eng();
-				}
-				onPressedChanged: {
-					if (pressed) {
-						background.color = "#B0BEC5";
-					} else {
-						background.color = "#F5F5F5";
-					}
-				}
-			}
+	// 			display: AbstractButton.TextOnly
+	// 			background: Rectangle {
+	// 				color: Constants.buttonColorPrimary
+	// 				radius: 20
+	// 				border.color: "#FFFFFF"
+	// 				border.width: 5
+	// 			}
+	// 			onClicked: {
+	// 				backend.change_to_eng();
+	// 			}
+	// 			onPressedChanged: {
+	// 				if (pressed) {
+	// 					background.color = "#B0BEC5";
+	// 				} else {
+	// 					background.color = "#F5F5F5";
+	// 				}
+	// 			}
+	// 		}
 
-			Button {
-				id: japan
+	// 		Button {
+	// 			id: japan
 
-				width: change_language.width * 0.45
-				height: change_language.width * 0.25
-				text: qsTr("JAPANESE")
-				anchors.verticalCenter: parent.verticalCenter
-				anchors.right: parent.right
-				anchors.rightMargin: 20
-				font.pointSize: 50
-				display: AbstractButton.TextOnly
-				background: Rectangle {
-					color: Constants.buttonColorPrimary
-					radius: 20
-					border.color: "#FFFFFF"
-					border.width: 5
-				}
-				onClicked: {
-					backend.change_to_japan();
-				}
-				onPressedChanged: {
-					if (pressed) {
-						background.color = "#B0BEC5";
-					} else {
-						background.color = "#F5F5F5";
-					}
-				}
-			}
-		}
-	}
+	// 			width: change_language.width * 0.45
+	// 			height: change_language.width * 0.25
+	// 			text: qsTr("JAPANESE")
+	// 			anchors.verticalCenter: parent.verticalCenter
+	// 			anchors.right: parent.right
+	// 			anchors.rightMargin: 20
+	// 			font.pointSize: 50
+	// 			display: AbstractButton.TextOnly
+	// 			background: Rectangle {
+	// 				color: Constants.buttonColorPrimary
+	// 				radius: 20
+	// 				border.color: "#FFFFFF"
+	// 				border.width: 5
+	// 			}
+	// 			onClicked: {
+	// 				backend.change_to_japan();
+	// 			}
+	// 			onPressedChanged: {
+	// 				if (pressed) {
+	// 					background.color = "#B0BEC5";
+	// 				} else {
+	// 					background.color = "#F5F5F5";
+	// 				}
+	// 			}
+	// 		}
+	// 	}
+	// }
 
 	Rectangle {
 		id: rectangle
@@ -278,6 +297,7 @@ Window {
 
 				onClicked: {
 					loader.setSource("qrc:/RosQML2Content/Screen01.qml");
+                    backend.setLanguage(backend.currentLanguage);
 					Qt.callLater(function () {
 						backend.updateFetchedList();
 					});
@@ -309,7 +329,10 @@ Window {
 				// icon.source: "qrc:/RosQML2Content/asset/dart-mission-goal-success-svgrepo-com.svg"
 				icon.source: "asset/dart-mission-goal-success-svgrepo-com.svg"
 				display: AbstractButton.IconOnly
-				onClicked: loader.setSource("qrc:/RosQML2Content/component_test.qml")
+                onClicked: {
+                    loader.setSource("qrc:/RosQML2Content/component_test.qml");
+                    backend.setLanguage(backend.currentLanguage);
+                }
 			}
 
 			RoundButton {
@@ -338,7 +361,10 @@ Window {
 				icon.height: 500
 				icon.width: 500
 				Layout.fillWidth: true
-				onClicked: loader.setSource("qrc:/RosQML2Content/Screen02.qml")
+                onClicked: {
+                    loader.setSource("qrc:/RosQML2Content/Screen02.qml");
+                    backend.setLanguage(backend.currentLanguage);
+                }
 			}
 
 			RoundButton {
@@ -367,7 +393,10 @@ Window {
 				// icon.source: "qrc:/RosQML2Content/asset/tv.svg"
 				icon.source: "asset/tv.svg"
 				display: AbstractButton.IconOnly
-				onClicked: loader.setSource("qrc:/RosQML2Content/Screen03.qml")
+                onClicked: {
+                    loader.setSource("qrc:/RosQML2Content/Screen03.qml");
+                    backend.setLanguage(backend.currentLanguage);
+                }
 			}
 
             RoundButton {
@@ -396,7 +425,10 @@ Window {
                 // icon.source: "qrc:/RosQML2Content/asset/tv.svg"
                 icon.source: "images/sensor_icon.png"
                 display: AbstractButton.IconOnly
-                onClicked: loader.setSource("qrc:/RosQML2Content/Sensors_monitor.qml")
+                onClicked: {
+                    loader.setSource("qrc:/RosQML2Content/Sensors_monitor.qml")
+                    backend.setLanguage(backend.currentLanguage)
+                }
             }
 
             // RoundButton {
@@ -462,7 +494,9 @@ Window {
 				onClicked:{
 					if (isLoggedIn) {
 						// isLoggedIn = false
-						logoutPopup.open()
+                        logoutPopup.open()
+						backend.setLanguage(backend.currentLanguage)
+						logoutPopup.updateLanguage()
 					}
 				}
             }
@@ -654,6 +688,8 @@ Window {
 		enabled: !isLoggedIn  // Disable MouseArea once logged in
 		onClicked: {
 			loginPopup.visible = true
+            backend.setLanguage(backend.currentLanguage)
+			loginPopup.updateLanguage()
 		}
 	}
 
@@ -708,13 +744,13 @@ Window {
 		anchors.fill: parent
 		enabled: isLoggedIn // Vô hiệu hóa khi đã đăng nhập
 		onMouseEvent: {
-			console.log("Mouse event:", type, x, y)
+			// console.log("Mouse event:", type, x, y)
 			// Reset bộ đếm thời gian khi có tương tác chuột
 			logoutTimer.stop()
 			logoutTimer.start()
 		}
 		onTouchEvent: {
-			console.log("Touch event:", type, x, y)
+			// console.log("Touch event:", type, x, y)
 			// Reset bộ đếm thời gian khi có tương tác cảm ứng
 			logoutTimer.stop()
 			logoutTimer.start()

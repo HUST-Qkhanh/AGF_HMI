@@ -272,7 +272,7 @@ Rectangle {
         }
         Text {
             id: status_popup
-            text: qsTr("Loading...")
+            text: qsTr("Đang tải...")
             height: popup.height * 0.6
             anchors.top: header_popup.bottom
             anchors.left: popup.left
@@ -287,7 +287,7 @@ Rectangle {
         }
         Text {
             id: header_popup
-            text: qsTr("Message")
+            text: qsTr("Tin nhắn")
             height: popup.height * 0.2
             anchors.top: popup.top
             anchors.left: popup.left
@@ -300,7 +300,7 @@ Rectangle {
         }
         Button {
             id: confirm_button_popup
-            text: qsTr("Confirm")
+            text: qsTr("Xác nhận")
             width: popup.width * 0.25
             anchors.top: status_popup.bottom
             anchors.bottom: parent.bottom
@@ -327,10 +327,10 @@ Rectangle {
                         backend.requestMode("MANUAL");
                     }
                 } else if (popup_mode === 0) {
-                    confirm_button_popup.text = qsTr("Reset");
+                    confirm_button_popup.text = qsTr("Cài lại");
                     backend.resetError();
                 } else if (popup_mode === 2) {
-                    confirm_button_popup.text = qsTr("Reset");
+                    confirm_button_popup.text = qsTr("Cài lại");
                     backend.requestReset("request_reset");
                 }
 
@@ -339,7 +339,7 @@ Rectangle {
         }
         Button {
             id: close_button_popup
-            text: qsTr("Close")
+            text: qsTr("Đóng")
             width: popup.width * 0.25
             anchors.top: status_popup.bottom
             anchors.bottom: parent.bottom
@@ -461,7 +461,7 @@ Rectangle {
 
         Text {
             id: status_header
-            text: qsTr("Initializing")
+            text: qsTr("Khởi tạo")
             anchors.fill: parent
             font.pixelSize: 20 * parent.height / 48
             horizontalAlignment: Text.AlignHCenter
@@ -593,7 +593,7 @@ Rectangle {
             spacing: 5
             Text {
                 height: 50
-                text: "Trống (type: -1)"
+                text: qsTr("Trống (loại: -1)")
                 font.pixelSize: note.height * 0.1
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
@@ -603,7 +603,7 @@ Rectangle {
 
             Text {
                 height: 50
-                text: "Pallet thấp (type: 0)"
+                text: qsTr("Pallet thấp (loại: 0)")
                 font.pixelSize: note.height * 0.1
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
@@ -612,17 +612,7 @@ Rectangle {
             }
             Text {
                 height: 50
-                text: "Pallet cao (type: 1)"
-                font.pixelSize: note.height * 0.1
-                horizontalAlignment: Text.AlignLeft
-                verticalAlignment: Text.AlignVCenter
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-            }
-
-            Text {
-                height: 50
-                text: "Pallet kép (type: 2)"
+                text: qsTr("Pallet cao (loại: 1)")
                 font.pixelSize: note.height * 0.1
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
@@ -632,7 +622,7 @@ Rectangle {
 
             Text {
                 height: 50
-                text: "Pallet đơn (type: 3)"
+                text: qsTr("Pallet kép (loại: 2)")
                 font.pixelSize: note.height * 0.1
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
@@ -642,7 +632,17 @@ Rectangle {
 
             Text {
                 height: 50
-                text: "Pallet chưa lưu trong database"
+                text: qsTr("Pallet đơn (loại: 3)")
+                font.pixelSize: note.height * 0.1
+                horizontalAlignment: Text.AlignLeft
+                verticalAlignment: Text.AlignVCenter
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+            }
+
+            Text {
+                height: 50
+                text: qsTr("Pallet chưa được lưu trong cơ sở dữ liệu")
                 font.pixelSize: note.height * 0.1
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
@@ -682,7 +682,7 @@ Rectangle {
             font.pointSize: parent.height * 0.2
             Layout.fillHeight: true
             Layout.fillWidth: true
-            placeholderText: qsTr("Departure")
+            placeholderText: qsTr("Bộ đệm")
         }
         Image {
             id: transfer_long_right_light
@@ -705,7 +705,7 @@ Rectangle {
             font.pointSize: parent.height * 0.2
             Layout.fillHeight: true
             Layout.fillWidth: true
-            placeholderText: qsTr("Destination")
+            placeholderText: qsTr("Điểm đến")
         }
 
     }

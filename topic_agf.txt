@@ -18,7 +18,7 @@ Range_2: 0
 Range_3: 0
 
 
-rostopic pub data_safety_1 agf_msgs/SafetyStted "{
+rostopic pub data_safety_1 agf_msgs/SafetyStt "{
   Id: 1, 
   Name: 'FRONT',
   Current_Job: 1,
@@ -38,7 +38,7 @@ Type: std_stamped_msgs/StringStamped
 time stamp
 string data
 
-// Đây là nội dung khi rostopic echo /standart_io
+// Đây là nội dung khi rostopic echo /standard_io
 stamp:
     secs: 1738746276
     nsecs: 666899264
@@ -58,7 +58,7 @@ data: {
 }
 
 
-rostopic pub standart_io std_stamped_msgs/StringStamped "{
+rostopic pub /standard_io std_stamped_msgs/StringStamped "{
   stamp: now, 
   data: '{
     \"auto_manual_sw\": 1, 

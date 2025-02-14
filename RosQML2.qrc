@@ -29,6 +29,7 @@
 <file>RosQML2Content/List1.qml</file>
 <file>RosQML2Content/LoginPopup.qml</file>
 <file>RosQML2Content/Setting_wifi_page.qml</file>
+<file>RosQML2Content/Language_page.qml</file>
 <file>RosQML2Content/Mission.qml</file>
 <file>RosQML2Content/MyActionButtonLayout.qml</file>
 <file>RosQML2Content/MyBuffer_item.qml</file>
@@ -107,8 +108,12 @@
 <file>RosQML2Content/images/plc.png</file>
 <file>RosQML2Content/images/door_closed.png</file>
 <file>RosQML2Content/images/open_door.png</file>
+<file>RosQML2Content/images/flag_en.png</file>
+<file>RosQML2Content/images/flag_vn.png</file>
 <file>config.json</file>
 <file>qtquickcontrols2.conf</file>
 <file>user_agf1.json</file>
+<file>translations/app_en.qm</file>
+<file>translations/app_vi.qm</file>
 </qresource>
 </RCC>

@@ -126,7 +126,7 @@ Rectangle {
                 id: view_button
                 radius: Constants.borderRadiusMedium
                 // height: parent.height * 0.12
-                text: "Trở về"
+                text: qsTr("Trở về")
                 rightInset: 0
                 leftInset: 0
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -163,7 +163,7 @@ Rectangle {
                 id: del_button
                 radius: Constants.borderRadiusMedium
                 // height: parent.height * 0.12
-                text: "Xóa"
+                text: qsTr("Xóa")
                 Layout.preferredWidth: parent.width * 0.15
                 rightInset: 0
                 leftInset: 0
@@ -184,7 +184,7 @@ Rectangle {
                 id: save_button
                 radius: Constants.borderRadiusMedium
                 // height: parent.height * 0.12
-                text: "Lưu"
+                text: qsTr("Lưu")
                 rightInset: 0
                 leftInset: 0
                 highlighted: true
@@ -209,7 +209,7 @@ Rectangle {
                 id: add_button
                 radius: Constants.borderRadiusMedium
                 // height: parent.height * 0.12
-                text: "Thêm"
+                text: qsTr("Thêm")
                 rightInset: 0
                 leftInset: 0
                 highlighted: true
@@ -237,7 +237,7 @@ Rectangle {
                 visible: true
                 radius: Constants.borderRadiusMedium
                 // height: parent.height * 0.12
-                text: "Model"
+                text: qsTr("Mô hình")
                 rightInset: 0
                 leftInset: 0
                 highlighted: true

@@ -32,7 +32,6 @@
 #include <QQuickItem>
 #include <QString>
 #include <QStringList>
-#include <QTranslator>
 #include <QVariant>
 #include <QVariantList>
 #include <bsoncxx/builder/stream/document.hpp>
@@ -64,12 +63,16 @@
 
 #include <ultis.h>
 
+#include <QTranslator>
 // #include <OpenXLSX.hpp>
 
 using json = nlohmann::json;
 class Backend : public QObject
 {
     Q_OBJECT
+
+    Q_PROPERTY(QString currentLanguage READ currentLanguage NOTIFY languageChanged)
+
     Q_PROPERTY(double batteryPercentage READ batteryPercentage NOTIFY batteryPercentageChanged)
     Q_PROPERTY(double batteryVoltage READ batteryVoltage NOTIFY batteryVoltageChanged)
     Q_PROPERTY(double batteryCurrent READ batteryCurrent NOTIFY batteryCurrentChanged)
@@ -199,6 +202,8 @@ public slots:
 
 signals:
 
+    void languageChanged();
+
     void frontRange1Changed();
     void frontRange2Changed();
     void frontRange3Changed();
@@ -290,6 +295,9 @@ signals:
     void serviceTimeout();
 
 private:
+    QTranslator m_translator;
+    QString m_currentLanguage;
+
     ros::NodeHandle nh;
     QQmlApplicationEngine *engine = nullptr;
     QObject *rootObject;
@@ -389,7 +397,7 @@ private:
     bool door2_;
     bool door3_;
     bool door4_;
-
+    
     double batteryVoltageStr;
     double batteryPercentageStr;
     double batteryCurrentStr;
@@ -507,7 +515,7 @@ private:
 
 public:
     explicit Backend(QObject *parent = nullptr);
-    QTranslator m_translator;
+    
     void setEngine(QQmlApplicationEngine *eng)
     {
         engine = eng;
@@ -519,7 +527,6 @@ public:
         // colorPallet(collection, "zone_", "zone_id", "");
         // colorPalletQueue(collection_queue, "zone_", "queue", "_queue");
     }
-
     // SUBCRIBER
     double batteryPercentage() const;
     double batteryVoltage() const;
@@ -572,6 +579,8 @@ public:
     bool door3() const;
     bool door4() const;
 
+    QString currentLanguage() const;
+
     QVariantList getQueueListModel() const;
     QVariantList getBufferListModel() const;
 
@@ -592,6 +601,7 @@ public:
 
     Q_INVOKABLE bool check_account(const QString &username, const QString &password);
     Q_INVOKABLE QString fixInvalidJson(const QString &jsonStr);
+    Q_INVOKABLE void setLanguage(const QString &languageCode);
 
     Q_INVOKABLE void requestStop(const QString &str);
     Q_INVOKABLE void requestReset(const QString &str);

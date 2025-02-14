@@ -25,7 +25,7 @@ RowLayout {
     // Layout.preferredHeight: parent.height * 0.15
     RoundButton {
         id: stop_button
-        text: "STOP"
+        text: qsTr("DỪNG")
         flat: false
         layer.samplerName: "source0"
         Layout.preferredWidth: actionButtonLayout.buttonWidth
@@ -39,7 +39,7 @@ RowLayout {
             wasStopButtonPressed = true;
             console.log("mode button: " + wasModeButtonPressed);
             confirmShow.header_type = 6;
-            confirmShow.info_text = qsTr("Stop Sequence ?");
+            confirmShow.info_text = qsTr("Dừng trình tự?");
             statusIndicate.open();
         }
         // onPressedChanged: {
@@ -53,7 +53,7 @@ RowLayout {
 
     RoundButton {
         id: reset_button
-        text: "RESET"
+        text: qsTr("ĐẶT LẠI")
         Layout.preferredWidth: actionButtonLayout.buttonWidth
         Layout.fillHeight: true
         highlighted: true
@@ -66,7 +66,7 @@ RowLayout {
             console.log("reset button: " + wasResetButtonPressed);
 
             confirmShow.header_type = 6;
-            confirmShow.info_text = qsTr("Reset sequence");
+            confirmShow.info_text = qsTr("Đặt lại trình tự");
             statusIndicate.open();
         }
     }
@@ -86,7 +86,7 @@ RowLayout {
 
     RoundButton {
         id: status_button
-        text: "RUNNING"
+        text: qsTr("ĐANG HOẠT ĐỘNG")
         highlighted: true
         font.pointSize: 65 * parent.height / 420
         font.bold: true
@@ -96,14 +96,14 @@ RowLayout {
         onClicked: {
             wasStatusButtonPressed = true;
             confirmShow.header_type = 6;
-            confirmShow.info_text = qsTr("Pause robot");
+            confirmShow.info_text = qsTr("Dừng AGF");
             statusIndicate.open();
         }
     }
 
     RoundButton {
         id: mode_button
-        text: "MANUAL"
+        text: qsTr("THỦ CÔNG")
         highlighted: true
         font.pointSize: 65 * parent.height / 420
         font.bold: true
@@ -114,7 +114,7 @@ RowLayout {
             wasModeButtonPressed = true;
             console.log("mode button: " + wasModeButtonPressed);
             confirmShow.header_type = 6;
-            confirmShow.info_text = qsTr("Change mode ?");
+            confirmShow.info_text = qsTr("Thay đổi chế độ?");
             statusIndicate.open();
         }
     }
@@ -162,7 +162,7 @@ RowLayout {
         onTriggered: {
             console.log("Performing delayed action");
             confirmShow.header_type = 6;
-            confirmShow.info_text = qsTr("Request timeout");
+            confirmShow.info_text = qsTr("Yêu cầu hết thời gian");
             statusIndicate.open();
         }
     }
@@ -175,9 +175,9 @@ RowLayout {
         }
         onRobotModeChanged: {
             if (backend.robotMode === "MANUAL") {
-                mode_button.text = qsTr("MANUAL");
+                mode_button.text = qsTr("THỦ CÔNG");
             } else if (backend.robotMode === "AUTO") {
-                mode_button.text = qsTr("AUTO");
+                mode_button.text = qsTr("TỰ ĐỘNG");
             }
         }
         // onRobotStatusChanged: {
@@ -199,24 +199,24 @@ RowLayout {
             // console.log("robotMode: " + backend.robotMode);
             if (backend.robotMode === "AUTO") {
                 if (backend.systemStatus === "ERROR" || backend.robotStatus === "ERROR") {
-                    status_button.text = qsTr("ERROR");
+                    status_button.text = qsTr("LỖI");
                     status_button.background.color = "#F44336"; // Red
                     mode_button.background.color = "#2196F3";  // Blue
                 } else if (backend.robotStatus === "WAITING") {
-                    status_button.text = qsTr("WAITING");
+                    status_button.text = qsTr("CHỜ");
                     status_button.background.color = "#2196F3"; // Blue
                     mode_button.background.color = "#2196F3";  // Blue
                 } else if (backend.robotStatus === "RUNNING") {
-                    status_button.text = qsTr("RUNNING");
+                    status_button.text = qsTr("ĐANG HOẠT ĐỘNG");
                     status_button.background.color = "#4CAF50"; // Green
                     mode_button.background.color = "#4CAF50";  // Green
                 } else if (backend.robotStatus === "PAUSE") {
-                    status_button.text = qsTr("PAUSE");
+                    status_button.text = qsTr("TẠM DỪNG");
                     status_button.background.color = "#FFEB3B"; // Yellow
                     mode_button.background.color = "#2196F3";  // Blue
                 }
             } else if (backend.robotMode === "MANUAL") {
-                status_button.text = qsTr("RUNNING");
+                status_button.text = qsTr("ĐANG HOẠT ĐỘNG");
                 status_button.background.color = "#2196F3"; // Blue
                 mode_button.background.color = "#2196F3";  // Blue
             }

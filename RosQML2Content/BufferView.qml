@@ -21,7 +21,7 @@ Item {
         height: parent.height * 0.3
 
         Text {
-            text: "Pallets on Buffer "
+            text: qsTr("Pallet trên bộ đệm")
             anchors.fill: parent
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter

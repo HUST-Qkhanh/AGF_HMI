@@ -17,7 +17,7 @@ Rectangle {
     Text {
         id: status_header
         x: 239
-        text: qsTr("Upload model to AGF database")
+        text: qsTr("Tải mô hình lên cơ sở dữ liệu AGF")
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
@@ -62,7 +62,7 @@ Rectangle {
 
         RoundButton {
             id: update_model_button
-            text: qsTr("Upload models")
+            text: qsTr("Tải lên mô hình")
             highlighted: true
             radius: Constants.borderRadiusMedium
             Layout.margins: 10
@@ -82,7 +82,7 @@ Rectangle {
 
         RoundButton {
             id: deleteAllModel
-            text: qsTr("Clear models data")
+            text: qsTr("Xóa dữ liệu mô hình")
             radius: Constants.borderRadiusMedium
             flat: false
             highlighted: false

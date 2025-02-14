@@ -57,7 +57,7 @@ Item {
 
             backend.addDataModel(JSON.stringify(jsonObject, null, 2));
         } else {
-            confirmShow.info_text = qsTr("Please input required fields");
+            confirmShow.info_text = qsTr("Vui lòng nhập các trường bắt buộc");
             confirmShow.header_type = 3;
             statusIndicate.open();
         }
@@ -84,7 +84,7 @@ Item {
             };
             backend.saveDataModel(JSON.stringify(jsonObject, null, 2));
         } else {
-            confirmShow.info_text = qsTr("Please input required fields");
+            confirmShow.info_text = qsTr("Vui lòng nhập các trường bắt buộc");
             confirmShow.header_type = 3;
             statusIndicate.open();
         }
@@ -116,32 +116,32 @@ Item {
             updateModelPallet(jsonModel);
         }
         onModelJsonAdded: {
-            confirmShow.info_text = qsTr("Added to collection");
+            confirmShow.info_text = qsTr("Đã thêm vào bộ sưu tập");
             confirmShow.header_type = 4;
             statusIndicate.open();
         }
         onModelJsonAddFailed: {
-            confirmShow.info_text = qsTr("Failed to add to collection");
+            confirmShow.info_text = qsTr("Không thể thêm vào bộ sưu tập");
             confirmShow.header_type = 3;
             statusIndicate.open();
         }
         onModelJsonDeleted: {
-            confirmShow.info_text = qsTr("Removed from collection");
+            confirmShow.info_text = qsTr("Đã xóa khỏi bộ sưu tập");
             confirmShow.header_type = 4;
             statusIndicate.open();
         }
         onModelJsonDeleteFailed: {
-            confirmShow.info_text = qsTr("Failed to remove from collection");
+            confirmShow.info_text = qsTr("Không thể xóa khỏi bộ sưu tập");
             confirmShow.header_type = 3;
             statusIndicate.open();
         }
         onModelJsonEdited: {
-            confirmShow.info_text = qsTr("Saved to collection");
+            confirmShow.info_text = qsTr("Đã lưu vào bộ sưu tập");
             confirmShow.header_type = 4;
             statusIndicate.open();
         }
         onModelJsonEditFailed: {
-            confirmShow.info_text = qsTr("Failed to save to collection");
+            confirmShow.info_text = qsTr("Không lưu được vào bộ sưu tập");
             confirmShow.header_type = 3;
             statusIndicate.open();
         }
@@ -203,7 +203,7 @@ Item {
             anchors.rightMargin: 0
 
             Text {
-                text: qsTr("Pallet Model")
+                text: qsTr("Loại pallet")
                 anchors.fill: parent
                 font.pixelSize: parent.height * 0.3
                 horizontalAlignment: Text.AlignHCenter
@@ -379,7 +379,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Merchandise")
+                    text: qsTr("Hàng hóa")
                     horizontalAlignment: Text.AlignRight
                     verticalAlignment: Text.AlignVCenter
                     clip: true
@@ -393,7 +393,7 @@ Item {
                 }
 
                 Text {
-                    text: qsTr("Count")
+                    text: qsTr("Số lượng")
                     horizontalAlignment: Text.AlignRight
                     verticalAlignment: Text.AlignVCenter
                     clip: true
@@ -410,7 +410,7 @@ Item {
                 RoundButton {
                     id: roundButton
                     radius: Constants.borderRadiusSmall
-                    text: qsTr("Search")
+                    text: qsTr("Tìm kiếm")
                     font.pointSize: parent.height * 0.05
                     icon.source: "asset/search_light.svg"
                     Layout.row: 2
@@ -430,7 +430,7 @@ Item {
                     Layout.preferredWidth: 200 * model_pallet.width / 1000
                     Layout.preferredHeight: 50 * model_pallet.height / 600
                     placeholderTextColor: Constants.textColorSecondary
-                    placeholderText: qsTr("Height")
+                    placeholderText: qsTr("Chiều cao")
                     objectName: "_height__"
                     property bool isBold: false
                     Layout.row: 0
@@ -452,7 +452,7 @@ Item {
                     placeholderTextColor: Constants.textColorSecondary
                     Layout.preferredWidth: 200  * model_pallet.width / 1000
                     Layout.preferredHeight: 50 * model_pallet.height / 600
-                    placeholderText: qsTr("Width")
+                    placeholderText: qsTr("Chiều rộng")
                     objectName: "_width__"
                     property bool isBold: false
                     Layout.row: 1
@@ -474,7 +474,7 @@ Item {
                     placeholderTextColor: Constants.textColorSecondary
                     Layout.preferredWidth: 200 * model_pallet.width / 1000
                     Layout.preferredHeight: 50 * model_pallet.height / 600
-                    placeholderText: qsTr("Length")
+                    placeholderText: qsTr("Chiều dài")
                     objectName: "_length__"
                     property bool isBold: false
                     Layout.row: 2
@@ -496,7 +496,7 @@ Item {
                     placeholderTextColor: Constants.textColorSecondary
                     Layout.preferredWidth: 200 * model_pallet.width / 1000
                     Layout.preferredHeight: 50 * model_pallet.height / 600
-                    placeholderText: qsTr("Pallet Type")
+                    placeholderText: qsTr("Loại pallet")
                     objectName: "_pallet_type__"
                     property bool isBold: false
                     Layout.row: 3

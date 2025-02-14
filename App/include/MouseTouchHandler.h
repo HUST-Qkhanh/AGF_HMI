@@ -15,19 +15,19 @@ public:
 protected:
     // Xử lý sự kiện chuột
     void mousePressEvent(QMouseEvent *event) override {
-        qDebug() << "Mouse pressed at:" << event->position();
+        // qDebug() << "Mouse pressed at:" << event->position();
         emit mouseEvent("pressed", event->position().x(), event->position().y());
         QQuickItem::mousePressEvent(event);
     }
 
     void mouseReleaseEvent(QMouseEvent *event) override {
-        qDebug() << "Mouse released at:" << event->position();
+        // qDebug() << "Mouse released at:" << event->position();
         emit mouseEvent("released", event->position().x(), event->position().y());
         QQuickItem::mouseReleaseEvent(event);
     }
 
     void mouseMoveEvent(QMouseEvent *event) override {
-        qDebug() << "Mouse moved to:" << event->position();
+        // qDebug() << "Mouse moved to:" << event->position();
         emit mouseEvent("moved", event->position().x(), event->position().y());
         QQuickItem::mouseMoveEvent(event);
     }
@@ -36,13 +36,13 @@ protected:
     void touchEvent(QTouchEvent *event) override {
         for (const QEventPoint &point : event->points()) {
             if (point.state() == QEventPoint::Pressed) {
-                qDebug() << "Touch pressed at:" << point.position();
+                // qDebug() << "Touch pressed at:" << point.position();
                 emit touchEvent("pressed", point.position().x(), point.position().y());
             } else if (point.state() == QEventPoint::Released) {
-                qDebug() << "Touch released at:" << point.position();
+                // qDebug() << "Touch released at:" << point.position();
                 emit touchEvent("released", point.position().x(), point.position().y());
             } else if (point.state() == QEventPoint::Updated) {
-                qDebug() << "Touch moved to:" << point.position();
+                // qDebug() << "Touch moved to:" << point.position();
                 emit touchEvent("moved", point.position().x(), point.position().y());
             }
         }

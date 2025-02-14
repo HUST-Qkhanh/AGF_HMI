@@ -5,7 +5,6 @@
 #include <ros/ros.h>
 #include "backend.h"
 #include <std_stamped_msgs/StringStamped.h>
-#include <QTranslator>
 #include <QDebug>
 #include <QDir>
 #include "config_manager.h"
@@ -62,9 +61,26 @@ hmiApp::hmiApp(int argc, char** argv)
     // ROS_INFO_STREAM(status_);
     // app.installTranslator(&translator);
     set_qt_environment();
+    
+    // QTranslator translator;
+    // QString langFile = ":/translations/app_en.qm";
+
+    // if (!translator.load(langFile)) {
+    //     qDebug() << "❌ Load language file failed: " << langFile;
+    // } else {
+    //     qDebug() << "✅ Language file loaded successfully: " << langFile;
+    //     app.installTranslator(&translator);
+    // }
+    // QFile file(langFile);
+    // if (!file.exists()) {
+    //     qDebug() << "⚠️ Translation file does not exist: " << langFile;
+    // } else {
+    //     qDebug() << "🟢 Translation file exists, attempting to load...";
+    // }
+
 
     QTranslator translator;
-    translator.load(":/simplequick");
+    translator.load(":/translations/app_vi.qm");
     app.installTranslator(&translator);
     
     hmi_status_pub = nh.advertise<std_stamped_msgs::StringStamped>("/hmi_status", 1);

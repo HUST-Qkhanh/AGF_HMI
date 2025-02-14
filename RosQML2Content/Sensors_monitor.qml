@@ -34,7 +34,7 @@ Page {
 
             Text {
                 id: _text_monitor_sensor
-                text: qsTr("Monitor Sensor")
+                text: qsTr("Giám sát cảm biến")
                 Layout.fillHeight: true
                 font.pixelSize: Math.min(parent.width, parent.height) * 0.8
                 horizontalAlignment: Text.AlignHCenter
@@ -836,7 +836,7 @@ Page {
                                 x: -35
                                 y: 35
                                 color: "#ffffff"
-                                text: qsTr("DOOR 1")
+                                text: qsTr("CỬA 1")
                                 anchors.bottom: parent.bottom
                                 anchors.bottomMargin: 2
                                 font.pixelSize: parent.height * 0.14
@@ -853,7 +853,7 @@ Page {
                                 width: parent.height*0.5
                                 height: parent.height*0.5
                                 radius: Constants.borderRadiusSmall
-                                text: qsTr("DOOR 1")
+                                text: qsTr("CỬA 1")
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.verticalCenterOffset: 0
                                 anchors.horizontalCenterOffset: 0
@@ -900,7 +900,7 @@ Page {
                                x: -35
                                y: 35
                                color: "#ffffff"
-                               text: qsTr("DOOR 2")
+                               text: qsTr("CỬA 2")
                                anchors.bottom: parent.bottom
                                anchors.bottomMargin: 2
                                font.pixelSize: parent.height * 0.14
@@ -917,7 +917,7 @@ Page {
                                width: parent.height*0.5
                                height: parent.height*0.5
                                radius: Constants.borderRadiusSmall
-                               text: qsTr("DOOR 2")
+                               text: qsTr("CỬA 2")
                                anchors.verticalCenter: parent.verticalCenter
                                anchors.verticalCenterOffset: 0
                                anchors.horizontalCenterOffset: 0
@@ -964,7 +964,7 @@ Page {
                                 x: -35
                                 y: 35
                                 color: "#ffffff"
-                                text: qsTr("DOOR 3")
+                                text: qsTr("CỬA 3")
                                 anchors.bottom: parent.bottom
                                 anchors.bottomMargin: 2
                                 font.pixelSize: parent.height * 0.14
@@ -981,7 +981,7 @@ Page {
                                 width: parent.height*0.5
                                 height: parent.height*0.5
                                 radius: Constants.borderRadiusSmall
-                                text: qsTr("DOOR 3")
+                                text: qsTr("CỬA 3")
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.verticalCenterOffset: 0
                                 anchors.horizontalCenterOffset: 0
@@ -1027,7 +1027,7 @@ Page {
                                 x: -35
                                 y: 35
                                 color: "#ffffff"
-                                text: qsTr("DOOR 4")
+                                text: qsTr("CỬA 4")
                                 anchors.bottom: parent.bottom
                                 anchors.bottomMargin: 2
                                 font.pixelSize: parent.height * 0.14
@@ -1044,7 +1044,7 @@ Page {
                                 width: parent.height*0.5
                                 height: parent.height*0.5
                                 radius: Constants.borderRadiusSmall
-                                text: qsTr("DOOR 4")
+                                text: qsTr("CỬA 4")
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.verticalCenterOffset: 0
                                 anchors.horizontalCenterOffset: 0
@@ -1213,7 +1213,7 @@ Page {
                         Text {
                             id: _text13
                             color: "#16bd86"
-                            text: qsTr("Device")
+                            text: qsTr("Thiết bị")
                             anchors.verticalCenter: parent.verticalCenter
                             font.pixelSize: 0.6 * parent.height
                             horizontalAlignment: Text.AlignHCenter
@@ -1436,7 +1436,7 @@ Page {
                     x: 108
                     height: 25
                     color: "#16bd86"
-                    text: qsTr("View Safety")
+                    text: qsTr("Vùng an toàn")
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top

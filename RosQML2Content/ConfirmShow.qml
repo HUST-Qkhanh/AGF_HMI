@@ -24,28 +24,28 @@ Item {
     function init() {
         switch (header_type) {
         case 0:
-            header_text = qsTr("Insert");
-            info_text = qsTr("Insert new pallet ?");
+            header_text = qsTr("Thêm vào");
+            info_text = qsTr("Thêm vào pallet mới?");
             // icon = "asset/add_square_fill.svg";
             icon = "qrc:/RosQML2Content/asset/add_square_fill.svg";
             showCancel = true;
             break;
         case 1:
-            header_text = qsTr("Edit");
-            info_text = qsTr("Save changes to the pallet ?");
+            header_text = qsTr("Chỉnh sửa");
+            info_text = qsTr("Lưu các thay đổi vào pallet?");
             // icon = "asset/edit.svg";
             icon = "qrc:/RosQML2Content/asset/edit.svg";
             showCancel = true;
             break;
         case 2:
-            header_text = qsTr("Erase");
-            info_text = qsTr("Erase this pallet from database ?");
+            header_text = qsTr("Xóa bỏ");
+            info_text = qsTr("Xóa pallet này khỏi cơ sở dữ liệu?");
             // icon = "asset/trash.svg";
             icon = "qrc:/RosQML2Content/asset/trash.svg";
             showCancel = true;
             break;
         case 3:
-            header_text = qsTr("Error");
+            header_text = qsTr("Lỗi");
             // info_text = error_info;
             // icon = "asset/close_round.svg";
             icon = "qrc:/RosQML2Content/asset/close_round.svg";
@@ -53,21 +53,21 @@ Item {
 
             break;
         case 4:
-            header_text = qsTr("Done");
-            info_text = qsTr("Ok!");
+            header_text = qsTr("Hoàn thành");
+            info_text = qsTr("Xong!");
             // icon = "asset/done_all_alt_round.svg";
             icon = "qrc:/RosQML2Content/asset/done_all_alt_round.svg";
             showCancel = true;
             break;
         case 5:
-            header_text = qsTr("Timeout");
+            header_text = qsTr("Hết hạn chờ");
             // info_text = qsTr("Request Timeout!");
             // icon = "asset/done_all_alt_round.svg";
             icon = "qrc:/RosQML2Content/asset/close_round.svg";
             showCancel = true;
             break;
         case 6:
-            header_text = qsTr("Confirmation");
+            header_text = qsTr("Xác nhận");
             icon = "qrc:/RosQML2Content/asset/done_all_alt_round.svg";
             showCancel = true;
             break;
@@ -123,7 +123,7 @@ Item {
 
                 Text {
                     id: header
-                    text: qsTr("Insert new pallet")
+                    text: qsTr("Thêm vào pallet mới")
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     Layout.fillHeight: true
@@ -137,7 +137,7 @@ Item {
 
                 Text {
                     id: _text
-                    text: qsTr("Insert new document to database ?")
+                    text: qsTr("Thêm tài liệu mới vào cơ sở dữ liệu?")
                     font.pixelSize: 14 * parent.width / 400
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignTop
@@ -157,7 +157,7 @@ Item {
                 RoundButton {
                     id: roundButton
                     radius: 5
-                    text: "Confirm"
+                    text: qsTr("Xác nhận")
                     Layout.fillHeight: true
                     // Layout.fillWidth: true
                     Layout.preferredWidth: parent.width * 0.5
@@ -171,7 +171,7 @@ Item {
                 RoundButton {
                     id: roundButton1
                     radius: 5
-                    text: "Cancel"
+                    text: qsTr("Thoát")
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                     Layout.fillHeight: true
                     Layout.fillWidth: true

@@ -50,68 +50,68 @@
 <context>
     <name>App</name>
     <message>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="84"/>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="95"/>
-        <location filename="../RosQML2Content/App.qml" line="84"/>
-        <location filename="../RosQML2Content/App.qml" line="95"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="80"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="101"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="112"/>
+        <location filename="../RosQML2Content/App.qml" line="80"/>
+        <location filename="../RosQML2Content/App.qml" line="101"/>
+        <location filename="../RosQML2Content/App.qml" line="112"/>
         <source>Xác nhận đăng xuất?</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirm logout?</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="110"/>
-        <location filename="../RosQML2Content/App.qml" line="110"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="81"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="127"/>
+        <location filename="../RosQML2Content/App.qml" line="81"/>
+        <location filename="../RosQML2Content/App.qml" line="127"/>
         <source>Đồng ý</source>
-        <translation type="unfinished"></translation>
+        <translation>Agree</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="126"/>
-        <location filename="../RosQML2Content/App.qml" line="126"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="136"/>
+        <location filename="../RosQML2Content/App.qml" line="136"/>
+        <source>Đăng xuất thành công!</source>
+        <translation>Log out successfully!</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="82"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="145"/>
+        <location filename="../RosQML2Content/App.qml" line="82"/>
+        <location filename="../RosQML2Content/App.qml" line="145"/>
         <source>Thoát</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="159"/>
-        <location filename="../RosQML2Content/App.qml" line="159"/>
-        <source>ENGLISH</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="188"/>
-        <location filename="../RosQML2Content/App.qml" line="188"/>
-        <source>JAPANESE</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="257"/>
-        <location filename="../RosQML2Content/App.qml" line="257"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="276"/>
+        <location filename="../RosQML2Content/App.qml" line="276"/>
         <source>DASHBOARD</source>
-        <translation type="unfinished"></translation>
+        <translation>DASHBOARD</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="291"/>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="348"/>
-        <location filename="../RosQML2Content/App.qml" line="291"/>
-        <location filename="../RosQML2Content/App.qml" line="348"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="311"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="374"/>
+        <location filename="../RosQML2Content/App.qml" line="311"/>
+        <location filename="../RosQML2Content/App.qml" line="374"/>
         <source>MONITORING</source>
-        <translation type="unfinished"></translation>
+        <translation>MONITORING</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="325"/>
-        <location filename="../RosQML2Content/App.qml" line="325"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="348"/>
+        <location filename="../RosQML2Content/App.qml" line="348"/>
         <source>SETUP</source>
-        <translation type="unfinished"></translation>
+        <translation>SETUP</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="377"/>
-        <location filename="../RosQML2Content/App.qml" line="377"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="406"/>
+        <location filename="../RosQML2Content/App.qml" line="406"/>
         <source>SYSTEM</source>
-        <translation type="unfinished"></translation>
+        <translation>SYSTEM</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/App.qml" line="441"/>
-        <location filename="../RosQML2Content/App.qml" line="441"/>
+        <location filename="../build/qml/RosQML2Content/App.qml" line="473"/>
+        <location filename="../RosQML2Content/App.qml" line="473"/>
         <source>LOGOUT</source>
-        <translation type="unfinished"></translation>
+        <translation>LOGOUT</translation>
     </message>
 </context>
 <context>
@@ -419,6 +419,15 @@
     </message>
 </context>
 <context>
+    <name>BufferView</name>
+    <message>
+        <location filename="../build/qml/RosQML2Content/BufferView.qml" line="24"/>
+        <location filename="../RosQML2Content/BufferView.qml" line="24"/>
+        <source>Pallet trên bộ đệm</source>
+        <translation>Pallets on buffer</translation>
+    </message>
+</context>
+<context>
     <name>ColorOverlayEffectSpecifics</name>
     <message>
         <location filename="../build/_deps/ds-src/src/imports/effects_qt6/designer/ColorOverlayEffectSpecifics.qml" line="42"/>
@@ -616,80 +625,88 @@
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="27"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="27"/>
-        <source>Insert</source>
-        <translation type="unfinished"></translation>
+        <source>Thêm vào</source>
+        <translation>Add</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="28"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="28"/>
-        <source>Insert new pallet ?</source>
-        <translation type="unfinished"></translation>
+        <source>Thêm vào pallet mới?</source>
+        <translation>Add new pallet?</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="34"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="34"/>
-        <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <source>Chỉnh sửa</source>
+        <translation>Edit</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="35"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="35"/>
-        <source>Save changes to the pallet ?</source>
-        <translation type="unfinished"></translation>
+        <source>Lưu các thay đổi vào pallet?</source>
+        <translation>Save changes to pallet?</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="41"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="41"/>
-        <source>Erase</source>
-        <translation type="unfinished"></translation>
+        <source>Xóa bỏ</source>
+        <translation>Delete</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="42"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="42"/>
-        <source>Erase this pallet from database ?</source>
-        <translation type="unfinished"></translation>
+        <source>Xóa pallet này khỏi cơ sở dữ liệu?</source>
+        <translation>Delete this pallet from the database?</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="48"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="48"/>
-        <source>Error</source>
-        <translation type="unfinished"></translation>
+        <source>Lỗi</source>
+        <translation>Error</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="56"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="56"/>
-        <source>Done</source>
-        <translation type="unfinished"></translation>
+        <source>Hoàn thành</source>
+        <translation>Complete</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="57"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="57"/>
-        <source>Ok!</source>
-        <translation type="unfinished"></translation>
+        <source>Xong!</source>
+        <translation>Done!</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="63"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="63"/>
-        <source>Timeout</source>
-        <translation type="unfinished"></translation>
+        <source>Hết hạn chờ</source>
+        <translation>Timeout</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="70"/>
+        <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="160"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="70"/>
-        <source>Confirmation</source>
-        <translation type="unfinished"></translation>
+        <location filename="../RosQML2Content/ConfirmShow.qml" line="160"/>
+        <source>Xác nhận</source>
+        <translation>Confirm</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="126"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="126"/>
-        <source>Insert new pallet</source>
-        <translation type="unfinished"></translation>
+        <source>Thêm vào pallet mới</source>
+        <translation>Add new pallet</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="140"/>
         <location filename="../RosQML2Content/ConfirmShow.qml" line="140"/>
-        <source>Insert new document to database ?</source>
-        <translation type="unfinished"></translation>
+        <source>Thêm tài liệu mới vào cơ sở dữ liệu?</source>
+        <translation>Add new documents to database?</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/ConfirmShow.qml" line="174"/>
+        <location filename="../RosQML2Content/ConfirmShow.qml" line="174"/>
+        <source>Thoát</source>
+        <translation>Cancel</translation>
     </message>
 </context>
 <context>
@@ -824,10 +841,16 @@
 <context>
     <name>ConveyorView</name>
     <message>
+        <location filename="../build/qml/RosQML2Content/ConveyorView.qml" line="20"/>
+        <location filename="../RosQML2Content/ConveyorView.qml" line="20"/>
+        <source>Pallet trên băng tải</source>
+        <translation>Pallets on conveyor</translation>
+    </message>
+    <message>
         <location filename="../build/qml/RosQML2Content/ConveyorView.qml" line="39"/>
         <location filename="../RosQML2Content/ConveyorView.qml" line="39"/>
-        <source>Add</source>
-        <translation type="unfinished"></translation>
+        <source>Thêm</source>
+        <translation>Add</translation>
     </message>
 </context>
 <context>
@@ -2273,6 +2296,33 @@
     </message>
 </context>
 <context>
+    <name>Language_page</name>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Language_page.qml" line="27"/>
+        <location filename="../RosQML2Content/Language_page.qml" line="27"/>
+        <source>Ngôn ngữ</source>
+        <translation>Language</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Language_page.qml" line="51"/>
+        <location filename="../RosQML2Content/Language_page.qml" line="51"/>
+        <source>Tiếng Việt</source>
+        <translation>Vietnamese</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Language_page.qml" line="51"/>
+        <location filename="../RosQML2Content/Language_page.qml" line="51"/>
+        <source>Tiếng Anh</source>
+        <translation>English</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Language_page.qml" line="51"/>
+        <location filename="../RosQML2Content/Language_page.qml" line="51"/>
+        <source>Tiếng Nhật</source>
+        <translation>Japanese</translation>
+    </message>
+</context>
+<context>
     <name>LevelAdjustEffectSpecifics</name>
     <message>
         <location filename="../build/_deps/ds-src/src/imports/effects_qt6/designer/LevelAdjustEffectSpecifics.qml" line="42"/>
@@ -2348,39 +2398,152 @@
 <context>
     <name>LoginPopup</name>
     <message>
-        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="56"/>
-        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="123"/>
-        <location filename="../RosQML2Content/LoginPopup.qml" line="56"/>
-        <location filename="../RosQML2Content/LoginPopup.qml" line="123"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="20"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="24"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="64"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="131"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="20"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="24"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="64"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="131"/>
         <source>Đăng nhập</source>
-        <translation type="unfinished"></translation>
+        <translation>Log in</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="79"/>
-        <location filename="../RosQML2Content/LoginPopup.qml" line="79"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="21"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="87"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="21"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="87"/>
         <source>Tài khoản :</source>
-        <translation type="unfinished"></translation>
+        <translation>Account :</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="92"/>
-        <location filename="../RosQML2Content/LoginPopup.qml" line="92"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="22"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="100"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="22"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="100"/>
         <source>Mật khẩu :</source>
-        <translation type="unfinished"></translation>
+        <translation>Password :</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="104"/>
-        <location filename="../RosQML2Content/LoginPopup.qml" line="104"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="23"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="112"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="23"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="112"/>
         <source>Đăng ký</source>
-        <translation type="unfinished"></translation>
+        <translation>Register</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="247"/>
-        <location filename="../RosQML2Content/LoginPopup.qml" line="247"/>
-        <source>
-Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
-        <translation type="unfinished"></translation>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="154"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="154"/>
+        <source>Tài khoản hoặc mật khẩu không đúng!</source>
+        <translation>Incorrect account or password!</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="16"/>
+        <location filename="../build/qml/RosQML2Content/LoginPopup.qml" line="19"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="16"/>
+        <location filename="../RosQML2Content/LoginPopup.qml" line="19"/>
+        <source>Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
+        <translation>Please login to your account to use AGF!</translation>
+    </message>
+    <message>
+        <source>Vui lòng đăng nhập tài khoản để sử dụng AGF !</source>
+        <translation type="vanished">Please login to your account to use AGF!</translation>
     </message>
 </context>
+
+
+
+
+
+
+<context>
+    <name>MyGrid_queue</name>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="23"/>
+        <source></source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="134"/>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="169"/>
+        <source>Vui lòng nhập các trường bắt buộc</source>
+        <translation>Please enter required fields</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="144"/>
+        <source>Trường vị trí trống</source>
+        <translation>The location field is empty</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="213"/>
+        <source>Đã thêm vào hàng đợi</source>
+        <translation>Added to queue</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="218"/>
+        <source>Đã xóa khỏi hàng đợi</source>
+        <translation>Removed from queue</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="223"/>
+        <source>Đã lưu bộ đệm thành công</source>
+        <translation>Buffer saved successfully</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="331"/>
+        <source>Vị trí</source>
+        <translation>Position</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="347"/>
+        <source>Hàng đợi pallet</source>
+        <translation>Pallet queue</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="396"/>
+        <source>Hàng hóa (*)</source>
+        <translation>Merchandise (*)</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="420"/>
+        <source>Số lượng (*)</source>
+        <translation>Count (*)</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="472"/>
+        <source>Chiều cao</source>
+        <translation>Height</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="497"/>
+        <source>Chiều rộng</source>
+        <translation>Width</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="522"/>
+        <source>Chiều dài</source>
+        <translation>Length</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="547"/>
+        <source>Loại pallet (*)</source>
+        <translation>Pallet type (*)</translation>
+    </message>
+        <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="569"/>
+        <source>Tìm kiếm</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="589"/>
+        <source>Thông tin pallet (*)</source>
+        <translation>Pallet info (*)</translation>
+    </message>
+</context>
+
+
 <context>
     <name>MaskedBlurEffectSpecifics</name>
     <message>
@@ -2529,72 +2692,88 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
 <context>
     <name>MyActionButtonLayout</name>
     <message>
+        <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="28"/>
+        <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="28"/>
+        <source>DỪNG</source>
+        <translation>STOP</translation>
+    </message>
+    <message>
         <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="42"/>
         <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="42"/>
-        <source>Stop Sequence ?</source>
-        <translation type="unfinished"></translation>
+        <source>Dừng trình tự?</source>
+        <translation>Stop sequence?</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="56"/>
+        <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="56"/>
+        <source>ĐẶT LẠI</source>
+        <translation>RESET</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="69"/>
         <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="69"/>
-        <source>Reset sequence</source>
-        <translation type="unfinished"></translation>
+        <source>Đặt lại trình tự</source>
+        <translation>Reset sequence</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="89"/>
+        <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="210"/>
+        <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="219"/>
+        <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="89"/>
+        <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="210"/>
+        <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="219"/>
+        <source>ĐANG HOẠT ĐỘNG</source>
+        <translation>RUNNING</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="99"/>
         <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="99"/>
-        <source>Pause robot</source>
-        <translation type="unfinished"></translation>
+        <source>Dừng AGF</source>
+        <translation>Stop AGF</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="106"/>
+        <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="178"/>
+        <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="106"/>
+        <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="178"/>
+        <source>THỦ CÔNG</source>
+        <translation>MANUAL</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="117"/>
         <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="117"/>
-        <source>Change mode ?</source>
-        <translation type="unfinished"></translation>
+        <source>Thay đổi chế độ?</source>
+        <translation>Change mode?</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="165"/>
         <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="165"/>
-        <source>Request timeout</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="178"/>
-        <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="178"/>
-        <source>MANUAL</source>
-        <translation type="unfinished"></translation>
+        <source>Yêu cầu hết thời gian</source>
+        <translation>Request timed out</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="180"/>
         <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="180"/>
-        <source>AUTO</source>
-        <translation type="unfinished"></translation>
+        <source>TỰ ĐỘNG</source>
+        <translation>AUTO</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="202"/>
         <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="202"/>
-        <source>ERROR</source>
-        <translation type="unfinished"></translation>
+        <source>LỖI</source>
+        <translation>ERROR</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="206"/>
         <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="206"/>
-        <source>WAITING</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="210"/>
-        <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="219"/>
-        <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="210"/>
-        <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="219"/>
-        <source>RUNNING</source>
-        <translation type="unfinished"></translation>
+        <source>CHỜ</source>
+        <translation>WAITTING</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyActionButtonLayout.qml" line="214"/>
         <location filename="../RosQML2Content/MyActionButtonLayout.qml" line="214"/>
-        <source>PAUSE</source>
-        <translation type="unfinished"></translation>
+        <source>TẠM DỪNG</source>
+        <translation>PAUSE</translation>
     </message>
 </context>
 <context>
@@ -2602,269 +2781,109 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="26"/>
         <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="28"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="29"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="30"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="31"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="33"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="34"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="35"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="37"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="38"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="39"/>
-        <source></source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="66"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="66"/>
-        <source>Can not add new buffer zone</source>
-        <translation type="unfinished"></translation>
+        <source>Không thể thêm vùng đệm mới</source>
+        <translation>Failed to add new buffer zone</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="75"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="75"/>
-        <source>Position field is empty</source>
-        <translation type="unfinished"></translation>
+        <source>Trường vị trí trống</source>
+        <translation>The location field is empty</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="100"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="100"/>
-        <source>Please input required fields</source>
-        <translation type="unfinished"></translation>
+        <source>Vui lòng nhập các trường bắt buộc</source>
+        <translation>Please enter required fields</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="135"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="135"/>
-        <source>Removed from buffer</source>
-        <translation type="unfinished"></translation>
+        <source>Đã xóa khỏi bộ đệm</source>
+        <translation>Removed from buffer</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="140"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="140"/>
-        <source>Saved buffer successfully</source>
-        <translation type="unfinished"></translation>
+        <source>Đã lưu bộ đệm thành công</source>
+        <translation>Buffer saved successfully</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="200"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="200"/>
-        <source>Pallet Buffer</source>
-        <translation type="unfinished"></translation>
+        <source>Bộ đệm pallet</source>
+        <translation>Pallet Buffer</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="246"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="246"/>
-        <source>Position</source>
-        <translation type="unfinished"></translation>
+        <source>Vị trí</source>
+        <translation>Position</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="300"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="300"/>
-        <source>Status</source>
-        <translation type="unfinished"></translation>
+        <source>Trạng thái</source>
+        <translation>Status</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="329"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="329"/>
-        <source>Pallet Type</source>
-        <translation type="unfinished"></translation>
+        <source>Loại pallet</source>
+        <translation>Pallet type</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="380"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="380"/>
-        <source>Count</source>
-        <translation type="unfinished"></translation>
+        <source>Số lượng</source>
+        <translation>Count</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="401"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="401"/>
-        <source>Height</source>
-        <translation type="unfinished"></translation>
+        <source>Chiều cao</source>
+        <translation>Height</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="428"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="428"/>
-        <source>Width</source>
-        <translation type="unfinished"></translation>
+        <source>Chiều rộng</source>
+        <translation>Width</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="452"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="452"/>
-        <source>Length</source>
-        <translation type="unfinished"></translation>
+        <source>Chiều dài</source>
+        <translation>Length</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="476"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="476"/>
-        <source>Zone ID</source>
-        <translation type="unfinished"></translation>
+        <source>Mã khu vực</source>
+        <translation>Zone ID</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="500"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="500"/>
-        <source>Column ID</source>
-        <translation type="unfinished"></translation>
+        <source>Mã cột</source>
+        <translation>Collumn ID</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="530"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="530"/>
-        <source>Location ID</source>
-        <translation type="unfinished"></translation>
+        <source>Mã vị trí</source>
+        <translation>Location ID</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyBuffer_item.qml" line="570"/>
         <location filename="../RosQML2Content/MyBuffer_item.qml" line="570"/>
-        <source>Merchandise</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="26"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="26"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="28"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="28"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="29"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="29"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="30"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="30"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="31"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="31"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="33"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="33"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="34"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="34"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="35"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="35"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="37"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="37"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="38"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="38"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="39"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyBuffer_item.qml" line="39"/>
-        <source></source>
-        <translation type="unfinished"></translation>
+        <source>Hàng hóa</source>
+        <translation>Merchandise</translation>
     </message>
 </context>
 <context>
@@ -2895,154 +2914,95 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="26"/>
         <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="28"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="29"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="30"/>
-        <source></source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="60"/>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="87"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="60"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="87"/>
-        <source>Please input required fields</source>
-        <translation type="unfinished"></translation>
+        <source>Vui lòng nhập các trường bắt buộc</source>
+        <translation>Please enter required fields</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="119"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="119"/>
-        <source>Added to collection</source>
-        <translation type="unfinished"></translation>
+        <source>Đã thêm vào bộ sưu tập</source>
+        <translation>Added to collection</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="124"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="124"/>
-        <source>Failed to add to collection</source>
-        <translation type="unfinished"></translation>
+        <source>Không thể thêm vào bộ sưu tập</source>
+        <translation>Cannot add to collection</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="129"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="129"/>
-        <source>Removed from collection</source>
-        <translation type="unfinished"></translation>
+        <source>Đã xóa khỏi bộ sưu tập</source>
+        <translation>Removed from collection</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="134"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="134"/>
-        <source>Failed to remove from collection</source>
-        <translation type="unfinished"></translation>
+        <source>Không thể xóa khỏi bộ sưu tập</source>
+        <translation>Cannot be removed from collection</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="139"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="139"/>
-        <source>Saved to collection</source>
-        <translation type="unfinished"></translation>
+        <source>Đã lưu vào bộ sưu tập</source>
+        <translation>Saved to collection</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="144"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="144"/>
-        <source>Failed to save to collection</source>
-        <translation type="unfinished"></translation>
+        <source>Không lưu được vào bộ sưu tập</source>
+        <translation>Could not save to collection</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="206"/>
+        <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="499"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="206"/>
-        <source>Pallet Model</source>
-        <translation type="unfinished"></translation>
+        <location filename="../RosQML2Content/MyModel_pallet.qml" line="499"/>
+        <source>Loại pallet</source>
+        <translation>Pallet type</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="382"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="382"/>
-        <source>Merchandise</source>
-        <translation type="unfinished"></translation>
+        <source>Hàng hóa</source>
+        <translation>Merchandise</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="396"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="396"/>
-        <source>Count</source>
-        <translation type="unfinished"></translation>
+        <source>Số lượng</source>
+        <translation>Count</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="413"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="413"/>
-        <source>Search</source>
-        <translation type="unfinished"></translation>
+        <source>Tìm kiếm</source>
+        <translation>Search</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="433"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="433"/>
-        <source>Height</source>
-        <translation type="unfinished"></translation>
+        <source>Chiều cao</source>
+        <translation>Height</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="455"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="455"/>
-        <source>Width</source>
-        <translation type="unfinished"></translation>
+        <source>Chiều rộng</source>
+        <translation>Width</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="477"/>
         <location filename="../RosQML2Content/MyModel_pallet.qml" line="477"/>
-        <source>Length</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../build/qml/RosQML2Content/MyModel_pallet.qml" line="499"/>
-        <location filename="../RosQML2Content/MyModel_pallet.qml" line="499"/>
-        <source>Pallet Type</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyModel_pallet.qml" line="26"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyModel_pallet.qml" line="26"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyModel_pallet.qml" line="28"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyModel_pallet.qml" line="28"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyModel_pallet.qml" line="29"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyModel_pallet.qml" line="29"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyModel_pallet.qml" line="30"/>
-        <source></source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../RosQML2Content/MyModel_pallet.qml" line="30"/>
-        <source></source>
-        <translation type="unfinished"></translation>
+        <source>Chiều dài</source>
+        <translation>Length</translation>
     </message>
 </context>
 <context>
@@ -3050,20 +3010,53 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
     <message>
         <location filename="../build/qml/RosQML2Content/MyUpdate_model_page.qml" line="20"/>
         <location filename="../RosQML2Content/MyUpdate_model_page.qml" line="20"/>
-        <source>Upload model to AGF database</source>
-        <translation type="unfinished"></translation>
+        <source>Tải mô hình lên cơ sở dữ liệu AGF</source>
+        <translation>Upload the model to the AGF database</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyUpdate_model_page.qml" line="65"/>
         <location filename="../RosQML2Content/MyUpdate_model_page.qml" line="65"/>
-        <source>Upload models</source>
-        <translation type="unfinished"></translation>
+        <source>Tải lên mô hình</source>
+        <translation>Upload model</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/MyUpdate_model_page.qml" line="85"/>
         <location filename="../RosQML2Content/MyUpdate_model_page.qml" line="85"/>
-        <source>Clear models data</source>
-        <translation type="unfinished"></translation>
+        <source>Xóa dữ liệu mô hình</source>
+        <translation>Delete model data</translation>
+    </message>
+</context>
+<context>
+    <name>MyUserPopup</name>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyUserPopup.qml" line="129"/>
+        <location filename="../RosQML2Content/MyUserPopup.qml" line="129"/>
+        <source>Trở về</source>
+        <translation>Return</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyUserPopup.qml" line="166"/>
+        <location filename="../RosQML2Content/MyUserPopup.qml" line="166"/>
+        <source>Xóa</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyUserPopup.qml" line="187"/>
+        <location filename="../RosQML2Content/MyUserPopup.qml" line="187"/>
+        <source>Lưu</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyUserPopup.qml" line="212"/>
+        <location filename="../RosQML2Content/MyUserPopup.qml" line="212"/>
+        <source>Thêm</source>
+        <translation>Add</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyUserPopup.qml" line="240"/>
+        <location filename="../RosQML2Content/MyUserPopup.qml" line="240"/>
+        <source>Mô hình</source>
+        <translation>Model</translation>
     </message>
 </context>
 <context>
@@ -3466,52 +3459,88 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
     <message>
         <location filename="../build/qml/RosQML2Content/Screen01.qml" line="275"/>
         <location filename="../RosQML2Content/Screen01.qml" line="275"/>
-        <source>Loading...</source>
-        <translation type="unfinished"></translation>
+        <source>Đang tải...</source>
+        <translation>Loading...</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Screen01.qml" line="290"/>
         <location filename="../RosQML2Content/Screen01.qml" line="290"/>
-        <source>Message</source>
-        <translation type="unfinished"></translation>
+        <source>Tin nhắn</source>
+        <translation>Message</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Screen01.qml" line="303"/>
         <location filename="../RosQML2Content/Screen01.qml" line="303"/>
-        <source>Confirm</source>
-        <translation type="unfinished"></translation>
+        <source>Xác nhận</source>
+        <translation>Confirm</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Screen01.qml" line="330"/>
         <location filename="../build/qml/RosQML2Content/Screen01.qml" line="333"/>
         <location filename="../RosQML2Content/Screen01.qml" line="330"/>
         <location filename="../RosQML2Content/Screen01.qml" line="333"/>
-        <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <source>Cài lại</source>
+        <translation>RESET</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Screen01.qml" line="342"/>
         <location filename="../RosQML2Content/Screen01.qml" line="342"/>
-        <source>Close</source>
-        <translation type="unfinished"></translation>
+        <source>Đóng</source>
+        <translation>Cancel</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Screen01.qml" line="464"/>
         <location filename="../RosQML2Content/Screen01.qml" line="464"/>
-        <source>Initializing</source>
-        <translation type="unfinished"></translation>
+        <source>Khởi tạo</source>
+        <translation>Initialization</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Screen01.qml" line="596"/>
+        <location filename="../RosQML2Content/Screen01.qml" line="596"/>
+        <source>Trống (loại: -1)</source>
+        <translation>Empty (type: -1)</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Screen01.qml" line="606"/>
+        <location filename="../RosQML2Content/Screen01.qml" line="606"/>
+        <source>Pallet thấp (loại: 0)</source>
+        <translation>Low pallet (type: 0)</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Screen01.qml" line="615"/>
+        <location filename="../RosQML2Content/Screen01.qml" line="615"/>
+        <source>Pallet cao (loại: 1)</source>
+        <translation>High pallet (type: 1)</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Screen01.qml" line="625"/>
+        <location filename="../RosQML2Content/Screen01.qml" line="625"/>
+        <source>Pallet kép (loại: 2)</source>
+        <translation>Double pallet (type: 2)</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Screen01.qml" line="635"/>
+        <location filename="../RosQML2Content/Screen01.qml" line="635"/>
+        <source>Pallet đơn (loại: 3)</source>
+        <translation>Single pallet (type: 3)</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Screen01.qml" line="645"/>
+        <location filename="../RosQML2Content/Screen01.qml" line="645"/>
+        <source>Pallet chưa được lưu trong cơ sở dữ liệu</source>
+        <translation>The pallet has not been saved in the database</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Screen01.qml" line="685"/>
         <location filename="../RosQML2Content/Screen01.qml" line="685"/>
-        <source>Departure</source>
-        <translation type="unfinished"></translation>
+        <source>Bộ đệm</source>
+        <translation>Buffer</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Screen01.qml" line="708"/>
         <location filename="../RosQML2Content/Screen01.qml" line="708"/>
-        <source>Destination</source>
-        <translation type="unfinished"></translation>
+        <source>Điểm đến</source>
+        <translation>Destination</translation>
     </message>
 </context>
 <context>
@@ -3525,22 +3554,28 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
 <context>
     <name>Screen02</name>
     <message>
-        <location filename="../build/qml/RosQML2Content/Screen02.qml" line="59"/>
-        <location filename="../RosQML2Content/Screen02.qml" line="59"/>
+        <location filename="../build/qml/RosQML2Content/Screen02.qml" line="53"/>
+        <location filename="../RosQML2Content/Screen02.qml" line="53"/>
         <source>Wifi</source>
-        <translation type="unfinished"></translation>
+        <translation>Wifi</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/Screen02.qml" line="78"/>
-        <location filename="../RosQML2Content/Screen02.qml" line="78"/>
-        <source>Volume</source>
-        <translation type="unfinished"></translation>
+        <location filename="../build/qml/RosQML2Content/Screen02.qml" line="74"/>
+        <location filename="../RosQML2Content/Screen02.qml" line="74"/>
+        <source>Ngôn ngữ</source>
+        <translation>Language</translation>
     </message>
     <message>
-        <location filename="../build/qml/RosQML2Content/Screen02.qml" line="96"/>
-        <location filename="../RosQML2Content/Screen02.qml" line="96"/>
-        <source>Update Model</source>
-        <translation type="unfinished"></translation>
+        <location filename="../build/qml/RosQML2Content/Screen02.qml" line="98"/>
+        <location filename="../RosQML2Content/Screen02.qml" line="98"/>
+        <source>Âm lượng</source>
+        <translation>Volume</translation>
+    </message>
+    <message>
+        <location filename="../build/qml/RosQML2Content/Screen02.qml" line="121"/>
+        <location filename="../RosQML2Content/Screen02.qml" line="121"/>
+        <source>Cập nhật mô hình</source>
+        <translation>Update model</translation>
     </message>
 </context>
 <context>
@@ -3580,7 +3615,7 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
         <location filename="../build/qml/RosQML2Content/Screen03.qml" line="34"/>
         <location filename="../RosQML2Content/Screen03.qml" line="34"/>
         <source>MONITORING</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">MONITORING</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Screen03.qml" line="57"/>
@@ -3808,122 +3843,122 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="37"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="37"/>
-        <source>Monitor Sensor</source>
-        <translation type="unfinished"></translation>
+        <source>Giám sát cảm biến</source>
+        <translation>Sensor Monitoring</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="91"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="91"/>
         <source>Cảm biến &amp; Trạng thái I/O</source>
-        <translation type="unfinished"></translation>
+        <translation>Sensors &amp; I/O Status</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="119"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="119"/>
         <source>Cảm biến</source>
-        <translation type="unfinished"></translation>
+        <translation>Sensor</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="134"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="134"/>
         <source>Vị trí càng (đứng)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fork position (standing)</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="148"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="148"/>
         <source>Vị trí càng (ngang)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fork position (horizontal)</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="163"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="163"/>
         <source>Fork angle sensor</source>
-        <translation type="unfinished"></translation>
+        <translation>Fork angle sensor</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="177"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="177"/>
         <source>412</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="192"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="192"/>
         <source>-120</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="208"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="208"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="245"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="245"/>
         <source>I/O</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="257"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="257"/>
         <source>STOP BUTTON</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="285"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="285"/>
         <source>START BUTTON</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="312"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="312"/>
         <source>RESET BUTTON</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="339"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="339"/>
         <source>EMG BUTTON</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="366"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="366"/>
         <source>FORK SENSOR</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="393"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="393"/>
         <source>PALLET SW</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="420"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="420"/>
         <source>PALLET SENSOR</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="447"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="447"/>
         <source>PARKING SENSOR</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="474"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="474"/>
         <source>CONTROLL OLEI</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="541"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="541"/>
         <source>Phanh tay</source>
-        <translation type="unfinished"></translation>
+        <translation>Hand brake</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="556"/>
@@ -3937,69 +3972,69 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="792"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="1126"/>
         <source>LOGOUT</source>
-        <translation type="unfinished"></translation>
+        <translation>LOGOUT</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="605"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="605"/>
         <source>AUTO</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="713"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="713"/>
         <source>PLC</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="778"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="778"/>
         <source>Pin</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="839"/>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="856"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="839"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="856"/>
-        <source>DOOR 1</source>
-        <translation type="unfinished"></translation>
+        <source>CỬA 1</source>
+        <translation>DOOR 1</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="903"/>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="920"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="903"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="920"/>
-        <source>DOOR 2</source>
-        <translation type="unfinished"></translation>
+        <source>CỬA 2</source>
+        <translation>DOOR 2</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="967"/>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="984"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="967"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="984"/>
-        <source>DOOR 3</source>
-        <translation type="unfinished"></translation>
+        <source>CỬA 3</source>
+        <translation>DOOR 3</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="1030"/>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="1047"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="1030"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="1047"/>
-        <source>DOOR 4</source>
-        <translation type="unfinished"></translation>
+        <source>CỬA 4</source>
+        <translation>DOOR 4</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="1216"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="1216"/>
-        <source>Device</source>
-        <translation type="unfinished"></translation>
+        <source>Thiết bị</source>
+        <translation>Device</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Sensors_monitor.qml" line="1439"/>
         <location filename="../RosQML2Content/Sensors_monitor.qml" line="1439"/>
-        <source>View Safety</source>
-        <translation type="unfinished"></translation>
+        <source>Vùng an toàn</source>
+        <translation>Safety</translation>
     </message>
 </context>
 <context>
@@ -4008,13 +4043,13 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
         <location filename="../build/qml/RosQML2Content/Setting_wifi_page.qml" line="20"/>
         <location filename="../RosQML2Content/Setting_wifi_page.qml" line="20"/>
         <source>Wi-Fi</source>
-        <translation type="unfinished"></translation>
+        <translation>Wi-Fi</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Setting_wifi_page.qml" line="32"/>
         <location filename="../RosQML2Content/Setting_wifi_page.qml" line="32"/>
-        <source>Visiable Networks:</source>
-        <translation type="unfinished"></translation>
+        <source>Mạng khả dụng:</source>
+        <translation>Network available:</translation>
     </message>
 </context>
 <context>
@@ -4210,25 +4245,25 @@ Vui lòng đăng nhập tài khoản để sử dụng AGF!</source>
         <location filename="../RosQML2Content/Test_qml.qml" line="43"/>
         <location filename="../RosQML2Content/Test_qml.qml" line="110"/>
         <source>Đăng nhập</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Log in</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Test_qml.qml" line="66"/>
         <location filename="../RosQML2Content/Test_qml.qml" line="66"/>
         <source>Tài khoản :</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Account :</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Test_qml.qml" line="79"/>
         <location filename="../RosQML2Content/Test_qml.qml" line="79"/>
         <source>Mật khẩu :</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Password :</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Test_qml.qml" line="91"/>
         <location filename="../RosQML2Content/Test_qml.qml" line="91"/>
         <source>Đăng ký</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Register</translation>
     </message>
     <message>
         <location filename="../build/qml/RosQML2Content/Test_qml.qml" line="234"/>

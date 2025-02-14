@@ -13,9 +13,17 @@ Popup {
     y: parent.height * 0.1
     modal: true
     closePolicy: Popup.CloseOnEscape
-
+    property string _text_war : qsTr("Vui lòng đăng nhập tài khoản để sử dụng AGF!")
     signal closeRequested()
-
+    function updateLanguage() {
+        _text_war = qsTr("Vui lòng đăng nhập tài khoản để sử dụng AGF!")
+        login_label.text = qsTr("Đăng nhập")
+        username.text = qsTr("Tài khoản :")
+        password.text = qsTr("Mật khẩu :")
+        register_button.text = qsTr("Đăng ký")
+        login_button.text = qsTr("Đăng nhập")
+        feedback_text.text = _text_war
+    }
     Rectangle {
         id: login_page
         width: 600
@@ -143,9 +151,11 @@ Popup {
                         loginPopup.closeRequested()
                         console.log("User logged in successfully")
                     } else {
-                        feedback_text.text = "Tài khoản hoặc mật khẩu không đúng!"
+                        feedback_text.text = qsTr("Tài khoản hoặc mật khẩu không đúng!")
                         console.log("Invalid login credentials")
                     }
+                    var langCode = backend.currentLanguage;
+                    backend.setLanguage(langCode);
                 }
             }
         }
@@ -244,7 +254,7 @@ Popup {
             width: 371
             height: 51
             color: "#ff0000"
-            text: qsTr("\nVui lòng đăng nhập tài khoản để sử dụng AGF!")
+            text: _text_war
             font.pixelSize: 18
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -278,7 +288,9 @@ Popup {
                 loginPopup.visible = false // Đóng popup
                 textInput_user.text = ""
                 textInput_pass.text = ""
-                feedback_text.text = "Vui lòng đăng nhập tài khoản để sử dụng AGF!"
+                var langCode = backend.currentLanguage
+                backend.setLanguage(langCode)
+                feedback_text.text = _text_war
             }
         }
 

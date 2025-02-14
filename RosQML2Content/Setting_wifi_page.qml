@@ -8,12 +8,12 @@ Rectangle {
     property string status_update_info: ""
     radius: Constants.borderRadiusMedium
 
-    Connections {
-        target: backend
-        onUpdateStatusChanged: {
-            status_update_info += backend.updateStatus;
-        }
-    }
+    // Connections {
+    //     target: backend
+    //     onUpdateStatusChanged: {
+    //         status_update_info += backend.updateStatus;
+    //     }
+    // }
 
     Text {
         id: status_header
@@ -29,7 +29,7 @@ Rectangle {
 
     Text {
         id: _text
-        text: qsTr("Visiable Networks:")
+        text: qsTr("Mạng khả dụng:")
         anchors.left: parent.left
         anchors.top: status_header.bottom
         anchors.leftMargin: 30
