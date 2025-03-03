@@ -1556,6 +1556,7 @@ Page {
         onParkingBreakSensorChanged: {
             console.log("Parking sensor:", backend.parkingBreakSensor);
             io8.color = backend.parkingBreakSensor ? "#00ff18" : "#a1a1a1";
+            handbrake.icon.color = backend.parkingBreakSensor ? "#00f2ff" : "#a1a1a1";
         }
         onControlOleiLidarSensorChanged: {
             console.log("Controll olei:", backend.controlOleiLidarSensor);

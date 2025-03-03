@@ -237,7 +237,7 @@ Rectangle {
                 visible: true
                 radius: Constants.borderRadiusMedium
                 // height: parent.height * 0.12
-                text: qsTr("Mô hình")
+                text: qsTr("Thêm mã hàng")
                 rightInset: 0
                 leftInset: 0
                 highlighted: true
@@ -272,4 +272,16 @@ Rectangle {
             }
         }
     }
+    // // MouseArea xử lý sự kiện chạm yêu cầu login
+    // MouseArea {
+    //     id: touchArea1
+    //     anchors.fill: parent
+    //     enabled: !isLoggedIn  // Disable MouseArea once logged in
+    //     onClicked: {
+    //         console.log("Login required")
+    //         loginPopup.visible = true
+    //         backend.setLanguage(backend.currentLanguage)
+    //         loginPopup.updateLanguage()
+    //     }
+    // }
 }

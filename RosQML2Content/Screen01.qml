@@ -149,6 +149,63 @@ Rectangle {
         anchors.rightMargin: 6
         anchors.topMargin: 6
         anchors.bottomMargin: 6
+
+        Rectangle {
+            id: rectangle3
+            color: "#ffffff"
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.leftMargin: 0.2*parent.width
+            anchors.rightMargin: 0.3*parent.width
+            anchors.topMargin: 0.68*parent.height
+            anchors.bottomMargin: 0
+
+            Image {
+                id: image
+                width: 0.04*parent.width
+                height: 0.04*parent.width
+                anchors.left: parent.left
+                anchors.top: parent.top
+                anchors.leftMargin: 0.05*parent.width
+                anchors.topMargin: 0.08*parent.height
+                source: "images/image_status_errors.png"
+                fillMode: Image.PreserveAspectFit
+            }
+
+            Text {
+                id: _text
+                text: qsTr("AGF sẵn sàng hoạt động")
+                anchors.verticalCenter: image.verticalCenter
+                anchors.left: image.right
+                anchors.leftMargin: 0.01*parent.width
+                font.pixelSize: 0.075*parent.height
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+            }
+
+            Image {
+                id: image1
+                width: 0.04*parent.width
+                height: 0.04*parent.width
+                anchors.left: image.left
+                anchors.top: image.bottom
+                anchors.leftMargin: 0
+                anchors.topMargin: 0.0*parent.height
+                source: "images/image_status_error.png"
+                fillMode: Image.PreserveAspectFit
+            }
+
+            Text {
+                id: _text1
+                text: qsTr("AGF chưa sẵn sàng hoạt động")
+                anchors.verticalCenter: image1.verticalCenter
+                anchors.left: image1.right
+                anchors.leftMargin: 0.01*parent.width
+                font.pixelSize: 0.075*parent.height
+            }
+        }
     }
 
     Popup {
@@ -682,7 +739,7 @@ Rectangle {
             font.pointSize: parent.height * 0.2
             Layout.fillHeight: true
             Layout.fillWidth: true
-            placeholderText: qsTr("Bộ đệm")
+            placeholderText: qsTr("Waiting zone")
         }
         Image {
             id: transfer_long_right_light
@@ -842,6 +899,6 @@ Rectangle {
 /*##^##
 Designer {
     D{i:0;matPrevEnvDoc:"SkyBox";matPrevEnvValueDoc:"preview_landscape";matPrevModelDoc:"#Cube"}
-D{i:62;cameraSpeed3d:55;cameraSpeed3dMultiplier:1}
+D{i:67;cameraSpeed3d:55;cameraSpeed3dMultiplier:1}
 }
 ##^##*/

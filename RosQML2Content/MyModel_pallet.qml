@@ -268,7 +268,7 @@ Item {
                     Layout.column: 1
                     currentIndex: 0
                     model: backend.pModelCountList
-                    inputMethodHints: Qt.ImhDigitsOnly
+                    inputMethodHints: Qt.ImhFormattedNumbersOnly
 
                     Component.onCompleted: {
                         backend.updateCountList();
@@ -430,14 +430,14 @@ Item {
                     Layout.preferredWidth: 200 * model_pallet.width / 1000
                     Layout.preferredHeight: 50 * model_pallet.height / 600
                     placeholderTextColor: Constants.textColorSecondary
-                    placeholderText: qsTr("Chiều cao")
+                    placeholderText: qsTr("Chiều cao (mm)")
                     objectName: "_height__"
                     property bool isBold: false
                     Layout.row: 0
                     // Layout.fillWidth: true
                     // Layout.fillHeight: false
                     Layout.column: 2
-                    inputMethodHints: Qt.ImhDigitsOnly
+                    inputMethodHints: Qt.ImhFormattedNumbersOnly // Hỗ trợ số thập phân
                     onFocusChanged: if(focus) {
                                         flickable.interactive = true;
                                         flickable.clip = true;
@@ -452,14 +452,14 @@ Item {
                     placeholderTextColor: Constants.textColorSecondary
                     Layout.preferredWidth: 200  * model_pallet.width / 1000
                     Layout.preferredHeight: 50 * model_pallet.height / 600
-                    placeholderText: qsTr("Chiều rộng")
+                    placeholderText: qsTr("Chiều rộng (m)")
                     objectName: "_width__"
                     property bool isBold: false
                     Layout.row: 1
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.column: 2
-                    inputMethodHints: Qt.ImhDigitsOnly
+                    inputMethodHints: Qt.ImhFormattedNumbersOnly // Hỗ trợ số thập phân
                     onFocusChanged: if(focus) {
                                         flickable.interactive = true;
                                         flickable.clip = true;
@@ -474,42 +474,142 @@ Item {
                     placeholderTextColor: Constants.textColorSecondary
                     Layout.preferredWidth: 200 * model_pallet.width / 1000
                     Layout.preferredHeight: 50 * model_pallet.height / 600
-                    placeholderText: qsTr("Chiều dài")
+                    placeholderText: qsTr("Chiều dài (m)")
                     objectName: "_length__"
                     property bool isBold: false
                     Layout.row: 2
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.column: 2
-                    inputMethodHints: Qt.ImhDigitsOnly
+                    inputMethodHints: Qt.ImhFormattedNumbersOnly // Hỗ trợ số thập phân
                     onFocusChanged: if(focus) {
                                         flickable.interactive = true;
                                         flickable.clip = true;
                                         flickable.contentY = Math.max(0, y - 20);
                                     }
                 }
-
                 TextField {
                     id: _pallet_type__
-                    property real radius: 5
+                    objectName: "_pallet_type__"
                     font.pixelSize: parent.height * 0.07
-                    placeholderTextColor: Constants.textColorSecondary
                     Layout.preferredWidth: 200 * model_pallet.width / 1000
                     Layout.preferredHeight: 50 * model_pallet.height / 600
-                    placeholderText: qsTr("Loại pallet")
-                    objectName: "_pallet_type__"
-                    property bool isBold: false
-                    Layout.row: 3
                     Layout.fillWidth: true
                     Layout.fillHeight: true
+                    Layout.row: 3
                     Layout.column: 2
-                    inputMethodHints: Qt.ImhDigitsOnly
-                    onFocusChanged: if(focus) {
-                                        flickable.interactive = true;
-                                        flickable.clip = true;
-                                        flickable.contentY = Math.max(0, y - 20);
-                                    }
+
+                    placeholderText: qsTr("Loại pallet")
+                    placeholderTextColor: Constants.textColorSecondary
+                    property bool isBold: false
+                    property real radius: 5
+
+                    // Giá trị mặc định
+                    text: ""
+
+                    // Chỉ đọc để ngăn bàn phím hiện lên
+                    readOnly: true
+
+                    // Mở popup và điều chỉnh flickable khi focus
+                    onFocusChanged: {
+                        if (focus) {
+                            suggestionPopup.open()
+                            flickable.interactive = true
+                            flickable.clip = true
+                            flickable.contentY = Math.max(0, y - 20)
+                        }
+                    }
+
+                    // Popup chứa danh sách gợi ý
+                    Popup {
+                        id: suggestionPopup
+                        x: 0
+                        y: _pallet_type__.height // Hiển thị ngay dưới TextField
+                        width: _pallet_type__.width
+                        height: Math.min(4 * 30, contentHeight) // Giới hạn chiều cao, mỗi mục khoảng 30px
+
+                        padding: 0
+
+                        contentItem: ListView {
+                            id: suggestionList
+                            clip: true
+                            implicitHeight: contentHeight
+                            model: [
+                                qsTr("0 (Pallet thấp)"),
+                                qsTr("1 (Pallet cao)"),
+                                qsTr("2 (Pallet kép)"),
+                                qsTr("3 (Pallet đơn)")
+                            ]
+
+                            delegate: ItemDelegate {
+                                width: parent.width
+                                height: 30
+                                text: modelData
+                                highlighted: _pallet_type__.text === modelData.charAt(0)
+
+                                onClicked: {
+                                    _pallet_type__.text = modelData.charAt(0) // Lấy số đầu tiên (0, 1, 2, 3)
+                                    suggestionPopup.close()
+                                    // Không đặt focus = false để giữ khả năng nhấp lại
+                                }
+
+                                background: Rectangle {
+                                    color: highlighted ? "#cce5ff" : "white" // Màu xanh nhạt khi chọn
+                                    border.color: "#d0d0d0" // Viền xám nhạt để ngăn cách
+                                    border.width: 1
+                                    radius: 3
+                                }
+
+                                contentItem: Text {
+                                    text: modelData
+                                    color: highlighted ? "#0078d4" : "black" // Màu chữ thay đổi khi chọn
+                                    verticalAlignment: Text.AlignVCenter
+                                    leftPadding: 8
+                                }
+                            }
+
+                            ScrollBar.vertical: ScrollBar {}
+                        }
+
+                        background: Rectangle {
+                            border.color: "#3850ff"
+                            border.width: 1
+                            radius: 5
+                            color: "white"
+                        }
+                    }
+
+                    // Xử lý nhấp chuột để mở popup mà không hiện bàn phím
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            _pallet_type__.forceActiveFocus() // Đặt focus để mở popup và điều chỉnh flickable
+                            suggestionPopup.open()
+                            Qt.inputMethod.hide() // Ẩn bàn phím ngay lập tức
+                        }
+                    }
                 }
+                // TextField {
+                //     id: _pallet_type__
+                //     property real radius: 5
+                //     font.pixelSize: parent.height * 0.07
+                //     placeholderTextColor: Constants.textColorSecondary
+                //     Layout.preferredWidth: 200 * model_pallet.width / 1000
+                //     Layout.preferredHeight: 50 * model_pallet.height / 600
+                //     placeholderText: qsTr("Loại pallet")
+                //     objectName: "_pallet_type__"
+                //     property bool isBold: false
+                //     Layout.row: 3
+                //     Layout.fillWidth: true
+                //     Layout.fillHeight: true
+                //     Layout.column: 2
+                //     inputMethodHints: Qt.ImhDigitsOnly
+                //     onFocusChanged: if(focus) {
+                //                         flickable.interactive = true;
+                //                         flickable.clip = true;
+                //                         flickable.contentY = Math.max(0, y - 20);
+                //                     }
+                // }
             }
         }
 

@@ -13,6 +13,7 @@
 #include <QTranslator>
 #include "AccountManager.h"
 #include "MouseTouchHandler.h"
+#include "wifi_manager.h"
 
 class hmiApp : public QObject {
     Q_OBJECT
@@ -101,6 +102,7 @@ hmiApp::hmiApp(int argc, char** argv)
     
         // Đăng ký lớp C++ vào QML
     qmlRegisterType<MouseTouchHandler>("CustomControls", 1, 0, "MouseTouchHandler");
+
 
     // qmlRegisterType<AccountManager>("com.example.account", 1, 0, "AccountManager");
     // // Expose it to QML

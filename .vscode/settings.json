@@ -93,7 +93,8 @@
         "qstring": "cpp",
         "qdebug": "cpp",
         "*.ipp": "cpp",
-        "qjsonvalue": "cpp"
+        "qjsonvalue": "cpp",
+        "qprocess": "cpp"
     },
     "C_Cpp.errorSquiggles": "disabled",
     "ros.distro": "noetic"

@@ -18,6 +18,8 @@ Item {
     property alias _width: _width_.text
     property alias _length: _length_.text
     property alias _palletType: _pallet_type_.text
+    // Alias để lấy giá trị dạng chuỗi
+    // property alias _palletType: _pallet_type_.currentValue
     property alias _palletInfo: _pallet_info_.text
 
     property string jsonQueue: ''
@@ -220,7 +222,7 @@ Item {
             statusIndicate.open();
         }
         onQueueJsonEdited: {
-            confirmShow.info_text = qsTr("Đã lưu bộ đệm thành công");
+            confirmShow.info_text = qsTr("Đã lưu pallet thành công");
             confirmShow.header_type = 4;
             statusIndicate.open();
         }
@@ -429,7 +431,7 @@ Item {
                     Layout.fillHeight: true
                     Layout.row: 3
                     Layout.column: 0
-                    inputMethodHints: Qt.ImhDigitsOnly
+                    inputMethodHints: Qt.ImhFormattedNumbersOnly
 
                     onFocusChanged: if (focus) {
                                         flickable.interactive = true;
@@ -469,7 +471,7 @@ Item {
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Chiều cao")
+                    placeholderText: qsTr("Chiều cao (mm)")
                     placeholderTextColor: Constants.textColorSecondary
                     text: qsTr("")
                     Layout.preferredWidth: 300 * grid_queue.width / 1000
@@ -494,7 +496,7 @@ Item {
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Chiều rộng")
+                    placeholderText: qsTr("Chiều rộng (m)")
                     placeholderTextColor: Constants.textColorSecondary
                     text: qsTr("")
                     Layout.preferredWidth: 300 * grid_queue.width / 1000
@@ -519,7 +521,7 @@ Item {
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     Layout.fillWidth: true
 
-                    placeholderText: qsTr("Chiều dài")
+                    placeholderText: qsTr("Chiều dài (m)")
                     placeholderTextColor: Constants.textColorSecondary
                     text: qsTr("")
                     Layout.preferredWidth: 300 * grid_queue.width / 1000
@@ -543,26 +545,122 @@ Item {
                     objectName: "_pallet_type"
                     font.pixelSize: 10 * _Merchandise_.height / 35
                     Layout.fillWidth: true
-
-                    placeholderText: qsTr("Loại pallet (*)")
-                    placeholderTextColor: Constants.textColorSecondary
                     Layout.preferredWidth: 300 * grid_queue.width / 1000
                     Layout.preferredHeight: 50 * grid_queue.height / 600
-
-                    // readOnly: true
-                    property bool isBold: false
-                    property real radius: 5
                     Layout.fillHeight: true
                     Layout.row: 5
                     Layout.column: 0
 
-                    /* background: Rectangle {
-                    anchors.fill: parent
-                    radius: 5
-                    border.color: "#3850ff"
-                }*/
+                    placeholderText: qsTr("Loại pallet (*)")
+                    placeholderTextColor: Constants.textColorSecondary
+                    property bool isBold: false
+                    property real radius: 5
+
+                    // Giá trị mặc định
+                    text: ""
+
+                    readOnly: true
+
+                    onActiveFocusChanged: {
+                        if (activeFocus) {
+                            suggestionPopup.open()
+                        }
+                    }
+
+                    // Popup chứa danh sách gợi ý
+                    Popup {
+                        id: suggestionPopup
+                        x: 0
+                        y: _pallet_type_.height
+                        width: _pallet_type_.width
+                        height: Math.min(4 * 30, contentHeight)
+
+                        padding: 0
+
+                        contentItem: ListView {
+                            id: suggestionList
+                            clip: true
+                            implicitHeight: contentHeight
+                            model: [
+                                qsTr("0 (Pallet thấp)"),
+                                qsTr("1 (Pallet cao)"),
+                                qsTr("2 (Pallet kép)"),
+                                qsTr("3 (Pallet đơn)")
+                            ]
+
+                            delegate: ItemDelegate {
+                                width: parent.width
+                                height: 30
+                                text: modelData
+                                // Đồng bộ highlighted với giá trị hiện tại của TextField
+                                highlighted: _pallet_type_.text === modelData.charAt(0)
+
+                                onClicked: {
+                                    _pallet_type_.text = modelData.charAt(0)
+                                    suggestionPopup.close()
+                                    // Không cần đặt focus = false để giữ khả năng nhấp lại
+                                }
+
+                                background: Rectangle {
+                                    color: highlighted ? "#cce5ff" : "white" // Màu xanh nhạt khi chọn
+                                    border.color: "#d0d0d0" // Viền xám nhạt để ngăn cách
+                                    border.width: 1
+                                    radius: 3
+                                }
+
+                                contentItem: Text {
+                                    text: modelData
+                                    color: highlighted ? "#0078d4" : "black" // Màu chữ thay đổi khi chọn
+                                    verticalAlignment: Text.AlignVCenter
+                                    leftPadding: 8
+                                }
+                            }
+
+                            ScrollBar.vertical: ScrollBar {}
+                        }
+
+                        background: Rectangle {
+                            border.color: "#3850ff"
+                            border.width: 1
+                            radius: 5
+                            color: "white"
+                        }
+                    }
+
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            _pallet_type_.forceActiveFocus()
+                            suggestionPopup.open()
+                            Qt.inputMethod.hide()
+                        }
+                    }
                 }
 
+                // TextField {
+                //     id: _pallet_type_
+                //     objectName: "_pallet_type"
+                //     font.pixelSize: 10 * _Merchandise_.height / 35
+                //     Layout.fillWidth: true
+
+                //     placeholderText: qsTr("Loại pallet (*)")
+                //     placeholderTextColor: Constants.textColorSecondary
+                //     Layout.preferredWidth: 300 * grid_queue.width / 1000
+                //     Layout.preferredHeight: 50 * grid_queue.height / 600
+
+                //     // readOnly: true
+                //     property bool isBold: false
+                //     property real radius: 5
+                //     Layout.fillHeight: true
+                //     Layout.row: 5
+                //     Layout.column: 0
+
+                //     /* background: Rectangle {
+                //     anchors.fill: parent
+                //     radius: 5
+                //     border.color: "#3850ff"
+                // }*/
+                // }
                 RoundButton {
                     id: roundButton
                     radius: Constants.borderRadiusSmall

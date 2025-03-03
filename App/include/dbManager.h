@@ -72,6 +72,8 @@ class MongoDBClient {
     void getUniqueList(const std::string &dbName, const std::string &collectionName, const std::string &key, std::vector<std::string> &uniqueList);
 
     bool validateLogin(const QString &username, const QString &password);
+
+    void deleteAllDocuments(const std::string &dbName, const std::string &collectionName);
     
    private:
     // Private constructor for Singleton pattern

@@ -32,6 +32,7 @@
 #include <QQuickItem>
 #include <QString>
 #include <QStringList>
+#include <QProcess>
 #include <QVariant>
 #include <QVariantList>
 #include <bsoncxx/builder/stream/document.hpp>
@@ -116,6 +117,8 @@ class Backend : public QObject
     Q_PROPERTY(bool door2 READ door2 NOTIFY door2Changed)
     Q_PROPERTY(bool door3 READ door3 NOTIFY door3Changed)
     Q_PROPERTY(bool door4 READ door4 NOTIFY door4Changed)
+    // WIFI
+    Q_PROPERTY(bool wifi_status READ wifi_status NOTIFY wifiStatusChanged)
 
     Q_PROPERTY(QString fetchedBufferJson READ getBufferJson NOTIFY bufferJsonChanged)
 
@@ -128,6 +131,9 @@ class Backend : public QObject
 
     Q_PROPERTY(QStringList pModelMerchandiseList READ getMerchandiseList NOTIFY pModelMerchandiseListChanged)
     Q_PROPERTY(QStringList pModelCountList READ getCountList NOTIFY pModelCountListChanged)
+
+    Q_PROPERTY(QStringList wifiList READ wifiList NOTIFY wifiListChanged)
+    Q_PROPERTY(QString connectionStatus READ connectionStatus NOTIFY connectionStatusChanged)
 
     // Q_PROPERTY(bool isQueueListModelLoaded READ isQueueListModelLoaded NOTIFY isQueueListModelLoadedChanged)
 
@@ -200,6 +206,12 @@ public slots:
     void colorPalletQueue(const std::vector<std::string> &result);
     void colorPalletBuffer(const std::vector<std::string> &result);
 
+    void scanWifi();
+    void connectToWifi(const QString &ssid, const QString &password);
+    void setWifiList(const QStringList &list);
+    void setConnectionStatus(const QString &status);
+    void disconnectWifi(const QString &ssid); // Thêm hàm ngắt kết nối
+
 signals:
 
     void languageChanged();
@@ -237,6 +249,17 @@ signals:
     void door2Changed();
     void door3Changed();
     void door4Changed();
+    void updateErrorList(QVariantList errors, QVariantList subErrors);
+
+    void wifiListChanged();
+    void connectionStatusChanged(const QString &status);
+    void scanFinished(); // Thêm tín hiệu mới để báo scan hoàn tất
+    void wifiConnected();
+    void wifiDisconnected();
+    void wifiConnectionFailed();
+    void wifiStatusChanged();
+    void refreshWifiList();
+    
 
     void batteryPercentageChanged();
     void batteryVoltageChanged();
@@ -319,7 +342,8 @@ private:
     ros::Subscriber lidar_left_sub;
     ros::Subscriber standart_io_sub;
     ros::Subscriber door_io_sub;
-
+    ros::Subscriber check_errors_sub;
+    ros::Subscriber wifi_status_pub;
 
     ros::Publisher robot_mode_pub;
     ros::Publisher request_run_stop_pub;
@@ -360,6 +384,8 @@ private:
     void LidarLeftCallback(const agf_msgs::SafetyStt &msg);
     void standartIoCallback(const std_stamped_msgs::StringStamped::ConstPtr &msg);
     void doorCallBack(const std_msgs::Int32MultiArray::ConstPtr &msg);
+    void checkErrorsCallback(const std_msgs::String &msg);
+    void wifiStatusCallback(const std_msgs::Bool &msg);
 
     MongoDBClient *dbClient_ = MongoDBClient::getInstance();
     std::mutex mutex_;
@@ -397,7 +423,13 @@ private:
     bool door2_;
     bool door3_;
     bool door4_;
+
+    bool wifi_status_;
+    // wifi
+    QStringList m_wifiList;
+    QString m_connectionStatus;
     
+
     double batteryVoltageStr;
     double batteryPercentageStr;
     double batteryCurrentStr;
@@ -578,8 +610,15 @@ public:
     bool door2() const;
     bool door3() const;
     bool door4() const;
+    
+    bool wifi_status() const;
+
+    void processErrorData(const std_msgs::String &jsonData);
 
     QString currentLanguage() const;
+
+    QStringList wifiList() const;
+    QString connectionStatus() const;
 
     QVariantList getQueueListModel() const;
     QVariantList getBufferListModel() const;
@@ -602,6 +641,8 @@ public:
     Q_INVOKABLE bool check_account(const QString &username, const QString &password);
     Q_INVOKABLE QString fixInvalidJson(const QString &jsonStr);
     Q_INVOKABLE void setLanguage(const QString &languageCode);
+    // Hàm xóa tất cả pallet
+    Q_INVOKABLE void clearAllPallets();
 
     Q_INVOKABLE void requestStop(const QString &str);
     Q_INVOKABLE void requestReset(const QString &str);

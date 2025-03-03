@@ -395,3 +395,12 @@ bool MongoDBClient::validateLogin(const QString &username, const QString &passwo
         return false;
     }
 }
+
+void MongoDBClient::deleteAllDocuments(const std::string &dbName, const std::string &collectionName)
+{
+    auto client = getClient();
+    auto db = client->database(dbName);
+    auto collection = db[collectionName];
+    collection.delete_many({});
+    std::cout << "All documents deleted from " << dbName << "." << collectionName << "\n";
+}

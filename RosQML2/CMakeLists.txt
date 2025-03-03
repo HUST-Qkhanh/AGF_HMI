@@ -15,9 +15,9 @@ qt6_add_qml_module(RosQML2
     RESOURCE_PREFIX "/qt/qml"
     QML_FILES
         "EventListSimulator.qml"
+        "Constants.qml"
         "DirectoryFontLoader.qml"
         "EventListModel.qml"
-        "Constants.qml"
 )
 
 

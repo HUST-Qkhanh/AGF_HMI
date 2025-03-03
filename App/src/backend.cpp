@@ -5,12 +5,13 @@
 #include <std_stamped_msgs/EmptyStamped.h>
 #include <threadPoolManager.h>
 #include <unistd.h>
-
+#include <QDebug>
 #include <QQmlComponent>
 #include <cstdio>
 #include <fstream>
 #include <iostream>
 #include <nlohmann/json.hpp>
+// #include <jsoncpp/json/json.h>
 #include <regex>
 #include <sstream>
 #include <string>
@@ -40,6 +41,8 @@ Backend::Backend(QObject *parent)
     lidar_left_sub = nh.subscribe("/data_safety_3", 1, &Backend::LidarLeftCallback, this);
     standart_io_sub = nh.subscribe("/standard_io", 5, &Backend::standartIoCallback, this);
     door_io_sub = nh.subscribe("/safety_canon_door_sensors", 5, &Backend::doorCallBack, this);
+    check_errors_sub = nh.subscribe("/robot_errors", 5, &Backend::processErrorData, this);
+    wifi_status_pub = nh.subscribe("/wifi_status", 5, &Backend::wifiStatusCallback, this);
 
     request_run_stop_pub = nh.advertise<std_stamped_msgs::StringStamped>("/request_run_stop", 1);
     reset_error_pub = nh.advertise<std_stamped_msgs::EmptyStamped>("/reset_error", 1);
@@ -339,6 +342,25 @@ void Backend::doorCallBack(const std_msgs::Int32MultiArray::ConstPtr &msg)
     emit door4Changed();
 }
 
+void Backend::wifiStatusCallback(const std_msgs::Bool &msg)
+{
+    bool new_status = msg.data;
+    
+    // Kiểm tra nếu trạng thái thay đổi
+    if (new_status != wifi_status_) {
+        wifi_status_ = new_status;
+        if (wifi_status_) {
+            emit wifiConnected();
+            refreshWifiList();
+            qDebug() << "Wi-Fi connected, emitted wifiConnected signal";
+        } else {
+            emit wifiDisconnected();
+            refreshWifiList();
+            qDebug() << "Wi-Fi disconnected, emitted wifiDisconnected signal";
+        }
+    }
+}
+
 int Backend::getFastechRear(int index)
 {
     return fastechData[int(index) - 1];
@@ -466,6 +488,237 @@ bool Backend::door4() const
 {
     return door4_;
 }
+
+void Backend::processErrorData(const std_msgs::String &jsonData) {
+    json root;
+    QVariantList errors;
+    QVariantList subErrors;
+
+    std::string jsonDataStr = jsonData.data; // Convert to std::string
+    ROS_INFO_STREAM("Errors: " << jsonDataStr);
+
+    // Replace single quotes with double quotes
+    std::replace(jsonDataStr.begin(), jsonDataStr.end(), '\'', '\"');
+
+    try {
+        root = json::parse(jsonDataStr);
+
+        for (const auto &error : root) {
+            QVariantMap errorMap;
+            errorMap["idError"] = error["id_error"].get<int>();
+            errorMap["errorText"] = QString::fromStdString("⚠ " + error["name_error"].get<std::string>());
+            errors.append(errorMap);
+
+            // Process the warnings
+            if (error.contains("warnings") && error["warnings"].is_array()) {
+                for (const auto &subError : error["warnings"]) {
+                    QVariantMap subErrorMap;
+                    subErrorMap["parentId"] = error["id_error"].get<int>();
+                    subErrorMap["subErrorText"] = QString::fromStdString(subError.get<std::string>());
+                    subErrors.append(subErrorMap);
+                }
+            } else {
+                ROS_WARN_STREAM("No warnings found or warnings is not an array");
+            }
+        }
+
+        // Custom logging to print errors and subErrors
+        std::string errorsStr = "Errors: ";
+        for (const auto &error : errors) {
+            errorsStr += "idError: " + error.toMap()["idError"].toString().toStdString() +
+                         ", errorText: " + error.toMap()["errorText"].toString().toStdString() + "; ";
+        }
+        ROS_INFO_STREAM(errorsStr);
+
+        std::string subErrorsStr = "SubErrors: ";
+        for (const auto &subError : subErrors) {
+            subErrorsStr += "parentId: " + subError.toMap()["parentId"].toString().toStdString() +
+                            ", subErrorText: " + subError.toMap()["subErrorText"].toString().toStdString() + "; ";
+        }
+        ROS_INFO_STREAM(subErrorsStr);
+
+        emit updateErrorList(errors, subErrors);
+
+    } catch (json::parse_error &e) {
+        ROS_ERROR_STREAM("Failed to parse JSON: " << e.what());
+    }
+}
+
+bool Backend::wifi_status() const
+{
+    return wifi_status_;
+}
+
+void Backend::scanWifi() {
+    QProcess *process = new QProcess(this);
+    connect(process, &QProcess::finished, process, &QProcess::deleteLater);
+    process->setProcessChannelMode(QProcess::MergedChannels);
+
+    // Quét danh sách Wi-Fi
+    process->start("nmcli", QStringList() << "dev" << "wifi" << "list");
+
+    if (!process->waitForStarted(2000)) {
+        qWarning() << "Failed to start nmcli process!";
+        setConnectionStatus("Error: Failed to start Wi-Fi scan");
+        emit scanFinished();
+        return;
+    }
+
+    if (!process->waitForFinished(15000)) {
+        qWarning() << "Wi-Fi scan timeout!";
+        process->terminate();
+        setConnectionStatus("Error: Wi-Fi scan timeout");
+        emit scanFinished();
+        return;
+    }
+
+    QByteArray output = process->readAll();
+    QStringList networks;
+    QStringList lines = QString(output).split("\n", Qt::SkipEmptyParts);
+
+    // Kiểm tra SSID đang kết nối
+    QProcess *activeProcess = new QProcess(this);
+    activeProcess->start("nmcli", QStringList() << "-t" << "-f" << "ACTIVE,SSID" << "dev" << "wifi" << "list");
+    activeProcess->waitForFinished(2000);
+    QByteArray activeOutput = activeProcess->readAll();
+    QString activeSSID;
+    QStringList activeLines = QString(activeOutput).split("\n", Qt::SkipEmptyParts);
+    for (const QString &line : activeLines) {
+        QStringList parts = line.split(":", Qt::SkipEmptyParts);
+        if (parts.size() >= 2 && parts[0] == "yes") {
+            activeSSID = parts[1];
+            setConnectionStatus("Connected to " + activeSSID);
+            break;
+        }
+    }
+    if (activeSSID.isEmpty()) {
+        setConnectionStatus(""); // Không có Wi-Fi nào đang kết nối
+    }
+    delete activeProcess;
+
+    // Xử lý danh sách Wi-Fi quét được
+    for (const QString &line : lines.mid(1)) {
+        QString trimmedLine = line.trimmed();
+        if (trimmedLine.isEmpty()) continue;
+
+        QStringList parts = trimmedLine.split(QRegularExpression("\\s+"), Qt::SkipEmptyParts);
+        if (parts.size() < 4) continue;
+
+        int ssidIndex = (parts[0] == "*") ? 2 : 1;
+        QString ssid;
+        for (int i = ssidIndex; i < parts.size(); ++i) {
+            if (parts[i] == "Infra") break;
+            if (i > ssidIndex) ssid += " ";
+            ssid += parts[i];
+        }
+
+        if (!ssid.isEmpty() && ssid != "--" && !networks.contains(ssid)) {
+            networks.append(ssid);
+        }
+    }
+
+    qDebug() << "Parsed networks:" << networks;
+    setWifiList(networks);
+    emit scanFinished();
+}
+
+void Backend::connectToWifi(const QString &ssid, const QString &password) {
+    QProcess *process = new QProcess(this);
+    connect(process, &QProcess::finished, process, &QProcess::deleteLater);
+
+    // Tạo lệnh nmcli
+    QString cmd = QString("nmcli dev wifi connect \"%1\" password \"%2\"").arg(ssid, password);
+    qDebug() << "Executing command:" << cmd;
+
+    // Chạy lệnh qua bash
+    process->start("bash", QStringList() << "-c" << cmd);
+
+    if (!process->waitForStarted(2000)) {
+        qWarning() << "Failed to start connection process for" << ssid;
+        setConnectionStatus("Error: Failed to start connection to " + ssid);
+        return;
+    }
+
+    if (!process->waitForFinished(10000)) { // Timeout 10 giây
+        qWarning() << "Connection timeout for" << ssid;
+        process->terminate();
+        setConnectionStatus("Error: Connection timeout for " + ssid);
+        return;
+    }
+
+    int exitCode = process->exitCode();
+    QString output = QString(process->readAllStandardOutput()).trimmed();
+    QString error = QString(process->readAllStandardError()).trimmed();
+
+    qDebug() << "Exit code:" << exitCode;
+    qDebug() << "Output:" << output;
+    qDebug() << "Error:" << error;
+
+    if (exitCode == 0) {
+        setConnectionStatus("Connected to " + ssid);
+        emit wifiConnected();
+    } else {
+        QString errorMsg = error.isEmpty() ? "Unknown error" : error;
+        setConnectionStatus("Failed to connect to " + ssid + ": " + errorMsg);
+        // emit wifiDisconnected();
+    }
+}
+
+QStringList Backend::wifiList() const {
+    return m_wifiList;
+}
+
+QString Backend::connectionStatus() const {
+    return m_connectionStatus;
+}
+
+void Backend::setWifiList(const QStringList &list) {
+    if (m_wifiList != list) {
+        m_wifiList = list;
+        emit wifiListChanged(); // Chỉ phát khi danh sách thay đổi
+    }
+}
+
+void Backend::setConnectionStatus(const QString &status) {
+    if (m_connectionStatus != status) {
+        m_connectionStatus = status;
+        emit connectionStatusChanged(status);
+    }
+}
+
+void Backend::disconnectWifi(const QString &ssid) {
+    QProcess *process = new QProcess(this);
+    connect(process, &QProcess::finished, process, &QProcess::deleteLater);
+    process->setProcessChannelMode(QProcess::MergedChannels);
+
+    qDebug() << "Attempting to disconnect from" << ssid;
+    process->start("nmcli", QStringList() << "connection" << "down" << ssid);
+
+    if (!process->waitForStarted(2000)) {
+        qWarning() << "Failed to start disconnect process";
+        setConnectionStatus("Error: Failed to disconnect from " + ssid);
+        return;
+    }
+
+    if (!process->waitForFinished(10000)) {
+        qWarning() << "Disconnect timeout";
+        process->terminate();
+        setConnectionStatus("Error: Disconnect timeout for " + ssid);
+        return;
+    }
+
+    int exitCode = process->exitCode();
+    QString result = QString(process->readAll()).trimmed();
+    qDebug() << "Exit code:" << exitCode << "Result:" << result;
+
+    if (exitCode == 0) {
+        setConnectionStatus("Disconnected from " + ssid);
+        emit wifiDisconnected();
+    } else {
+        setConnectionStatus("Failed to disconnect from " + ssid + ": " + (result.isEmpty() ? "Unknown error" : result));
+    }
+}
+
 
 double Backend::batteryPercentage() const
 {
@@ -683,6 +936,9 @@ bool Backend::check_account(const QString &username, const QString &password)
 {
     return dbClient_->validateLogin(username, password);
 }
+void Backend::clearAllPallets() {
+    dbClient_->deleteAllDocuments(database, collection_queue);
+}       
 
 QString Backend::fixInvalidJson(const QString &jsonStr)
 {
@@ -691,6 +947,17 @@ QString Backend::fixInvalidJson(const QString &jsonStr)
     std::string fixedJson = std::regex_replace(jsonStdStr, invalidCommaPattern, "$1.$2");  // Thay `,` thành `.`
     return QString::fromStdString(fixedJson);  // Chuyển đổi std::string sang QString
 }
+
+// QString Backend::fixInvalidJson1(const QString &jsonStr)
+// {
+//     std::string jsonStdStr = jsonStr.toStdString();  // Chuyển đổi QString sang std::string
+//     std::regex invalidCommaPattern(R"(\b(\d+),(\d+)\b)");  // Tìm số có dấu `,`
+//     std::string fixedJson = std::regex_replace(jsonStdStr, invalidCommaPattern, "$1.$2");  // Thay `,` thành `.`
+    
+//     return QString::fromStdString(fixedJson);  // Trả về QString (không phải tham chiếu)
+// }
+
+
 
 // void Backend::setLanguage(const QString &languageCode) {
 //     // in debug
@@ -726,6 +993,8 @@ void Backend::setLanguage(const QString &languageCode) {
 QString Backend::currentLanguage() const {
     return m_currentLanguage;
 }
+
+
 
 
 /*
@@ -1767,28 +2036,59 @@ void Backend::saveDataBuffer(const QString &jsonstring)
     std::string modelStr = ""; // fetched model
     json jsonToSave;
     json filter;
+    
+    ROS_INFO_STREAM("JSON RAW :" << jsonstring.toStdString());
 
     json editBufferData = json::parse(jsonstring.toStdString());
+
+    ROS_INFO_STREAM("JSON EDIT :" << editBufferData);
     // Search for buffer id
     modelFilter[keys.bufferIndex] = editBufferData[keys.bufferIndex];
     try
-    {
+    {   
+        
         dbClient_->fetchFromCollection(database, collection, modelFilter.dump(), modelStr);
+        ROS_INFO_STREAM("Model filter :" << modelFilter);
     }
     catch (const std::exception &e)
     {
         // qDebug() << e.what() << '\n';
+        
         emit bufferJsonEditFailed(QString::fromStdString(e.what()));
+        ROS_INFO_STREAM("Catch fetchFromCollection :" << e.what());
         return;
     }
     if (modelStr == "")
     {
+        
         // qDebug() << "MODEL IS NOT IN DataBase" << '\n';
         emit bufferJsonEditFailed(QString::fromStdString("THIS BUFFER IS NOT IN DATABASE"));
+        ROS_INFO_STREAM("MODEL IS NOT IN DataBase");
         return;
     }
 
-    json modelJson = json::parse(modelStr);
+    ROS_INFO_STREAM("Model STR :" << modelStr);
+    std::string jsonStdStr = modelStr;  // Chuyển đổi QString sang std::string
+    std::regex invalidCommaPattern(R"(\b(\d+),(\d+)\b)");  // Tìm số có dấu `,`
+    std::string fixedJson = std::regex_replace(jsonStdStr, invalidCommaPattern, "$1.$2");  // Thay `,` thành `.`
+
+    ROS_INFO_STREAM("Fixed JSON :" << fixedJson);
+    // json modelJson = json::parse(modelStr);
+    json modelJson;
+    try
+    {
+        modelJson = json::parse(fixedJson);
+    }
+    catch (const std::exception &e)
+    {
+        ROS_INFO_STREAM("JSON parse error: " << e.what());
+        emit bufferJsonEditFailed(QString::fromStdString("JSON parse error: " + std::string(e.what())));
+        return;
+    }
+
+    ROS_INFO_STREAM("Model JSON :" << modelJson);
+
+
     json jsonToSaveSet = {
         {keys.bufferMerchandise, editBufferData[keys.bufferMerchandise]},
         {keys.bufferStatus, editBufferData[keys.bufferStatus]},
@@ -1800,7 +2100,8 @@ void Backend::saveDataBuffer(const QString &jsonstring)
         {keys.height, std::stod(editBufferData.at(keys.height).get<std::string>())},
         {keys.width, std::stod(editBufferData.at(keys.width).get<std::string>())},
         {keys.length, std::stod(editBufferData.at(keys.length).get<std::string>())}};
-
+    
+    ROS_INFO_STREAM("JSON TO SAVE SET :" << jsonToSaveSet);
     jsonToSave["$set"] = jsonToSaveSet;
 
     filter[keys.bufferIndex] = editBufferData[keys.bufferIndex];
@@ -1809,14 +2110,17 @@ void Backend::saveDataBuffer(const QString &jsonstring)
         std::lock_guard<std::mutex> lock(mutex_);
         dbClient_->editInCollection(database, collection, filter.dump(),
                                     jsonToSave.dump());
+        ROS_INFO_STREAM("Edit buffer success");
     }
     catch (const std::exception &e)
     {
         // std::cerr << e.what() << '\n';
         emit bufferJsonEditFailed(QString::fromStdString(e.what()));
+        ROS_INFO_STREAM("Catch editInCollection :" << e.what());
         return;
     }
     emit bufferJsonEdited();
+    ROS_INFO_STREAM("Edit END");
 }
 void Backend::deleteDataBuffer(const QString &id)
 {

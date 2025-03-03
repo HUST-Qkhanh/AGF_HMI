@@ -73,9 +73,15 @@ Item {
                     }
                     itemReleased();
                 }
-                onPressAndHold: {
+                // onPressAndHold: {
+                //     if (!drag.active) {
+                //         console.log("Item clicked: ");
+                //         itemClicked();
+                //     }
+                // }
+                onClicked: {
                     if (!drag.active) {
-                        console.log("Item clicked: ");
+                        console.log("Item clicked:");
                         itemClicked();
                     }
                 }
