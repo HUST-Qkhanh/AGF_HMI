@@ -8,5 +8,6 @@
     "files.associations": {
         "qqmlcontext": "cpp"
     },
-    "C_Cpp.errorSquiggles": "disabled"
+    "C_Cpp.errorSquiggles": "disabled",
+    "ros.distro": "noetic"
 }
