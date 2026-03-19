@@ -5,12 +5,15 @@
 #include <ros/ros.h>
 #include "backend.h"
 #include <std_stamped_msgs/StringStamped.h>
-#include <QTranslator>
 #include <QDebug>
 #include <QDir>
 #include "config_manager.h"
 #include <QApplication>
 #include "autogen/environment.h"
+#include <QTranslator>
+#include "AccountManager.h"
+#include "MouseTouchHandler.h"
+#include "wifi_manager.h"
 
 class hmiApp : public QObject {
     Q_OBJECT
@@ -23,6 +26,10 @@ private:
     QQmlApplicationEngine engine;
     Backend backend;
     ConfigManager configManager;
+
+    // // Create an instance of AccountManager
+    // AccountManager accountManager;
+
     ros::Publisher hmi_status_pub;
     std_stamped_msgs::StringStamped hmi_msg;
 
@@ -33,10 +40,10 @@ public:
         connect(rosTimer, &QTimer::timeout, this, [this]() {
             hmi_msg.stamp = ros::Time::now();
             hmi_status_pub.publish(hmi_msg);
-            backend.initColor();
+            backend.updateFetchedList();
             ros::spinOnce();
             });
-        rosTimer->start(200); // Adjust the interval as needed
+        rosTimer->start(800); // Adjust the interval as needed
     }
 
     hmiApp(int argc, char** argv);
@@ -55,7 +62,28 @@ hmiApp::hmiApp(int argc, char** argv)
     // ROS_INFO_STREAM(status_);
     // app.installTranslator(&translator);
     set_qt_environment();
+    
+    // QTranslator translator;
+    // QString langFile = ":/translations/app_en.qm";
 
+    // if (!translator.load(langFile)) {
+    //     qDebug() << "❌ Load language file failed: " << langFile;
+    // } else {
+    //     qDebug() << "✅ Language file loaded successfully: " << langFile;
+    //     app.installTranslator(&translator);
+    // }
+    // QFile file(langFile);
+    // if (!file.exists()) {
+    //     qDebug() << "⚠️ Translation file does not exist: " << langFile;
+    // } else {
+    //     qDebug() << "🟢 Translation file exists, attempting to load...";
+    // }
+
+
+    QTranslator translator;
+    translator.load(":/translations/app_vi.qm");
+    app.installTranslator(&translator);
+    
     hmi_status_pub = nh.advertise<std_stamped_msgs::StringStamped>("/hmi_status", 1);
     const QUrl url(mainQmlFile);
     QObject::connect(
@@ -67,16 +95,27 @@ hmiApp::hmiApp(int argc, char** argv)
                 QCoreApplication::exit(-1);
         },
         Qt::QueuedConnection);
+
     qmlRegisterType<Backend>("backendqt", 1, 0, "Backend");
     engine.rootContext()->setContextProperty("configManager", &configManager);
     engine.rootContext()->setContextProperty("backend", &backend);
+    
+        // Đăng ký lớp C++ vào QML
+    qmlRegisterType<MouseTouchHandler>("CustomControls", 1, 0, "MouseTouchHandler");
+
+
+    // qmlRegisterType<AccountManager>("com.example.account", 1, 0, "AccountManager");
+    // // Expose it to QML
+    // engine.rootContext()->setContextProperty("AccountManager", &accountManager);
+    // engine.load(QUrl(QStringLiteral("qrc:/RosQML2Content/LoginPopup.qml")));
+
     // engine.addImportPath(QCoreApplication::applicationDirPath() + "/qml");
     engine.addImportPath(":/");
     engine.load(url);
     QInputMethod *inputMethod = QGuiApplication::inputMethod();
     inputMethod->show();
     backend.setEngine(&engine);
-    backend.initColor();
+    // backend.updateFetchedList();
     
     // Initialize ROS timer to process callbacks
     init_ros_timer();

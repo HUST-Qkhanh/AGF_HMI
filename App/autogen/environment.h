@@ -8,8 +8,9 @@
 
 Q_IMPORT_QML_PLUGIN(RosQML2ContentPlugin)
 Q_IMPORT_QML_PLUGIN(RosQML2Plugin)
+Q_IMPORT_QML_PLUGIN(Generated_QtQuick3D_ForkliftPlugin)
 
-const char mainQmlFile[] = "qrc:/RosQML2Content/App.qml";
+const char mainQmlFile[] = "qrc:/qt/qml/RosQML2Content/App.qml";
 
 #ifdef BUILD_QDS_COMPONENTS
 

@@ -3,8 +3,10 @@
 
 add_subdirectory(RosQML2Content)
 add_subdirectory(RosQML2)
+add_subdirectory(Generated)
 add_subdirectory(App)
 
 target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
     RosQML2Contentplugin
-    RosQML2plugin)
+    RosQML2plugin
+    Generated_QtQuick3D_Forkliftplugin)
