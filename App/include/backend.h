@@ -351,6 +351,9 @@ private:
     ros::Publisher robot_control_pub;
     ros::Publisher robot_stop_pub;
 
+    ros::ServiceClient stop_error_agf;
+    ros::ServiceClient reset_error_agf;
+
 
 
     // QString formatJsonString(const QString& rawJson);
