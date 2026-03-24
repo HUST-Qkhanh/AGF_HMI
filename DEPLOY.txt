@@ -1,0 +1,287 @@
+./linuxdeployqt-continuous-x86_64.AppImage \
+    /home/hoangdc/AGF/HMI/qt_hmi/build/RosQML2App \
+    -appimage -qmldir=/home/hoangdc/Qt/6.8.1/gcc_64/qml \
+    -exclude-libs=libqsqlmimer -qmake=/home/hoangdc/Qt/6.8.1/gcc_64/bin/qmake -verbose=2
+
+~/linuxdeployqt-continuous-x86_64.AppImage \
+    /home/hoangdc/AGF/HMI/qt_hmi/build/RosQML2App \
+    -appimage \
+    -qmldir=/home/hoangdc/Qt/6.8.1/gcc_64/qml \
+    -exclude-libs=libqsqlmimer \
+    -verbose=2
+
+
+
+scp -r /home/hoangdc/AGF/HMI/qt_hmi/build mkac@192.168.0.10:/home/mkac/
+
+scp -r /home/mkac/build mkac@192.168.0.102:/home/hoangdc/
+
+scp -r /home/hoangdc/AMR/amr_ws/src/check_error mkac@192.168.0.10:/home/mkac/agf_app_ws/src/
+
+# intall mongocxx
+
+cd generate_uninstall/
+sudo chmod +x uninstall.sh
+./uninstall.sh
+cd ..
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=17
+
+
+
+cd mongo-cxx-driver-r3.11.0/build
+cmake ..                                \
+    -DCMAKE_BUILD_TYPE=Release          \
+    -DMONGOCXX_OVERRIDE_DEFAULT_INSTALL_PREFIX=OFF
+
+cmake --build .
+sudo cmake --build . --target install
+
+
+//////////
+hoangdc@hoangdc:~/AGF/HMI/qt_hmi/build$ export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+hoangdc@hoangdc:~/AGF/HMI/qt_hmi/build$ export QT_QPA_PLATFORM_PLUGIN_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/plugins/platforms
+hoangdc@hoangdc:~/AGF/HMI/qt_hmi/build$ export QML2_IMPORT_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/qml:/home/hoangdc/Qt/6.8.1/gcc_64/qml/QtQuick
+hoangdc@hoangdc:~/AGF/HMI/qt_hmi/build$ source ~/.bashrc
+hoangdc@hoangdc:~/AGF/HMI/qt_hmi/build$ ./RosQML2App
+
+
+export LD_LIBRARY_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:$LD_LIBRARY_PATH
+export QT_QPA_PLATFORM_PLUGIN_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/plugins/platforms
+export QML_IMPORT_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/qml
+export QML2_IMPORT_PATH=/home/hoangdc/Qt/6.8.1/gcc_64/qml
+./RosQML2App
+
+
+
+lupdate . -ts translations/app_vi.ts translations/app_en.ts
+lrelease translations/app_vi.ts translations/app_en.ts
+
+
+nmcli con add type wifi ifname wlp2s0 con-name "MKAC" ssid "MKAC"
+nmcli con mod "MKAC" wifi-sec.key-mgmt wpa-psk
+nmcli con mod "MKAC" wifi-sec.psk "mkac12345"
+nmcli con up "MKAC"
+
+hoangdc@hoangdc:~$ groups
+hoangdc adm cdrom sudo dip plugdev netdev lpadmin lxd sambashare
+hoangdc@hoangdc:~$ sudo usermod -aG netdev hoangdc
+
+
+
+
+
+<context>
+    <name>MyGrid_queue</name>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="23"/>
+        <source></source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="136"/>
+        <source>Vui lòng nhập các trường bắt buộc</source>
+        <translation>Please enter required fields</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="146"/>
+        <source>Trường vị trí trống</source>
+        <translation>The location field is empty</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="215"/>
+        <source>Đã thêm vào hàng đợi</source>
+        <translation>Added to queue</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="220"/>
+        <source>Đã xóa khỏi hàng đợi</source>
+        <translation>Removed from queue</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="225"/>
+        <source>Đã lưu pallet thành công</source>
+        <translation>Pallet saved successfully</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="333"/>
+        <source>Vị trí</source>
+        <translation>Position</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="349"/>
+        <source>Hàng đợi pallet</source>
+        <translation>Pallet queue</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="398"/>
+        <source>Hàng hóa (*)</source>
+        <translation>Merchandise (*)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="422"/>
+        <source>Số lượng (*)</source>
+        <translation>Count (*)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="474"/>
+        <source>Chiều cao (mm)</source>
+        <translation>Height (mm)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="499"/>
+        <source>Chiều rộng (m)</source>
+        <translation>Width (m)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="524"/>
+        <source>Chiều dài (m)</source>
+        <translation>Length (m)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="554"/>
+        <source>Loại pallet (*)</source>
+        <translation>Pallet type (*)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="585"/>
+        <source>0 (Pallet thấp)</source>
+        <translation>0 (Low pallet)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="586"/>
+        <source>1 (Pallet cao)</source>
+        <translation>1 (High pallet)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="587"/>
+        <source>2 (Pallet kép)</source>
+        <translation>2 (Double pallet)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="588"/>
+        <source>3 (Pallet đơn)</source>
+        <translation>3 (Single pallet)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="667"/>
+        <source>Tìm kiếm</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="687"/>
+        <source>Thông tin pallet (*)</source>
+        <translation>Pallet info (*)</translation>
+    </message>
+</context>
+
+
+
+
+
+
+
+
+<context>
+    <name>MyGrid_queue</name>
+    <message>
+        <location filename="../build/qml/RosQML2Content/MyGrid_queue.qml" line="23"/>
+        <source></source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="136"/>
+        <source>Vui lòng nhập các trường bắt buộc</source>
+        <translation>Vui lòng nhập các trường bắt buộc</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="146"/>
+        <source>Trường vị trí trống</source>
+        <translation>Trường vị trí trống</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="215"/>
+        <source>Đã thêm vào hàng đợi</source>
+        <translation>Đã thêm vào hàng đợi</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="220"/>
+        <source>Đã xóa khỏi hàng đợi</source>
+        <translation>Đã xóa khỏi hàng đợi</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="225"/>
+        <source>Đã lưu pallet thành công</source>
+        <translation>Đã lưu pallet thành công</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="333"/>
+        <source>Vị trí</source>
+        <translation>Vị trí</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="349"/>
+        <source>Hàng đợi pallet</source>
+        <translation>Hàng đợi pallet</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="398"/>
+        <source>Hàng hóa (*)</source>
+        <translation>Hàng hóa (*)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="422"/>
+        <source>Số lượng (*)</source>
+        <translation>Số lượng (*)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="474"/>
+        <source>Chiều cao (mm)</source>
+        <translation>Chiều cao (mm)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="499"/>
+        <source>Chiều rộng (m)</source>
+        <translation>Chiều rộng (m)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="524"/>
+        <source>Chiều dài (m)</source>
+        <translation>Chiều dài (m)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="554"/>
+        <source>Loại pallet (*)</source>
+        <translation>Loại pallet (*)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="585"/>
+        <source>0 (Pallet thấp)</source>
+        <translation>0 (Pallet thấp)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="586"/>
+        <source>1 (Pallet cao)</source>
+        <translation>1 (Pallet cao)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="587"/>
+        <source>2 (Pallet kép)</source>
+        <translation>2 (Pallet kép)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="588"/>
+        <source>3 (Pallet đơn)</source>
+        <translation>3 (Pallet đơn)</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="667"/>
+        <source>Tìm kiếm</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <location filename="../RosQML2Content/MyGrid_queue.qml" line="687"/>
+        <source>Thông tin pallet (*)</source>
+        <translation>Thông tin pallet (*)</translation>
+    </message>
+</context>

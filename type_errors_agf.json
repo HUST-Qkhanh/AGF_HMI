@@ -1,0 +1,74 @@
+[
+    {
+        "_id": {
+            "$oid": "67b43590bc2c656f696806f2"
+        },
+        "id_error": 0,
+        "type": "error",
+        "name_error": "Chế độ auto không hoạt động",
+        "rule": {
+            "proposition": {
+                "robot_mode": "AUTO"
+            },
+            "conclusion": {
+                "range_front": {
+                    "status": 0,
+                    "warning": "Cảnh báo safety AGF: Lidar phía trước bị chắn!"
+                },
+                "range_back": {
+                    "status": 0,
+                    "warning": "Cảnh báo safety AGF: Lidar phía sau bị chắn!"
+                },
+                "range_left": {
+                    "status": 0,
+                    "warning": "Cảnh báo safety AGF: Lidar bên trái bị chắn!"
+                },
+                "range_right": {
+                    "status": 0,
+                    "warning": "Cảnh báo safety AGF: Lidar bên phải bị chắn!"
+                },
+                "door1": {
+                    "status": 1,
+                    "warning": "Cảnh báo rào chắn an toàn: Cửa số 1 đang mở!"
+                },
+                "door2": {
+                    "status": 1,
+                    "warning": "Cảnh báo rào chắn an toàn: Cửa số 2 đang mở!"
+                },
+                "door3": {
+                    "status": 1,
+                    "warning": "Cảnh báo rào chắn an toàn: Cửa số 3 đang mở!"
+                },
+                "door4": {
+                    "status": 1,
+                    "warning": "Cảnh báo rào chắn an toàn: Cửa số 4 đang mở!"
+                },
+                "emg_button": {
+                    "status": 0,
+                    "warning": "Kiểm tra các nút ấn dừng khẩn cấp!"
+                },
+                "stop_button": {
+                    "status": 0,
+                    "warning": "Kiểm tra nút ấn dừng"
+                }
+            }
+        }
+    },
+    {
+        "_id": {
+            "$oid": "67b43590bc2c656f696806f3"
+        },
+        "id_error": 1,
+        "type": "error",
+        "name_error": "Mất kết nối wifi",
+        "rule": {
+            "proposition": {},
+            "conclusion": {
+                "wifi_status": {
+                    "status": 1,
+                    "warning": "Mất kết nối wifi ZIGMOLD, hãy kết nối lại!"
+                }
+            }
+        }
+    }
+]

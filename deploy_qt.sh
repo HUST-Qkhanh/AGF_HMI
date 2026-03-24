@@ -15,7 +15,7 @@ TRANSLATION_FILES_OUT="/opt/QR_HMIApp/"
 EXTRA_LIBS_OUT="defaultDEBTemplate/QR_HMIApp/opt/QR_HMIApp/lib"  # The output directory for the libraries
 QML_DIR="$BASE_DIR/build/qml"
 DEBIAN_CONTROL="$DEB_PATH/DEBIAN/control"
-PACKAGE_NAME="agv300-hmi"
+PACKAGE_NAME="agf-hmi"
 MONGODB_SCRIPT="$BASE_DIR/mongodb_postinst.sh" # Path to your MongoDB post-install script
 # Define necessary XCB libraries
 XCB_LIBS=(

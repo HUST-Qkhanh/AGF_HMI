@@ -1,0 +1,34 @@
+[{
+  "_id": {
+    "$oid": "67a98492c740bc8b37085f82"
+  },
+  "ColumnId": "1",
+  "Count": "24",
+  "Destination": "",
+  "Id": "3",
+  "LocationId": "1",
+  "Merchandise": "5074C0036AA",
+  "Model": "5074C0036AA",
+  "NameModel": "GX6050",
+  "PalletInfo": "",
+  "ZoneId": "1",
+  "queue": 1
+},
+
+{
+    "_id": {
+      "$oid": "67bbd09445016b2311045e12"
+    },
+    "ColumnId": "1",
+    "Count": "16",
+    "Destination": "",
+    "Id": "3",
+    "LocationId": "1",
+    "Merchandise": "3113C002AA",
+    "Model": "3113C002AA",
+    "NameModel": "GX6050",
+    "PalletInfo": "",
+    "ZoneId": "1",
+    "queue": 2
+}
+]
