@@ -49,7 +49,6 @@
 #include <mongocxx/exception/exception.hpp>
 #include <mongocxx/instance.hpp>
 #include <mongocxx/result/update.hpp>
-#include <mongocxx/stdx.hpp>
 #include <mongocxx/uri.hpp>
 #include <nlohmann/json.hpp>
 #include <sstream>
@@ -352,16 +351,7 @@ private:
     ros::Publisher robot_control_pub;
     ros::Publisher robot_stop_pub;
 
-    ros::ServiceServer pop_last_pallet;
-    bool servicePopPalletCallback(std_stamped_msgs::StringService::Request &req, std_stamped_msgs::StringService::Response &res);
 
-    ros::ServiceServer append_head_pallet;
-    bool serviceAppendPalletCallback(std_stamped_msgs::StringService::Request &req, std_stamped_msgs::StringService::Response &res);
-
-    ros::ServiceClient reset_error_agf;
-    ros::ServiceClient stop_error_agf;
-    ros::ServiceServer get_last_pallet;
-    bool serviceLookupPalletCallback(std_stamped_msgs::StringService::Request &req, std_stamped_msgs::StringService::Response &res);
 
     // QString formatJsonString(const QString& rawJson);
     // json toJson(const char* jsonString);
@@ -485,39 +475,6 @@ private:
     }
     void switchColorBuffer(mongocxx::collection coll, std::string old_id);
     void switchColorQueue(mongocxx::collection coll, std::string old_id, std::string update_id);
-    json lookupPalletModel(std::string model, std::string count);
-
-    std::string exec(const char *cmd)
-    {
-        std::array<char, 128> buffer;
-        std::string result;
-        std::shared_ptr<FILE> pipe(popen(cmd, "r"), pclose);
-        if (!pipe)
-            throw std::runtime_error("popen() failed!");
-        while (!feof(pipe.get()))
-        {
-            if (fgets(buffer.data(), 128, pipe.get()) != nullptr)
-                result += buffer.data();
-        }
-        return result;
-    }
-
-    int getVolumePercentage(const std::string &mixerOutput)
-    {
-        std::istringstream ss(mixerOutput);
-        std::string line;
-        while (std::getline(ss, line))
-        {
-            size_t pos = line.find("[");
-            if (pos != std::string::npos && line.find("%]") != std::string::npos)
-            {
-                std::string percentage = line.substr(pos + 1, line.find("%") - pos - 1);
-                // ROS_INFO_STREAM(std::stoi(percentage));
-                return std::stoi(percentage);
-            }
-        }
-        return -1; // return -1 if not found
-    }
     // std::string getStringWithPrecision(float value, int precision) ;
     float stringToFloat(const std::string &str)
     {

@@ -58,6 +58,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
   "/usr/local/include/bsoncxx/v_noabi/bsoncxx/third_party/mnmlstc"
   "/usr/local/include/bsoncxx/v_noabi/bsoncxx/third_party/mnmlstc/core"
   "/usr/include/boost"
+  "/home/khanh/agf_app_ws/devel/include"
 
 )
 
