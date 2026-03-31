@@ -1,20 +1,26 @@
-# This file is a template, and might need editing before it works on your project.
-# This is a sample GitLab CI/CD configuration file that should run without any modifications.
-# It demonstrates a basic 3 stage CI/CD pipeline. Instead of real tests or scripts,
-# it uses echo commands to simulate the pipeline execution.
-#
-# A pipeline is composed of independent jobs that run scripts, grouped into stages.
-# Stages run in sequential order, but jobs within stages run in parallel.
-#
-# For more information, see: https://docs.gitlab.com/ee/ci/yaml/#stages
-#
-# You can copy and paste this template into a new `.gitlab-ci.yml` file.
-# You should not add this template to an existing `.gitlab-ci.yml` file by using the `include:` keyword.
-#
-# To contribute improvements to CI/CD templates, please follow the Development guide at:
-# https://docs.gitlab.com/development/cicd/templates/
-# This specific template is located at:
-# https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
+image: registry.gitlab.com/damquockhanh/qt_hmi/agf_hmi_cicd:ros_base
+
+before_script:
+  - echo "Patching googletest CMakeLists.txt to fix CMake <3.5 issue"
+  - sed -i 's/cmake_minimum_required(VERSION [0-9.]\+)/cmake_minimum_required(VERSION 3.5)/' /usr/src/googletest/CMakeLists.txt
+  - apt-get update -y && apt-get install -y openssh-client git
+  - echo "$SSH_PRIVATE_KEY" > id_rsa
+  - echo "----- DEBUG KEY -----"
+  - cat id_rsa | head -n 5
+  - echo "$SSH_PRIVATE_KEY"
+  - echo "---------------------"
+  - chmod 600 id_rsa
+  - eval $(ssh-agent -s)
+  - ssh-add id_rsa
+  - mkdir -p ~/.ssh
+  - ssh-keyscan gitlab.com >> ~/.ssh/known_hosts
+
+  - cd /opt/mav_ws/src
+  - git clone git@gitlab.com:mkac-agv/agf_msgs.git -b agf_canon_release
+  - cd /opt/mav_ws
+  - catkin build std_stamped_msgs agf_msgs
+  - cd $CI_PROJECT_DIR
+  - apt-get update && apt-get install -y libeigen3-dev ros-noetic-dynamic-reconfigure libyaml-cpp-dev fakeroot
 
 stages:          # List of stages for jobs, and their order of execution
   - build
@@ -25,11 +31,23 @@ build-job:       # This job runs in the build stage, which runs first.
   stage: build
   script:
     - echo "Compiling the code..."
-    - echo "Compile complete."
+    - echo "🚀 Installing CMake 3.28.3 in CI runtime"
+    - cmake --version
+    - echo "🚀 Running inside custom Docker image"
+    - chmod +x build.sh
+    - ./build.sh
+    
 
 deploy-job:      # This job runs in the deploy stage.
   stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
   environment: production
   script:
     - echo "Deploying application..."
+    - chmod +x deploy_qt.sh
+    - ./deploy_qt.sh
     - echo "Application successfully deployed."
+  artifacts:
+    paths:
+      - deploy/**/*.deb   # grab any .deb inside deploy/
+    expire_in: 1 week      # keep artifacts for 1 week (adjust as needed)
+    

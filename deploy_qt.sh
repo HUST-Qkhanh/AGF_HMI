@@ -1,18 +1,34 @@
 #!/bin/bash
 
 # Base path in CI
-BASE_DIR="$CI_PROJECT_DIR"
+BASE_DIR="${CI_PROJECT_DIR:-.}"
+
+# Ensure CQtDeployer is installed
+if ! command -v CQtDeployer &> /dev/null; then
+    echo "CQtDeployer not found. Installing..."
+    SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+    if [ -f "$SCRIPT_DIR/install_cqtdeployer.sh" ]; then
+        chmod +x "$SCRIPT_DIR/install_cqtdeployer.sh"
+        "$SCRIPT_DIR/install_cqtdeployer.sh"
+    else
+        echo "Error: install_cqtdeployer.sh not found"
+        exit 1
+    fi
+fi
+
+# Verify CQtDeployer is available
+echo "Using CQtDeployer: $(which CQtDeployer)"
 
 # Define paths relative to repo root
 BINARY_PATH="$BASE_DIR/build/QR_HMIApp"
 QMAKE_PATH="/opt/qt6/gcc_64/bin/qmake"
 TARGET_DIR="$BASE_DIR/deploy"
-DEB_PATH="$TARGET_DIR/defaultDEBTemplate/QR_HMIApp"
+DEB_PATH="$TARGET_DIR/defaultDEBTemplate/RosQML2App"
 EXTRA_FILES="$BASE_DIR/App/config"
 EXTRA_FILES_OUT="bin"
 TRANSLATION_FILES="$BASE_DIR/translations/"
-TRANSLATION_FILES_OUT="/opt/QR_HMIApp/"
-EXTRA_LIBS_OUT="defaultDEBTemplate/QR_HMIApp/opt/QR_HMIApp/lib"  # The output directory for the libraries
+TRANSLATION_FILES_OUT="/opt/RosQML2App/"
+EXTRA_LIBS_OUT="defaultDEBTemplate/RosQML2App/opt/RosQML2App/lib"  # The output directory for the libraries
 QML_DIR="$BASE_DIR/build/qml"
 DEBIAN_CONTROL="$DEB_PATH/DEBIAN/control"
 PACKAGE_NAME="agf-hmi"
