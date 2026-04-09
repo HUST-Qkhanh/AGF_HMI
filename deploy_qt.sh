@@ -20,7 +20,7 @@ fi
 echo "Using CQtDeployer: $(which CQtDeployer)"
 
 # Define paths relative to repo root
-BINARY_PATH="$BASE_DIR/build/QR_HMIApp"
+BINARY_PATH="$BASE_DIR/build/RosQML2App"
 QMAKE_PATH="/opt/qt6/gcc_64/bin/qmake"
 TARGET_DIR="$BASE_DIR/deploy"
 DEB_PATH="$TARGET_DIR/defaultDEBTemplate/RosQML2App"
