@@ -1,7 +1,11 @@
 #!/bin/bash
+set -euo pipefail
 
-# Base path in CI
-BASE_DIR="${CI_PROJECT_DIR:-.}"
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+BASE_DIR="${CI_PROJECT_DIR:-$SCRIPT_DIR}"
+APP_NAME="RosQML2App"
+PACKAGE_NAME="agf-hmi"
+INSTALL_PREFIX="/opt/${APP_NAME}"
 
 # Ensure CQtDeployer is installed
 if ! command -v CQtDeployer &> /dev/null; then
@@ -19,20 +23,40 @@ fi
 # Verify CQtDeployer is available
 echo "Using CQtDeployer: $(which CQtDeployer)"
 
-# Define paths relative to repo root
-BINARY_PATH="$BASE_DIR/build/RosQML2App"
-QMAKE_PATH="/opt/qt6/gcc_64/bin/qmake"
+BINARY_PATH="$BASE_DIR/build/${APP_NAME}"
+QMAKE_PATH="${QMAKE_PATH:-/opt/qt6/gcc_64/bin/qmake}"
 TARGET_DIR="$BASE_DIR/deploy"
-DEB_PATH="$TARGET_DIR/defaultDEBTemplate/RosQML2App"
-EXTRA_FILES="$BASE_DIR/App/config"
-EXTRA_FILES_OUT="bin"
-TRANSLATION_FILES="$BASE_DIR/translations/"
-TRANSLATION_FILES_OUT="/opt/RosQML2App/"
-EXTRA_LIBS_OUT="defaultDEBTemplate/RosQML2App/opt/RosQML2App/lib"  # The output directory for the libraries
+APP_DIR="$TARGET_DIR/${APP_NAME}"
+PACKAGE_ROOT="$TARGET_DIR/package/${PACKAGE_NAME}"
+DEBIAN_DIR="$PACKAGE_ROOT/DEBIAN"
+INSTALL_DIR="$PACKAGE_ROOT${INSTALL_PREFIX}"
+TRANSLATION_DIR="$BASE_DIR/translations"
+MONGODB_SCRIPT="$BASE_DIR/mongodb_postinst.sh"
 QML_DIR="$BASE_DIR/build/qml"
-DEBIAN_CONTROL="$DEB_PATH/DEBIAN/control"
-PACKAGE_NAME="agf-hmi"
-MONGODB_SCRIPT="$BASE_DIR/mongodb_postinst.sh" # Path to your MongoDB post-install script
+
+if [ ! -f "$BINARY_PATH" ]; then
+    echo "Error: Built binary not found at $BINARY_PATH"
+    exit 1
+fi
+
+if [ ! -x "$QMAKE_PATH" ]; then
+    echo "Error: qmake not found at $QMAKE_PATH"
+    exit 1
+fi
+
+if [ ! -d "$QML_DIR" ]; then
+    QML_DIR="$BASE_DIR"
+fi
+
+CONFIG_SOURCE=""
+if [ -d "$BASE_DIR/App/config" ]; then
+    CONFIG_SOURCE="$BASE_DIR/App/config"
+elif [ -f "$BASE_DIR/App/include/config.json" ]; then
+    CONFIG_SOURCE="$BASE_DIR/App/include/config.json"
+elif [ -f "$BASE_DIR/config.json" ]; then
+    CONFIG_SOURCE="$BASE_DIR/config.json"
+fi
+
 # Define necessary XCB libraries
 XCB_LIBS=(
     "/lib/x86_64-linux-gnu/libxcb-cursor.so.0"
@@ -65,62 +89,82 @@ XCB_LIBS=(
     "/opt/qt6/gcc_64/lib/libicutest.so.73"
 )
 
-# Run cqtdeployer to package the application along with extra data (XCB libraries)
-CQtDeployer -bin "$BINARY_PATH" -qmake "$QMAKE_PATH" -targetDir "$TARGET_DIR" \
-            -deb "$DEB_PATH" \
-            -extraData "$EXTRA_FILES" -extraDataOut "$EXTRA_FILES_OUT" \
-            -qmlDir "$QML_DIR"
+rm -rf "$APP_DIR" "$PACKAGE_ROOT"
+mkdir -p "$APP_DIR"
 
-cp -r "$TRANSLATION_FILES" "$DEB_PATH/$TRANSLATION_FILES_OUT"
+CQT_ARGS=(
+    -bin "$BINARY_PATH"
+    -qmake "$QMAKE_PATH"
+    -targetDir "$APP_DIR"
+    -qmlDir "$QML_DIR"
+)
 
-# Copy each library manually to the lib directory
+if [ -n "$CONFIG_SOURCE" ]; then
+    CQT_ARGS+=( -extraData "$CONFIG_SOURCE" -extraDataOut "bin/config" )
+else
+    echo "Warning: No config payload found. Skipping extra data copy."
+fi
+
+CQtDeployer "${CQT_ARGS[@]}"
+
+mkdir -p "$APP_DIR/lib" "$APP_DIR/bin/translations"
+
+if [ -d "$TRANSLATION_DIR" ]; then
+    find "$TRANSLATION_DIR" -maxdepth 1 -type f -name '*.qm' -exec cp -f {} "$APP_DIR/bin/translations/" \;
+fi
+
 for lib in "${XCB_LIBS[@]}"; do
-    echo "Copying library: $lib"
-    cp "$lib" "$TARGET_DIR/$EXTRA_LIBS_OUT"
+    if [ -e "$lib" ]; then
+        echo "Copying library: $lib"
+        cp -L "$lib" "$APP_DIR/lib/"
+    else
+        echo "Warning: Optional library not found: $lib"
+    fi
 done
 
-# Verify that the libraries were copied correctly
-echo "Libraries have been copied to: $TARGET_DIR/$EXTRA_LIBS_OUT"
-ls -l "$TARGET_DIR/$EXTRA_LIBS_OUT"
-
-# Get the latest Git release tag
-LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null)
-if [ -z "$LATEST_TAG" ]; then
-    echo "No Git tags found. Exiting."
-    exit 1
+VERSION="$(git -C "$BASE_DIR" describe --tags --abbrev=0 2>/dev/null || true)"
+if [ -z "$VERSION" ]; then
+    VERSION="0.0.0+$(git -C "$BASE_DIR" rev-parse --short HEAD 2>/dev/null || date +%Y%m%d%H%M)"
 fi
 
-echo "Latest release tag: $LATEST_TAG"
+echo "Package version: $VERSION"
 
-# Update the Version field in debian/control
-if [ -f "$DEBIAN_CONTROL" ]; then
-    sed -i "s/^Version:.*/Version: $LATEST_TAG/" "$DEBIAN_CONTROL"
-    sed -i "s/^Package:.*/Package: $PACKAGE_NAME/" "$DEBIAN_CONTROL"
-    echo "Updated Version to $LATEST_TAG and Package to $PACKAGE_NAME in debian/control"
-else
-    echo "Error: debian/control file not found at $DEBIAN_CONTROL"
-    exit 1
+mkdir -p "$DEBIAN_DIR" "$INSTALL_DIR" "$PACKAGE_ROOT/usr/bin"
+cp -a "$APP_DIR/." "$INSTALL_DIR/"
+
+cat > "$DEBIAN_DIR/control" <<EOF
+Package: ${PACKAGE_NAME}
+Version: ${VERSION}
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: AGF HMI <noreply@example.com>
+Description: AGF Qt HMI application bundle
+EOF
+
+cat > "$DEBIAN_DIR/postinst" <<'EOF'
+#!/bin/bash
+set -e
+chmod +x /opt/RosQML2App/RosQML2App.sh || true
+exit 0
+EOF
+
+if [ -f "$MONGODB_SCRIPT" ] && [ -d "$BASE_DIR/App/config" ]; then
+    echo "# Optional MongoDB bootstrap" >> "$DEBIAN_DIR/postinst"
+    cat "$MONGODB_SCRIPT" >> "$DEBIAN_DIR/postinst"
 fi
 
-# Copy the existing MongoDB post-installation script (if any) and append new MongoDB script
-echo "Appending MongoDB post-install script..."
+chmod 0755 "$DEBIAN_DIR/postinst"
 
-if [ -f "$DEB_PATH/DEBIAN/postinst" ]; then
-    # If postinst already exists, append the MongoDB script
-    echo "Appending to existing postinst..."
-    echo "# MongoDB Post Install Script" >> "$DEB_PATH/DEBIAN/postinst"
-    cat "$MONGODB_SCRIPT" >> "$DEB_PATH/DEBIAN/postinst"
-    chmod +x "$DEB_PATH/DEBIAN/postinst"
-    echo "MongoDB script has been appended to postinst."
-else
-    echo "Error: postinst file not found at $DEB_PATH/DEBIAN/postinst"
-    exit 1
-fi
+cat > "$PACKAGE_ROOT/usr/bin/${PACKAGE_NAME}" <<'EOF'
+#!/bin/bash
+exec /opt/RosQML2App/RosQML2App.sh "$@"
+EOF
+chmod 0755 "$PACKAGE_ROOT/usr/bin/${PACKAGE_NAME}"
 
-# Change to DEB_PATH and run fakeroot to build the .deb package
-cd "$DEB_PATH" || { echo "Error: Failed to change directory to $DEB_PATH"; exit 1; }
-fakeroot dpkg-deb --build . "../${PACKAGE_NAME}_${LATEST_TAG}.deb"
+OUTPUT_DEB="$TARGET_DIR/${PACKAGE_NAME}_${VERSION}_amd64.deb"
+fakeroot dpkg-deb --build "$PACKAGE_ROOT" "$OUTPUT_DEB"
 
-echo "Debian package created successfully at ../${PACKAGE_NAME}_${LATEST_TAG}.deb"
-
+echo "Debian package created successfully at $OUTPUT_DEB"
 echo "Deployment completed successfully."
+
