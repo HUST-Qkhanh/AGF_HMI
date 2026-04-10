@@ -22,32 +22,55 @@ before_script:
   - cd $CI_PROJECT_DIR
   - apt-get update && apt-get install -y libeigen3-dev ros-noetic-dynamic-reconfigure libyaml-cpp-dev fakeroot
 
-stages:          # List of stages for jobs, and their order of execution
+stages:
   - build
-  - test
   - deploy
 
-build-job:       # This job runs in the build stage, which runs first.
+build-job:
   stage: build
   script:
     - echo "Compiling the code..."
-    - echo "🚀 Installing CMake 3.28.3 in CI runtime"
     - cmake --version
     - echo "🚀 Running inside custom Docker image"
     - chmod +x build.sh
     - ./build.sh
-    
+    - echo "--- Build verification ---"
+    - |
+      if [ -d "$CI_PROJECT_DIR/build" ]; then
+        echo "✅ Build directory found: $CI_PROJECT_DIR/build"
+      else
+        echo "❌ Build directory NOT found: $CI_PROJECT_DIR/build"
+        exit 1
+      fi
+    - |
+      BINARY="$CI_PROJECT_DIR/build/RosQML2App"
+      if [ -f "$BINARY" ]; then
+        echo "✅ Binary found: $BINARY"
+        ls -lh "$BINARY"
+      else
+        echo "❌ Binary NOT found at: $BINARY"
+        echo "   Contents of build dir:"
+        ls -lh "$CI_PROJECT_DIR/build/" || true
+        exit 1
+      fi
+  artifacts:
+    paths:
+      - build/RosQML2App   # pass binary to the deploy job
+    expire_in: 1 hour      # only needs to survive until deploy finishes
 
-deploy-job:      # This job runs in the deploy stage.
-  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
+deploy-job:
+  stage: deploy
   environment: production
   script:
     - echo "Deploying application..."
+    - echo "Binary received from build job:"
+    - ls -lh build/RosQML2App
     - chmod +x deploy_qt.sh
     - ./deploy_qt.sh
     - echo "Application successfully deployed."
   artifacts:
     paths:
-      - deploy/**/*.deb   # grab any .deb inside deploy/
-    expire_in: 1 week      # keep artifacts for 1 week (adjust as needed)
+      - deploy/**/*.deb   # publish final .deb for download
+    expire_in: 1 week
+
     

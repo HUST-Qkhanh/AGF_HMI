@@ -71,6 +71,19 @@ resolve_qmake_path() {
 }
 
 BUILD_DIR="$(resolve_build_dir || true)"
+if [ -n "$BUILD_DIR" ]; then
+    echo "Build directory found: $BUILD_DIR"
+else
+    echo "Warning: No build directory found. Expected one of:"
+    echo "  $BASE_DIR/build"
+    echo "  $BASE_DIR/cmake-build-debug"
+    echo "  $BASE_DIR/cmake-build-release"
+    echo "  Run './build.sh' first to compile the project."
+fi
+
+EXPECTED_BINARY_PATH="${BUILD_DIR:+$BUILD_DIR/$APP_NAME}"
+echo "Looking for binary at: ${EXPECTED_BINARY_PATH:-<build dir not found, cannot determine>}"
+
 BINARY_PATH="$(find_first_existing_file \
     "${BINARY_PATH:-}" \
     "${BUILD_DIR:+$BUILD_DIR/$APP_NAME}" \
@@ -78,6 +91,11 @@ BINARY_PATH="$(find_first_existing_file \
     "$SCRIPT_DIR/build/$APP_NAME" \
     "$BASE_DIR/cqt_testdeploy/bin/$APP_NAME" \
     2>/dev/null || true)"
+if [ -n "$BINARY_PATH" ]; then
+    echo "Binary found: $BINARY_PATH"
+else
+    echo "Binary not found at expected path."
+fi
 QMAKE_PATH="$(resolve_qmake_path || true)"
 TARGET_DIR="${TARGET_DIR:-$BASE_DIR/deploy}"
 APP_DIR="$TARGET_DIR/${APP_NAME}"
@@ -95,7 +113,8 @@ QML_DIR="$(find_first_existing_dir \
 
 if [ -z "$BINARY_PATH" ] || [ ! -f "$BINARY_PATH" ]; then
     echo "Error: Built binary not found. Checked build directory: ${BUILD_DIR:-<not found>}"
-    echo "Hint: set BUILD_DIR or BINARY_PATH before running this script."
+    echo "Hint: Run './build.sh' to build the project first, then re-run this script."
+    echo "      Or set BUILD_DIR or BINARY_PATH to the correct location manually."
     exit 1
 fi
 
