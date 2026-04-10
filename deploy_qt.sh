@@ -23,29 +23,100 @@ fi
 # Verify CQtDeployer is available
 echo "Using CQtDeployer: $(which CQtDeployer)"
 
-BINARY_PATH="$BASE_DIR/build/${APP_NAME}"
-QMAKE_PATH="${QMAKE_PATH:-/opt/qt6/gcc_64/bin/qmake}"
-TARGET_DIR="$BASE_DIR/deploy"
+find_first_existing_file() {
+    local candidate
+    for candidate in "$@"; do
+        if [ -n "${candidate:-}" ] && [ -f "$candidate" ]; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+find_first_existing_dir() {
+    local candidate
+    for candidate in "$@"; do
+        if [ -n "${candidate:-}" ] && [ -d "$candidate" ]; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+resolve_build_dir() {
+    local detected_binary=""
+    detected_binary="$(find "$BASE_DIR" -maxdepth 5 -type f -name "$APP_NAME" 2>/dev/null | head -n 1 || true)"
+
+    find_first_existing_dir \
+        "${BUILD_DIR:-}" \
+        "$BASE_DIR/build" \
+        "$SCRIPT_DIR/build" \
+        "$BASE_DIR/cmake-build-debug" \
+        "$BASE_DIR/cmake-build-release" \
+        "$BASE_DIR/cmake-build-relwithdebinfo" \
+        "$BASE_DIR/cmake-build-minsizerel" \
+        "${detected_binary%/*}"
+}
+
+resolve_qmake_path() {
+    find_first_existing_file \
+        "${QMAKE_PATH:-}" \
+        "/opt/qt6/gcc_64/bin/qmake" \
+        "/opt/qt6/6.9.1/gcc_64/bin/qmake" \
+        "/opt/qt6/6.8.0/gcc_64/bin/qmake" \
+        "$(command -v qmake6 2>/dev/null || true)" \
+        "$(command -v qmake 2>/dev/null || true)"
+}
+
+BUILD_DIR="$(resolve_build_dir || true)"
+BINARY_PATH="$(find_first_existing_file \
+    "${BINARY_PATH:-}" \
+    "${BUILD_DIR:+$BUILD_DIR/$APP_NAME}" \
+    "$BASE_DIR/build/$APP_NAME" \
+    "$SCRIPT_DIR/build/$APP_NAME" \
+    "$BASE_DIR/cqt_testdeploy/bin/$APP_NAME" \
+    2>/dev/null || true)"
+QMAKE_PATH="$(resolve_qmake_path || true)"
+TARGET_DIR="${TARGET_DIR:-$BASE_DIR/deploy}"
 APP_DIR="$TARGET_DIR/${APP_NAME}"
 PACKAGE_ROOT="$TARGET_DIR/package/${PACKAGE_NAME}"
 DEBIAN_DIR="$PACKAGE_ROOT/DEBIAN"
 INSTALL_DIR="$PACKAGE_ROOT${INSTALL_PREFIX}"
 TRANSLATION_DIR="$BASE_DIR/translations"
 MONGODB_SCRIPT="$BASE_DIR/mongodb_postinst.sh"
-QML_DIR="$BASE_DIR/build/qml"
+QML_DIR="$(find_first_existing_dir \
+    "${QML_DIR:-}" \
+    "${BUILD_DIR:+$BUILD_DIR/qml}" \
+    "$BASE_DIR/build/qml" \
+    "$BASE_DIR/cqt_testdeploy/qml" \
+    "$BASE_DIR")"
 
-if [ ! -f "$BINARY_PATH" ]; then
-    echo "Error: Built binary not found at $BINARY_PATH"
+if [ -z "$BINARY_PATH" ] || [ ! -f "$BINARY_PATH" ]; then
+    echo "Error: Built binary not found. Checked build directory: ${BUILD_DIR:-<not found>}"
+    echo "Hint: set BUILD_DIR or BINARY_PATH before running this script."
     exit 1
 fi
 
-if [ ! -x "$QMAKE_PATH" ]; then
-    echo "Error: qmake not found at $QMAKE_PATH"
+if [ -z "$QMAKE_PATH" ] || [ ! -x "$QMAKE_PATH" ]; then
+    echo "Error: qmake not found. Set QMAKE_PATH before running this script."
     exit 1
 fi
 
-if [ ! -d "$QML_DIR" ]; then
-    QML_DIR="$BASE_DIR"
+echo "Detected build dir: ${BUILD_DIR:-<unknown>}"
+echo "Using binary: $BINARY_PATH"
+echo "Using qmake: $QMAKE_PATH"
+
+if { [ -e "$TARGET_DIR" ] && [ ! -w "$TARGET_DIR" ]; } || { [ -e "$PACKAGE_ROOT" ] && [ ! -w "$PACKAGE_ROOT" ]; }; then
+    FALLBACK_TARGET_DIR="$BASE_DIR/deploy_${USER:-local}"
+    echo "Warning: Target directory is not writable: $TARGET_DIR"
+    echo "Falling back to: $FALLBACK_TARGET_DIR"
+    TARGET_DIR="$FALLBACK_TARGET_DIR"
+    APP_DIR="$TARGET_DIR/${APP_NAME}"
+    PACKAGE_ROOT="$TARGET_DIR/package/${PACKAGE_NAME}"
+    DEBIAN_DIR="$PACKAGE_ROOT/DEBIAN"
+    INSTALL_DIR="$PACKAGE_ROOT${INSTALL_PREFIX}"
 fi
 
 CONFIG_SOURCE=""
