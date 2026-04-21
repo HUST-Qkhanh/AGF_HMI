@@ -12,7 +12,7 @@ import RosQML2
 
 // import QtQuick.VirtualKeyboard.Components 6.7
 // import backendqt 1.0
-import QtQuick.Studio.DesignEffects
+import QtQuick.Effects
 import QtQuick3D 6.7
 // import QtQuick3D.Materials 6.7
 import QtQuick3D.Helpers 6.7
@@ -117,13 +117,23 @@ Rectangle {
         id: rectangle2
         radius: Constants.borderRadiusMedium
         height: parent.height * 0.1
-        color: "#ffffff"
+        color: Qt.rgba(1, 1, 1, 0.72)
+        border.color: Qt.rgba(1, 1, 1, 0.55)
+        border.width: 1
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.leftMargin: 6
         anchors.rightMargin: 6
         anchors.bottomMargin: 6
+        layer.enabled: true
+        layer.effect: MultiEffect {
+            shadowEnabled: true
+            shadowColor: "#28000000"
+            shadowBlur: 0.6
+            shadowVerticalOffset: 4
+            shadowHorizontalOffset: 0
+        }
 
         MyActionButtonLayout {
             id: actionButtonLayout
@@ -139,7 +149,9 @@ Rectangle {
 
     Rectangle {
         id: rectangle1
-        color: "#ffffff"
+        color: Qt.rgba(1, 1, 1, 0.72)
+        border.color: Qt.rgba(1, 1, 1, 0.55)
+        border.width: 1
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: header.bottom
@@ -149,6 +161,14 @@ Rectangle {
         anchors.rightMargin: 6
         anchors.topMargin: 6
         anchors.bottomMargin: 6
+        layer.enabled: true
+        layer.effect: MultiEffect {
+            shadowEnabled: true
+            shadowColor: "#20000000"
+            shadowBlur: 0.7
+            shadowVerticalOffset: 4
+            shadowHorizontalOffset: 0
+        }
 
         Rectangle {
             id: rectangle3
@@ -511,9 +531,18 @@ Rectangle {
         Layout.fillWidth: true
         Layout.preferredHeight: parent.height * 0.1
         background: Rectangle {
-
-            color: Constants.secondaryColor
+            color: Qt.rgba(1, 1, 1, 0.72)
             radius: Constants.borderRadiusSmall
+            border.color: Qt.rgba(1, 1, 1, 0.55)
+            border.width: 1
+            layer.enabled: true
+            layer.effect: MultiEffect {
+                shadowEnabled: true
+                shadowColor: "#20000000"
+                shadowBlur: 0.5
+                shadowVerticalOffset: 3
+                shadowHorizontalOffset: 0
+            }
         }
 
         Text {
