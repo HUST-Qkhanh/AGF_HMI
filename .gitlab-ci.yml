@@ -1,0 +1,76 @@
+image: registry.gitlab.com/damquockhanh/qt_hmi/agf_hmi_cicd:ros_base
+
+before_script:
+  - echo "Patching googletest CMakeLists.txt to fix CMake <3.5 issue"
+  - sed -i 's/cmake_minimum_required(VERSION [0-9.]\+)/cmake_minimum_required(VERSION 3.5)/' /usr/src/googletest/CMakeLists.txt
+  - apt-get update -y && apt-get install -y openssh-client git
+  - echo "$SSH_PRIVATE_KEY" > id_rsa
+  - echo "----- DEBUG KEY -----"
+  - cat id_rsa | head -n 5
+  - echo "$SSH_PRIVATE_KEY"
+  - echo "---------------------"
+  - chmod 600 id_rsa
+  - eval $(ssh-agent -s)
+  - ssh-add id_rsa
+  - mkdir -p ~/.ssh
+  - ssh-keyscan gitlab.com >> ~/.ssh/known_hosts
+
+  - cd /opt/mav_ws/src
+  - git clone git@gitlab.com:mkac-agv/agf_msgs.git -b agf_canon_release
+  - cd /opt/mav_ws
+  - catkin build std_stamped_msgs agf_msgs
+  - cd $CI_PROJECT_DIR
+  - apt-get update && apt-get install -y libeigen3-dev ros-noetic-dynamic-reconfigure libyaml-cpp-dev fakeroot
+
+stages:
+  - build
+  - deploy
+
+build-job:
+  stage: build
+  script:
+    - echo "Compiling the code..."
+    - cmake --version
+    - echo "🚀 Running inside custom Docker image"
+    - chmod +x build.sh
+    - ./build.sh
+    - echo "--- Build verification ---"
+    - |
+      if [ -d "$CI_PROJECT_DIR/build" ]; then
+        echo "✅ Build directory found: $CI_PROJECT_DIR/build"
+      else
+        echo "❌ Build directory NOT found: $CI_PROJECT_DIR/build"
+        exit 1
+      fi
+    - |
+      BINARY="$CI_PROJECT_DIR/build/RosQML2App"
+      if [ -f "$BINARY" ]; then
+        echo "✅ Binary found: $BINARY"
+        ls -lh "$BINARY"
+      else
+        echo "❌ Binary NOT found at: $BINARY"
+        echo "   Contents of build dir:"
+        ls -lh "$CI_PROJECT_DIR/build/" || true
+        exit 1
+      fi
+  artifacts:
+    paths:
+      - build/RosQML2App   # pass binary to the deploy job
+    expire_in: 1 hour      # only needs to survive until deploy finishes
+
+deploy-job:
+  stage: deploy
+  environment: production
+  script:
+    - echo "Deploying application..."
+    - echo "Binary received from build job:"
+    - ls -lh build/RosQML2App
+    - chmod +x deploy_qt.sh
+    - ./deploy_qt.sh
+    - echo "Application successfully deployed."
+  artifacts:
+    paths:
+      - deploy/**/*.deb   # publish final .deb for download
+    expire_in: 1 week
+
+    
